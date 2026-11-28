@@ -106,6 +106,43 @@
     #burger-menu.open {
       transform: translateX(0);
     }
+    /* Lecteur MP3 des groupes */
+    .track {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid rgba(219, 39, 119, 0.3);
+      border-radius: 0.5rem;
+      background: rgba(0, 0, 0, 0.4);
+    }
+    .track + .track { margin-top: 0.5rem; }
+    .track.playing { border-color: rgba(219, 39, 119, 0.9); }
+    .track-btn {
+      flex: none;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 9999px;
+      background: #db2777;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .track-btn:hover { background: #be185d; }
+    .track-bar {
+      height: 4px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.15);
+      cursor: pointer;
+      margin-top: 0.35rem;
+    }
+    .track-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 2px;
+      background: #ec4899;
+    }
   </style>
 </head>
 <body class="font-sans relative min-h-screen">
@@ -229,6 +266,7 @@
       <div class="service-tile rounded-xl p-6 flex flex-col">
         <img src="pictures/Studio/crane.jpg" alt="Pochette de l'album 15 minutes de plaisir de Cräne" class="w-full aspect-square object-cover rounded-lg mb-4" loading="lazy">
         <h3 class="text-2xl font-bold mb-4 text-center">Cräne</h3>
+        <div class="band-player mb-4" data-band="crane"></div>
         <div class="flex flex-wrap justify-center gap-3 mt-auto">
           <a href="https://crane514hc.bandcamp.com/" target="_blank" rel="noopener" class="nav-button border-pink-500 hover:bg-pink-500/10 gap-2 px-3 py-2">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
@@ -240,6 +278,7 @@
       <div class="service-tile rounded-xl p-6 flex flex-col">
         <img src="pictures/Studio/straight-escape.jpg" alt="Pochette de l'album Getting With the Program de Straight Escape" class="w-full aspect-square object-cover rounded-lg mb-4" loading="lazy">
         <h3 class="text-2xl font-bold mb-4 text-center">Straight Escape</h3>
+        <div class="band-player mb-4" data-band="straight-escape"></div>
         <div class="flex flex-wrap justify-center gap-3 mt-auto">
           <a href="https://straightescape.bandcamp.com/album/getting-with-the-program" target="_blank" rel="noopener" class="nav-button border-pink-500 hover:bg-pink-500/10 gap-2 px-3 py-2">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z"/></svg>
@@ -253,8 +292,9 @@
       </div>
       <!-- Historical Feeling -->
       <div class="service-tile rounded-xl p-6 flex flex-col">
-        <img src="pictures/Studio/historical-feeling.jpg" alt="Historical Feeling" class="w-full aspect-square object-cover rounded-lg mb-4" loading="lazy">
+        <img src="pictures/Studio/historical-feeling.jpg" alt="Le groupe Historical Feeling sur scène" class="w-full aspect-square object-contain bg-black rounded-lg mb-4" loading="lazy">
         <h3 class="text-2xl font-bold mb-4 text-center">Historical Feeling</h3>
+        <div class="band-player mb-4" data-band="historical-feeling"></div>
         <div class="flex flex-wrap justify-center gap-3 mt-auto">
           <a href="https://historicalfeeling.com/" target="_blank" rel="noopener" class="nav-button border-pink-500 hover:bg-pink-500/10 gap-2 px-3 py-2">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -292,6 +332,8 @@
       initBackground();
       // Menu Burger
       initBurgerMenu();
+      // Lecteurs MP3
+      initPlayers();
     });
 
     // Background vidéo optimisé
@@ -349,6 +391,118 @@
         } else {
           video.play().catch(e => console.log("Playback error:", e));
         }
+      });
+    }
+
+    // Pistes MP3 par groupe (fichiers dans MP3/<groupe>/).
+    // Un groupe sans piste n'affiche pas de lecteur.
+    const studioTracks = {
+      'crane': [
+        { title: 'Mépris', file: 'MP3/Cräne/1_Mépris.mp3' },
+        { title: 'Filth', file: 'MP3/Cräne/2_Filth.mp3' },
+        { title: 'Dead Heat', file: 'MP3/Cräne/3_Dead Heat.mp3' },
+        { title: 'Édifiant', file: 'MP3/Cräne/4_Édifiant.mp3' },
+        { title: 'Lasso', file: 'MP3/Cräne/5_Lasso.mp3' },
+        { title: 'Tablette', file: 'MP3/Cräne/06_Tablette.mp3' },
+        { title: 'Time\'s up', file: 'MP3/Cräne/07_Time\'s up.mp3' },
+        { title: 'The Hunt', file: 'MP3/Cräne/8_The Hunt.mp3' },
+      ],
+      'straight-escape': [
+        { title: 'Broken', file: 'MP3/Straight Escape/02 Broken.mp3' },
+        { title: 'The frame', file: 'MP3/Straight Escape/04 The frame.mp3' },
+        { title: 'Getting with the program', file: 'MP3/Straight Escape/07 Getting with the program.mp3' },
+      ],
+      'historical-feeling': [
+        { title: 'Age of blue', file: 'MP3/Historical Feeling/1_Age of blue.mp3' },
+        { title: 'From Chernobyle with love', file: 'MP3/Historical Feeling/2_From Chernobyle with love.mp3' },
+        { title: 'BLOC', file: 'MP3/Historical Feeling/3_BLOC.mp3' },
+        { title: 'Historical Feeling', file: 'MP3/Historical Feeling/4_Historical Feeling.mp3' },
+        { title: 'Perfect plan', file: 'MP3/Historical Feeling/5_Perfect plan.mp3' },
+        { title: 'So long', file: 'MP3/Historical Feeling/6_So long.mp3' },
+      ]
+    };
+
+    const ICON_PLAY = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+    const ICON_PAUSE = '<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>';
+
+    function formatTime(sec) {
+      if (!isFinite(sec)) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + String(s).padStart(2, '0');
+    }
+
+    function initPlayers() {
+      const audio = new Audio();
+      audio.preload = 'none';
+      let current = null; // élément .track en cours
+
+      function setButton(track, playing) {
+        const btn = track.querySelector('.track-btn');
+        btn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+        btn.setAttribute('aria-label', playing ? 'Pause' : 'Écouter');
+        track.classList.toggle('playing', playing);
+      }
+
+      document.querySelectorAll('.band-player').forEach(container => {
+        const tracks = studioTracks[container.dataset.band] || [];
+        if (!tracks.length) {
+          container.remove();
+          return;
+        }
+        tracks.forEach(t => {
+          const el = document.createElement('div');
+          el.className = 'track';
+          el.dataset.file = t.file;
+          el.innerHTML =
+            '<button type="button" class="track-btn"></button>' +
+            '<div class="flex-1 min-w-0">' +
+              '<div class="flex justify-between text-sm text-gray-200">' +
+                '<span class="truncate"></span>' +
+                '<span class="track-time text-gray-400 ml-2">0:00</span>' +
+              '</div>' +
+              '<div class="track-bar"><div class="track-fill"></div></div>' +
+            '</div>';
+          el.querySelector('.truncate').textContent = t.title;
+          setButton(el, false);
+
+          el.querySelector('.track-btn').addEventListener('click', () => {
+            if (current === el) {
+              audio.paused ? audio.play() : audio.pause();
+              return;
+            }
+            if (current) {
+              setButton(current, false);
+              current.querySelector('.track-fill').style.width = '0';
+              current.querySelector('.track-time').textContent = '0:00';
+            }
+            current = el;
+            audio.src = encodeURI(el.dataset.file);
+            audio.play().catch(e => console.log('Playback error:', e));
+          });
+
+          el.querySelector('.track-bar').addEventListener('click', e => {
+            if (current !== el || !audio.duration) return;
+            const rect = e.currentTarget.getBoundingClientRect();
+            audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+          });
+
+          container.appendChild(el);
+        });
+      });
+
+      audio.addEventListener('play', () => current && setButton(current, true));
+      audio.addEventListener('pause', () => current && setButton(current, false));
+      audio.addEventListener('timeupdate', () => {
+        if (!current) return;
+        const pct = audio.duration ? (audio.currentTime / audio.duration) * 100 : 0;
+        current.querySelector('.track-fill').style.width = pct + '%';
+        current.querySelector('.track-time').textContent = formatTime(audio.currentTime);
+      });
+      audio.addEventListener('ended', () => {
+        if (!current) return;
+        current.querySelector('.track-fill').style.width = '0';
+        current.querySelector('.track-time').textContent = '0:00';
       });
     }
 
