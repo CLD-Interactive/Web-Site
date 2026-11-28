@@ -394,15 +394,31 @@
       });
     }
 
-    // Pistes MP3 par groupe : déposer les fichiers dans le dossier MP3/
-    // puis les ajouter ici. Un groupe sans piste n'affiche pas de lecteur.
+    // Pistes MP3 par groupe (fichiers dans MP3/<groupe>/).
+    // Un groupe sans piste n'affiche pas de lecteur.
     const studioTracks = {
       'crane': [
-        // { title: 'Titre de la chanson', file: 'MP3/crane-titre.mp3' },
+        { title: 'Mépris', file: 'MP3/Cräne/1_Mépris.mp3' },
+        { title: 'Filth', file: 'MP3/Cräne/2_Filth.mp3' },
+        { title: 'Dead Heat', file: 'MP3/Cräne/3_Dead Heat.mp3' },
+        { title: 'Édifiant', file: 'MP3/Cräne/4_Édifiant.mp3' },
+        { title: 'Lasso', file: 'MP3/Cräne/5_Lasso.mp3' },
+        { title: 'Tablette', file: 'MP3/Cräne/06_Tablette.mp3' },
+        { title: 'Time\'s up', file: 'MP3/Cräne/07_Time\'s up.mp3' },
+        { title: 'The Hunt', file: 'MP3/Cräne/8_The Hunt.mp3' },
       ],
       'straight-escape': [
+        { title: 'Broken', file: 'MP3/Straight Escape/02 Broken.mp3' },
+        { title: 'The frame', file: 'MP3/Straight Escape/04 The frame.mp3' },
+        { title: 'Getting with the program', file: 'MP3/Straight Escape/07 Getting with the program.mp3' },
       ],
       'historical-feeling': [
+        { title: 'Age of blue', file: 'MP3/Historical Feeling/1_Age of blue.mp3' },
+        { title: 'From Chernobyle with love', file: 'MP3/Historical Feeling/2_From Chernobyle with love.mp3' },
+        { title: 'BLOC', file: 'MP3/Historical Feeling/3_BLOC.mp3' },
+        { title: 'Historical Feeling', file: 'MP3/Historical Feeling/4_Historical Feeling.mp3' },
+        { title: 'Perfect plan', file: 'MP3/Historical Feeling/5_Perfect plan.mp3' },
+        { title: 'So long', file: 'MP3/Historical Feeling/6_So long.mp3' },
       ]
     };
 
@@ -461,7 +477,7 @@
               current.querySelector('.track-time').textContent = '0:00';
             }
             current = el;
-            audio.src = el.dataset.file;
+            audio.src = encodeURI(el.dataset.file);
             audio.play().catch(e => console.log('Playback error:', e));
           });
 
