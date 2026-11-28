@@ -106,6 +106,10 @@
     #burger-menu.open {
       transform: translateX(0);
     }
+    /* Icônes temporaires : une icône existante recolorée */
+    .icon-placeholder {
+      filter: hue-rotate(60deg);
+    }
   </style>
 </head>
 <body class="font-sans relative min-h-screen">
@@ -247,8 +251,102 @@
 
 
 
+    <!-- Service Direction technique -->
+    <div class="service-tile rounded-xl p-6">
+      <div class="mb-4">
+        <!-- Icône temporaire : Control icon.png recolorée en attendant une icône dédiée -->
+        <img src="pictures/Control icon.png" alt="Icône Direction technique" class="w-36 h-36 mx-auto icon-placeholder">
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-center">[ Direction technique ]</h3>
 
-    <!-- Service Controle -->
+      <!-- Description principale (gris clair) -->
+      <p class="text-gray-200 mb-4 leading-relaxed">
+        Gestion technique complète d'un événement ou d'une installation, de la préproduction jusqu'au démontage.
+      </p>
+
+      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-2">Ce que ça comprend :</p>
+        <ul class="list-none pl-0 space-y-5 text-gray-400">
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Coordination des départements en préproduction et liste de matériel tenue à jour au fil du projet.</li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Schémas de branchement réseau et électrique, avec calcul de charge.</li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Plan 3D pour faciliter la préproduction et le montage sur le terrain.</li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Coordination du transport, de la sous-location et de la main-d'œuvre pour le montage.</li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Présence sur l'événement et support à distance tout au long de sa durée.</li>
+        </ul>
+      </div>
+    </div>
+
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+
+<!-- Service Solution Box -->
+    <div class="service-tile rounded-xl p-6">
+      <div class="mb-4">
+        <img src="pictures/Analog icon.png" alt="Icône Analog" class="w-36 h-36 mx-auto">
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-center">[ Solution Box ! ]</h3>
+      
+      <!-- Description principale (gris clair) -->
+      <p class="text-gray-200 mb-4 leading-relaxed">
+        Conception de solution techniques autonomes – plug and play, sans pc.
+      </p>
+      
+      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
+        <ul class="list-none pl-0 space-y-5 text-gray-400">
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Conceptions de props pour escape rooms comme une bombe sans fils avec un system de désamorçage spécifique.</li>
+        <a href="https://youtu.be/wrQrK_ow9V4" target="_blank" class="text-purple-400 hover:text-purple-300">Voir exemple</a>
+
+         <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Intégration DMX pour servo-aimant, servo-moteur, loquet digital, actuateur ou tout autres mécaniques qui ne se contrôle normalement pas par DMX.
+        </li>
+        </ul>
+      </div>
+      
+      <!-- Note technique (gris foncé + italique) -->
+      <p class="text-gray-600 italic text-sm">
+        
+      </p>
+
+      <div class="text-center mt-4">
+        <a href="projets.html?tag=Design Électroniques" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
+          Voir les projets
+        </a>
+      </div>
+    </div>
+
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+
+<!-- Service Controle -->
     <div class="service-tile rounded-xl p-6">
       <div class="mb-4">
         <img src="pictures/Control icon.png" alt="Icône Contrôle" class="w-36 h-36 mx-auto">
@@ -298,49 +396,41 @@
 
 
 
-
 <!-- spacer -->
   <div class="max-w-6xl mx-auto px-6 py-5"></div>
 
 
 
-    <!-- Service Solution Box -->
+    <!-- Service Formation -->
     <div class="service-tile rounded-xl p-6">
       <div class="mb-4">
-        <img src="pictures/Analog icon.png" alt="Icône Analog" class="w-36 h-36 mx-auto">
+        <!-- Icône temporaire : Light icon.png recolorée en attendant une icône dédiée -->
+        <img src="pictures/Light icon.png" alt="Icône Formation" class="w-36 h-36 mx-auto icon-placeholder">
       </div>
-      <h3 class="text-2xl font-bold mb-3 text-center">[ Solution Box ! ]</h3>
-      
+      <h3 class="text-2xl font-bold mb-3 text-center">[ Formation ]</h3>
+
       <!-- Description principale (gris clair) -->
       <p class="text-gray-200 mb-4 leading-relaxed">
-        Conception de solution techniques autonomes – plug and play, sans pc.
+        Formation sur les outils que j'utilise au quotidien : console d'éclairage Obsidian Onyx, Capture, Resolume et TouchDesigner.
       </p>
-      
+
       <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
       <div class="mb-4">
-        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
+        <p class="text-gray-500 font-medium mb-2">Formules :</p>
         <ul class="list-none pl-0 space-y-5 text-gray-400">
+
         <li class="flex items-start">
           <span class="text-purple-400 mr-2">•</span>
-        Conceptions de props pour escape rooms comme une bombe sans fils avec un system de désamorçage spécifique.</li>
-        <a href="https://youtu.be/wrQrK_ow9V4" target="_blank" class="text-purple-400 hover:text-purple-300">Voir exemple</a>
+        Formation individuelle (one-on-one).</li>
 
-         <li class="flex items-start">
+        <li class="flex items-start">
           <span class="text-purple-400 mr-2">•</span>
-        Intégration DMX pour servo-aimant, servo-moteur, loquet digital, actuateur ou tout autres mécaniques qui ne se contrôle normalement pas par DMX.
-        </li>
-        </ul>
-      </div>
-      
-      <!-- Note technique (gris foncé + italique) -->
-      <p class="text-gray-600 italic text-sm">
-        
-      </p>
+        Formation de groupe, plus économique par personne.</li>
 
-      <div class="text-center mt-4">
-        <a href="projets.html?tag=Design Électroniques" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
-          Voir les projets
-        </a>
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Blocs de 3 jours minimum (environ 8 h par jour), pour atteindre un vrai palier d'apprentissage.</li>
+        </ul>
       </div>
     </div>
 
@@ -351,108 +441,7 @@
 
 
 
-    <!-- Service Motion -->
-    <div class="service-tile rounded-xl p-6">
-      <div class="mb-4">
-        <img src="pictures/Motion icon.png" alt="Icône Motion" class="w-36 h-36 mx-auto">
-      </div>
-      <h3 class="text-2xl font-bold mb-3 text-center">[ Motion ]</h3>
-      
-      <!-- Description principale (gris clair) -->
-      <p class="text-gray-200 mb-4 leading-relaxed">
-        Animation d'effet visuel pour contenu vidéo ou en intégration expérientielle.
-      </p>
-      
-      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
-      <div class="mb-4">
-        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
-        <ul class="list-none pl-0 space-y-5 text-gray-400">
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Système de layout animé pour diffusion en direct d'un équipe de eSport, sport, de nouvelles indépendante, etc. </li>
-
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Jeu de texte intégré dans une vidéo promotionelle.</li>
-         <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Layout avec contrôle facilité pour émission web ou podcast.</li>
-        </ul>
-      </div>
-      
-      <!-- Note technique (gris foncé + italique) -->
-      <p class="text-gray-600 italic text-sm">
-        
-      </p>
-
-      <div class="text-center mt-4">
-        <a href="projets.html?tag=Motion Design" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
-          Voir les projets
-        </a>
-      </div>
-    </div>
-
-
-
-<!-- spacer -->
-  <div class="max-w-6xl mx-auto px-6 py-5"></div>
-
-
-    <!-- service TimeCode -->
-    <div class="service-tile rounded-xl p-6">
-      <div class="mb-4">
-        <img src="pictures/TimeCode icon.png" alt="Icône TimeCode" class="w-36 h-36 mx-auto">
-      </div>
-      <h3 class="text-2xl font-bold mb-3 text-center">[ TimeCode ]</h3>
-      
-      <!-- Description principale (gris clair) -->
-      <p class="text-gray-200 mb-4 leading-relaxed">
-      Séquence théatral mettant en vedette la synchronisation de l'éclairage, la vidéo, musique/son, effets de tremblement de terre, odeurs, vent, lasers, etc...
-      </p>
-      
-      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
-      <div class="mb-4">
-        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
-        <ul class="list-none pl-0 space-y-5 text-gray-400">
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-          Un film augmenté avec odeurs, effets de lumières et tremblements de terre.</li>
-          <a href="https://youtu.be/8mbosEcnQBE" target="_blank" class="text-purple-400 hover:text-purple-300">Voir exemple</a>
-
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-          Une forêt illuminée avec projection vidéo suivant une trame narrative et musicale.</li>
-          <a href="https://youtu.be/Ax-VjtfyYXk" target="_blank" class="text-purple-400 hover:text-purple-300">Voir exemple</a>
-          
-         <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-          Un escape room avec événements programmés sur timer (changements d'ambiance, extraits audio de personnages).</li>
-        </ul>
-      </div>
-      
-      <!-- Note technique (gris foncé + italique) -->
-      <p class="text-gray-600 italic text-sm">
-        
-      </p>
-
-
-      <div class="text-center mt-4">
-        <a href="projets.html?tag=Séquence/Timecode" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
-          Voir les projets
-        </a>
-      </div>
-    </div>
-
-
-
-
-<!-- spacer -->
-  <div class="max-w-6xl mx-auto px-6 py-5"></div>
-
-
-
-
-    <!-- Service Light -->
+<!-- Service Light -->
     <div class="service-tile rounded-xl p-6">
       <div class="mb-4">
         <img src="pictures/Light icon.png" alt="Icône Opérateur" class="w-36 h-36 mx-auto">
@@ -503,7 +492,203 @@
 
 
 
-    <!-- Service AI -->
+<!-- service TimeCode -->
+    <div class="service-tile rounded-xl p-6">
+      <div class="mb-4">
+        <img src="pictures/TimeCode icon.png" alt="Icône TimeCode" class="w-36 h-36 mx-auto">
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-center">[ TimeCode ]</h3>
+      
+      <!-- Description principale (gris clair) -->
+      <p class="text-gray-200 mb-4 leading-relaxed">
+      Séquence théatral mettant en vedette la synchronisation de l'éclairage, la vidéo, musique/son, effets de tremblement de terre, odeurs, vent, lasers, etc...
+      </p>
+      
+      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
+        <ul class="list-none pl-0 space-y-5 text-gray-400">
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+          Un film augmenté avec odeurs, effets de lumières et tremblements de terre.</li>
+          <a href="https://youtu.be/8mbosEcnQBE" target="_blank" class="text-purple-400 hover:text-purple-300">Voir exemple</a>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+          Une forêt illuminée avec projection vidéo suivant une trame narrative et musicale.</li>
+          <a href="https://youtu.be/Ax-VjtfyYXk" target="_blank" class="text-purple-400 hover:text-purple-300">Voir exemple</a>
+          
+         <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+          Un escape room avec événements programmés sur timer (changements d'ambiance, extraits audio de personnages).</li>
+        </ul>
+      </div>
+      
+      <!-- Note technique (gris foncé + italique) -->
+      <p class="text-gray-600 italic text-sm">
+        
+      </p>
+
+
+      <div class="text-center mt-4">
+        <a href="projets.html?tag=Séquence/Timecode" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
+          Voir les projets
+        </a>
+      </div>
+    </div>
+
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+
+<!-- Service R&D -->
+    <div class="service-tile rounded-xl p-6">
+      <div class="mb-4">
+        <img src="pictures/Recherche icon.png" alt="Icône R&D" class="w-36 h-36 mx-auto">
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-center">[ R&D ]</h3>
+      
+      <!-- Description principale (gris clair) -->
+      <p class="text-gray-200 mb-4 leading-relaxed">
+        Vous avez une idée qui ne se trouve nulle part ? Mes méthodes de recherches, de programmagion et d'utilisation de l'IA peuvent sans doute vous trouver une solution.
+      </p>
+      
+      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
+        <ul class="list-none pl-0 space-y-5 text-gray-400">
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Conception méchanique, programmation, schéma électronique et recherche de composante pour la création de la machine ou jeu, dont vous avez eux l'idée.</li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Intégration d'une nouvelle technologie en context de jeu interactif.</li>
+         <li class="flex items-start">
+
+
+          <span class="text-purple-400 mr-2">•</span>
+        ----</li>
+
+
+        </ul>
+      </div>
+      
+      <!-- Note technique (gris foncé + italique) -->
+      <p class="text-gray-600 italic text-sm">
+        
+      </p>
+
+      <div class="text-center mt-4">
+        <a href="projets.html?tag=YOUR_TAG" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
+          Voir les projets
+        </a>
+      </div>
+    </div>
+
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+
+<!-- Service Motion -->
+    <div class="service-tile rounded-xl p-6">
+      <div class="mb-4">
+        <img src="pictures/Motion icon.png" alt="Icône Motion" class="w-36 h-36 mx-auto">
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-center">[ Motion ]</h3>
+      
+      <!-- Description principale (gris clair) -->
+      <p class="text-gray-200 mb-4 leading-relaxed">
+        Animation d'effet visuel pour contenu vidéo ou en intégration expérientielle.
+      </p>
+      
+      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
+        <ul class="list-none pl-0 space-y-5 text-gray-400">
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Système de layout animé pour diffusion en direct d'un équipe de eSport, sport, de nouvelles indépendante, etc. </li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Jeu de texte intégré dans une vidéo promotionelle.</li>
+         <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Layout avec contrôle facilité pour émission web ou podcast.</li>
+        </ul>
+      </div>
+      
+      <!-- Note technique (gris foncé + italique) -->
+      <p class="text-gray-600 italic text-sm">
+        
+      </p>
+
+      <div class="text-center mt-4">
+        <a href="projets.html?tag=Motion Design" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
+          Voir les projets
+        </a>
+      </div>
+    </div>
+
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+
+<!-- Service consultation -->
+    <div class="service-tile rounded-xl p-6">
+      <div class="mb-4">
+        <img src="pictures/Consultation icon.png" alt="Icône Consultation" class="w-36 h-36 mx-auto">
+      </div>
+      <h3 class="text-2xl font-bold mb-3 text-center">[ Consultation ]</h3>
+      
+      <!-- Description principale (gris clair) -->
+      <p class="text-gray-200 mb-4 leading-relaxed">
+        Consultation technique et technologique pour évaluation d'un projet. 
+      </p>
+      
+      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
+      <div class="mb-4">
+        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
+        <ul class="list-none pl-0 space-y-5 text-gray-400">
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Évaluation d'une pratique spécifique.</li>
+
+        <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Évaluation de la faisabilité d'un projet.</li>
+         <li class="flex items-start">
+          <span class="text-purple-400 mr-2">•</span>
+        Avis sur certain matériel.</li>
+        </ul>
+      </div>
+      
+      <!-- Note technique (gris foncé + italique) -->
+      <p class="text-gray-600 italic text-sm">
+        
+      </p>
+
+
+    </div>
+
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+
+<!-- Service AI -->
     <div class="service-tile rounded-xl p-6">
       <div class="mb-4">
         <img src="pictures/AI icon.png" alt="Icône A.I" class="w-36 h-36 mx-auto">
@@ -563,105 +748,6 @@
       <p class="text-gray-600 italic text-sm">
         
       </p>
-    </div>
-
-
-
-
-<!-- spacer -->
-  <div class="max-w-6xl mx-auto px-6 py-5"></div>
-
-
-
-
-    <!-- Service consultation -->
-    <div class="service-tile rounded-xl p-6">
-      <div class="mb-4">
-        <img src="pictures/Consultation icon.png" alt="Icône Consultation" class="w-36 h-36 mx-auto">
-      </div>
-      <h3 class="text-2xl font-bold mb-3 text-center">[ Consultation ]</h3>
-      
-      <!-- Description principale (gris clair) -->
-      <p class="text-gray-200 mb-4 leading-relaxed">
-        Consultation technique et technologique pour évaluation d'un projet. 
-      </p>
-      
-      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
-      <div class="mb-4">
-        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
-        <ul class="list-none pl-0 space-y-5 text-gray-400">
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Évaluation d'une pratique spécifique.</li>
-
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Évaluation de la faisabilité d'un projet.</li>
-         <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Avis sur certain matériel.</li>
-        </ul>
-      </div>
-      
-      <!-- Note technique (gris foncé + italique) -->
-      <p class="text-gray-600 italic text-sm">
-        
-      </p>
-
-
-    </div>
-
-
-
-
-<!-- spacer -->
-  <div class="max-w-6xl mx-auto px-6 py-5"></div>
-
-
-
-    <!-- Service R&D -->
-    <div class="service-tile rounded-xl p-6">
-      <div class="mb-4">
-        <img src="pictures/Recherche icon.png" alt="Icône R&D" class="w-36 h-36 mx-auto">
-      </div>
-      <h3 class="text-2xl font-bold mb-3 text-center">[ R&D ]</h3>
-      
-      <!-- Description principale (gris clair) -->
-      <p class="text-gray-200 mb-4 leading-relaxed">
-        Vous avez une idée qui ne se trouve nulle part ? Mes méthodes de recherches, de programmagion et d'utilisation de l'IA peuvent sans doute vous trouver une solution.
-      </p>
-      
-      <!-- Exemples en liste à puces (gris moyen + puces violettes) -->
-      <div class="mb-4">
-        <p class="text-gray-500 font-medium mb-2">Exemples d'applications :</p>
-        <ul class="list-none pl-0 space-y-5 text-gray-400">
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Conception méchanique, programmation, schéma électronique et recherche de composante pour la création de la machine ou jeu, dont vous avez eux l'idée.</li>
-
-        <li class="flex items-start">
-          <span class="text-purple-400 mr-2">•</span>
-        Intégration d'une nouvelle technologie en context de jeu interactif.</li>
-         <li class="flex items-start">
-
-
-          <span class="text-purple-400 mr-2">•</span>
-        ----</li>
-
-
-        </ul>
-      </div>
-      
-      <!-- Note technique (gris foncé + italique) -->
-      <p class="text-gray-600 italic text-sm">
-        
-      </p>
-
-      <div class="text-center mt-4">
-        <a href="projets.html?tag=YOUR_TAG" class="inline-block nav-button border-purple-500 hover:bg-purple-500/10 px-4 py-2">
-          Voir les projets
-        </a>
-      </div>
     </div>
   </main>
 
