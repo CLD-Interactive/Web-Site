@@ -11,46 +11,10 @@
   <link rel="apple-touch-icon" href="pictures/tab icon.png">
   <link rel="icon" type="image/png" href="pictures/tab icon.png" sizes="32x32">
   <link rel="icon" type="image/png" href="pictures/tab icon.png" sizes="16x16">
-  <link rel="mask-icon" href="pictures/tab icon.png" color="#5bbad5">
 
   <title>Projets | CLD Interactive</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {},
-      },
-      plugins: [
-        function ({ addUtilities }) {
-          addUtilities({
-            '.scrollbar-thick': {
-              'scrollbar-width': 'auto',
-              '&::-webkit-scrollbar': {
-                height: '16px',
-                backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              },
-              '&::-webkit-scrollbar-thumb': {
-                backgroundColor: '#7c3aed',
-                borderRadius: '8px',
-                border: '3px solid rgba(0, 0, 0, 0.3)',
-              },
-              '&::-webkit-scrollbar-track': {
-                backgroundColor: 'rgba(255, 255, 255, 0.1)',
-                borderRadius: '8px',
-              },
-              '&::-webkit-scrollbar-button': {
-                display: 'none',
-              }
-            },
-            '.will-change-transform': {
-              'will-change': 'transform',
-              'backface-visibility': 'hidden'
-            }
-          });
-        }
-      ]
-    }
-  </script>
+
   <style>
     body {
       min-height: 100vh;
@@ -59,10 +23,10 @@
       padding: 0;
       overflow-x: hidden;
       padding-top: 72px !important;
+      background-color: #000;
     }
+
     #bgCanvas {
-      filter: none !important;
-      -webkit-filter: none !important;
       position: fixed;
       top: 0;
       left: 0;
@@ -71,24 +35,17 @@
       z-index: -1;
       display: block;
     }
+
     #sourceVideo {
       display: none;
     }
-    .fade-in {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
-    }
-    .fade-in.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
 
-    /* Styles de navigation - EXACT SAME AS INDEX */
+    /* Menu et boutons identiques aux autres pages */
     header {
       height: 72px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
+
     .nav-button {
       position: relative;
       display: inline-flex;
@@ -98,11 +55,11 @@
       border: 2px solid;
       border-radius: 0.5rem;
       font-weight: 500;
-      text-decoration: none;
       color: white;
       transition: all 0.3s ease;
       overflow: hidden;
     }
+
     .button-frame {
       position: absolute;
       top: -2px;
@@ -114,15 +71,18 @@
       pointer-events: none;
       transition: all 0.4s ease;
     }
+
     .nav-button:hover .button-frame {
       border-color: rgba(124, 58, 237, 0.8);
       animation: pulseFrame 1.5s infinite;
     }
+
     @keyframes pulseFrame {
       0% { border-color: rgba(124, 58, 237, 0.4); }
       50% { border-color: rgba(124, 58, 237, 0.9); }
       100% { border-color: rgba(124, 58, 237, 0.4); }
     }
+
     #burger-menu {
       transform: translateX(-100%);
       transition: transform 0.3s ease;
@@ -130,223 +90,319 @@
     #burger-menu.open {
       transform: translateX(0);
     }
-    @media (max-width: 767px) {
-      .nav-button {
-        width: 80%;
-        margin: 0.5rem auto;
-        padding: 0.75rem 1.5rem;
-      }
+
+    /* Couleurs de la page Projets (fond bleu électrique) */
+    :root {
+      --accent: #38bdf8;          /* sky-400 */
+      --accent-strong: #0ea5e9;   /* sky-500 */
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent-border: rgba(56, 189, 248, 0.35);
+      --violet: #a78bfa;
+      --panel: rgba(0, 0, 0, 0.65);
     }
 
-    /* Projects specific styles */
-    .lightbox {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      background: rgba(0, 0, 0, 0.9);
+    /* Panneaux sombres sur la vidéo */
+    .panel {
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--accent-border);
+      border-radius: 0.75rem;
+    }
+
+    /* Barre de recherche, collée sous le menu pendant le défilement */
+    #searchbar {
+      position: sticky;
+      top: 80px;
+      z-index: 30;
+    }
+    .more-chip {
+      border-style: dashed;
+      color: var(--accent);
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0.5rem;
+      padding: 0.65rem 0.9rem 0.65rem 2.4rem;
+      color: #fff;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .search-input:focus {
+      border-color: var(--accent);
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 9999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.04);
+      color: #d1d5db;
+      font-size: 0.85rem;
+      line-height: 1.2;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .chip:hover {
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .chip.active {
+      background: var(--accent-strong);
+      border-color: var(--accent-strong);
+      color: #fff;
+    }
+    .chip .count {
+      font-size: 0.7rem;
+      opacity: 0.65;
+    }
+    .chip.empty {
+      opacity: 0.35;
+    }
+
+    .facet-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--violet);
+      min-width: 7.5rem;
+      padding-top: 0.4rem;
+    }
+
+    /* Grille de projets */
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      background: var(--panel);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .project-card:hover,
+    .project-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 30px rgba(56, 189, 248, 0.2);
+      outline: none;
+    }
+    .project-card .thumb {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(135deg, #0c1a3a, #2e1065);
+      overflow: hidden;
+    }
+    .project-card .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+    .project-card:hover .thumb img {
+      transform: scale(1.05);
+    }
+    .thumb-fallback {
+      position: absolute;
+      inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 1000;
+      padding: 1rem;
+      text-align: center;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.5);
     }
-    .lightbox img {
-      max-width: 90vw;
-      max-height: 90vh;
-      border-radius: 0.5rem;
-    }
-    .lightbox-close {
+    .media-badge {
       position: absolute;
-      top: 20px;
-      right: 30px;
-      font-size: 2rem;
-      color: #ffffff;
-      cursor: pointer;
+      bottom: 0.5rem;
+      right: 0.5rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 0.75rem;
+      color: #e5e7eb;
     }
-
-    .bullet-list {
-      list-style-type: none;
-      padding-left: 0;
-      margin-top: 0.5rem;
-    }
-    .bullet-list li {
-      position: relative;
-      padding-left: 1.5rem;
-      margin-bottom: 0.25rem;
-    }
-    .bullet-list li:before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #a78bfa;
-      font-weight: bold;
-    }
-
-    /* Pagination styles - BIG PURPLE BUTTONS IN BOXES */
-    .pagination-container {
-      background: rgba(31, 41, 55, 0.8);
-      backdrop-filter: blur(4px);
-      border-radius: 0.75rem;
-      padding: 2rem;
-      margin-bottom: 2rem;
-      border: 1px solid rgba(124, 58, 237, 0.3);
-      box-shadow: 0 20px 25px -5px rgba(124, 58, 237, 0.2);
-    }
-    .pagination-button {
-      background-color: #7c3aed !important;
-      color: white !important;
-      font-size: 3rem !important;
-      font-weight: bold !important;
-      padding: 0.5rem 1.2rem !important;
-      min-width: 50px !important;
-      line-height: 1 !important;
-      border-radius: 1rem !important;
-      transition: all 0.3s ease !important;
-      border: none !important;
-      box-shadow: 0 10px 15px -3px rgba(124, 58, 237, 0.3) !important;
-      cursor: pointer;
-    }
-    .pagination-button:hover:not(:disabled) {
-      background-color: #8b5cf6 !important;
-      transform: scale(1.1) !important;
-      box-shadow: 0 20px 25px -5px rgba(124, 58, 237, 0.5) !important;
-    }
-    .pagination-button:disabled {
-      background-color: #4c1d95 !important;
-      opacity: 0.5 !important;
-      cursor: not-allowed !important;
-      transform: none !important;
-      box-shadow: none !important;
-    }
-    .pagination-info {
-      color: white !important;
-      font-weight: bold !important;
-      font-size: 1.5rem !important;
-      border-left: 4px solid #7c3aed !important;
-      padding-left: 1.5rem !important;
-      margin-left: 1rem !important;
-    }
-
-    /* Media container styles - THICK SCROLLBAR */
-    .media-scroll-container {
-      width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
+    .mini-tag {
+      font-size: 0.7rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 9999px;
+      background: var(--accent-soft);
+      color: #bae6fd;
       white-space: nowrap;
-      -webkit-overflow-scrolling: touch;
-      margin-bottom: 1rem;
-      padding-bottom: 0.5rem;
-      scrollbar-width: auto;
-      scrollbar-color: #7c3aed rgba(255, 255, 255, 0.1);
     }
-    
-    .media-scroll-container::-webkit-scrollbar {
-      height: 20px;
-      background-color: rgba(0, 0, 0, 0.3);
-    }
-    
-    .media-scroll-container::-webkit-scrollbar-thumb {
-      background-color: #7c3aed;
-      border-radius: 10px;
-      border: 4px solid rgba(0, 0, 0, 0.3);
-    }
-    
-    .media-scroll-container::-webkit-scrollbar-track {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-radius: 10px;
-    }
-    
-    .media-scroll-container::-webkit-scrollbar-button {
+
+    /* Fenêtre de détail d'un projet */
+    #project-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
       display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      overflow-y: auto;
     }
-    
-    .media-flex {
+    #project-modal.open {
       display: flex;
-      gap: 1rem;
-      width: max-content;
-      padding-right: 1rem;
     }
-    
-    .media-item {
-      height: 16rem;
-      width: auto;
-      border-radius: 0.5rem;
-      transition: all 0.3s ease;
-      cursor: pointer;
-      display: inline-block;
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 60rem;
+      background: rgba(5, 10, 25, 0.95);
+      border: 1px solid var(--accent-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .modal-close {
+      position: absolute;
+      top: 0.5rem;
+      right: 0.75rem;
+      z-index: 2;
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 1.75rem;
+      line-height: 1;
+    }
+    .modal-close:hover {
+      background: var(--accent-strong);
+    }
+    .stage {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+    .stage iframe,
+    .stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      object-fit: contain;
+    }
+    .stage-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.6);
+      color: #fff;
+      font-size: 1.25rem;
+    }
+    .stage-nav:hover {
+      background: var(--accent-strong);
+    }
+    .stage-nav.prev { left: 0.5rem; }
+    .stage-nav.next { right: 0.5rem; }
+    .thumbs {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding: 0.5rem;
+      background: rgba(0, 0, 0, 0.5);
+    }
+    .thumbs button {
+      position: relative;
+      flex: none;
+      width: 6rem;
+      aspect-ratio: 16 / 9;
+      border-radius: 0.35rem;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      transition: all 0.15s ease;
+    }
+    .thumbs button.current,
+    .thumbs button:hover {
+      opacity: 1;
+      border-color: var(--accent);
+    }
+    .thumbs img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
     }
-    
-    .media-item:hover {
-      filter: brightness(1.25);
-      transform: scale(1.05);
+    .thumbs .play {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      text-shadow: 0 0 6px #000;
     }
-    
-    .youtube-item {
-      height: 16rem;
-      width: 480px;
-      border-radius: 0.5rem;
-      border: none;
-      display: inline-block;
+    .modal-tag {
+      cursor: pointer;
     }
-    
-    /* Force horizontal layout */
-    .media-flex > * {
-      flex-shrink: 0;
+    .modal-tag:hover {
+      background: var(--accent-strong);
+      color: #fff;
     }
 
-    /* Mobile adjustments */
-    @media (max-width: 640px) {
-      .pagination-button {
-        font-size: 2.5rem !important;
-        padding: 0.5rem 1rem !important;
-        min-width: 40px !important;
-      }
-      .pagination-info {
-        font-size: 1.25rem !important;
-      }
-      .media-item {
-        height: 12rem;
-      }
-      .youtube-item {
-        height: 12rem;
-        width: 360px;
-      }
+    /* Apparition des cartes */
+    .project-card {
+      animation: cardIn 0.35s ease both;
+    }
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card { animation: none; }
+      .project-card:hover { transform: none; }
     }
   </style>
 </head>
 
 <body class="font-sans relative min-h-screen">
-  <!-- Fond vidéo optimisé - EXACT SAME AS INDEX -->
+  <!-- Fond vidéo en tuiles (même effet que Studio, teinte bleue) -->
   <video id="sourceVideo" preload="auto" playsinline muted loop class="hidden">
-    <source src="video/BackDrop.webm" type="video/webm">
-    <source src="video/BackDrop.mp4" type="video/mp4">
+    <source src="video/BackDrop_projets.mp4" type="video/mp4">
   </video>
   <canvas id="bgCanvas"></canvas>
 
-  <!-- Barre de navigation fixe - EXACT SAME AS INDEX -->
+  <!-- Barre de navigation fixe -->
   <header class="bg-black text-white p-4 fixed w-full top-0 z-50 flex justify-between items-center">
-    <!-- Logo + Titre à gauche -->
     <div class="flex items-center space-x-3">
       <img src="pictures/logo side 02.png" alt="Logo" class="w-40 h-11 rounded-md object-cover border-2 border-purple-500">
       <div class="text-xl font-bold"></div>
     </div>
 
-    <!-- Bouton Burger (mobile seulement) -->
     <button id="burger-button" class="md:hidden focus:outline-none">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
     </button>
 
-    <!-- Navigation Desktop (à droite) -->
     <nav class="hidden md:flex items-center space-x-4">
       <a href="index.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
         <span class="button-frame"></span>
         Accueil
       </a>
-      <a href="projets.html" class="nav-button bg-purple-600 border-purple-600 hover:bg-purple-700">
+      <a href="projets.html" class="nav-button bg-sky-600 border-sky-600 hover:bg-sky-700">
         <span class="button-frame"></span>
         Projets
       </a>
@@ -364,14 +420,14 @@
     </nav>
   </header>
 
-  <!-- Menu Burger (mobile) - EXACT SAME AS INDEX -->
+  <!-- Menu Burger (mobile) -->
   <nav id="burger-menu" class="fixed inset-0 bg-black bg-opacity-95 backdrop-blur-md text-white p-10 space-y-4 z-50 md:hidden flex flex-col justify-center">
     <button id="close-burger" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
     <a href="index.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
       <span class="button-frame"></span>
       Accueil
     </a>
-    <a href="projets.html" class="nav-button bg-purple-600 border-purple-600 hover:bg-purple-700 text-center">
+    <a href="projets.html" class="nav-button bg-sky-600 border-sky-600 hover:bg-sky-700 text-center">
       <span class="button-frame"></span>
       Projets
     </a>
@@ -388,398 +444,475 @@
     </a>
   </nav>
 
-  <!-- Your projects content -->
-  <main class="max-w-6xl mx-auto px-4 py-8">
-    <div class="bg-gray-900/80 backdrop-blur-sm p-4 rounded-lg mb-6">
-      <p class="text-sm text-gray-300">
-        <strong class="text-purple-400">Note importante :</strong> La majorité de ces projets ont été réalisés en collaboration avec <a href="https://Cr34te.ca" target="_blank" class="text-purple-400 hover:text-purple-300 underline">Innovations Cr34te</a> et divers partenaires. Chaque description précise mon implication spécifique dans le processus créatif. Les vidéos présentées correspondent aux médias disponibles en archives - certains projets n'ayant malheureusement pas ou peu de documentation visuelle. Ces aperçus ne reflètent pas toujours la qualité finale des réalisations, mais témoignent fidèlement de mon rôle dans chaque production.
+  <main class="max-w-6xl mx-auto px-4 pt-8 pb-20">
+    <!-- Titre encadré -->
+    <div class="panel px-6 py-6 mb-6 max-w-3xl mx-auto text-center">
+      <h1 class="text-5xl font-bold drop-shadow-[0_2px_4px_rgba(14,165,233,1)]">Projets</h1>
+      <p class="text-gray-300 mt-3">
+        <span id="total-count">—</span> projets réalisés. Filtrez par type, technologie ou contexte, ou cherchez un mot-clé.
       </p>
     </div>
 
-    <!-- Pagination controls - TOP -->
-    <div id="pagination-controls-top" class="pagination-container"></div>
-    
-    <!-- Project container -->
-    <div id="project-container" class="space-y-8"></div>
+    <!-- Note sur les collaborations -->
+    <details class="panel px-5 py-3 mb-6 text-sm text-gray-300">
+      <summary class="cursor-pointer text-sky-300 font-semibold">Note sur les collaborations</summary>
+      <p class="mt-2 leading-relaxed">
+        La majorité de ces projets ont été réalisés en collaboration avec <a href="https://Cr34te.ca" target="_blank" rel="noopener" class="text-sky-300 hover:text-sky-200 underline">Innovations Cr34te</a> et divers partenaires. Chaque description précise mon implication spécifique dans le processus créatif. Les vidéos présentées correspondent aux médias disponibles en archives - certains projets n'ayant malheureusement pas ou peu de documentation visuelle. Ces aperçus ne reflètent pas toujours la qualité finale des réalisations, mais témoignent fidèlement de mon rôle dans chaque production.
+      </p>
+    </details>
 
-    <!-- Pagination controls - BOTTOM -->
-    <div id="pagination-controls-bottom" class="pagination-container mt-12"></div>
+    <!-- Recherche et filtres -->
+    <section id="searchbar" class="panel p-3 mb-3">
+      <div class="flex flex-col md:flex-row gap-3 md:items-center">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M20 20l-3.5-3.5"/>
+          </svg>
+          <input id="search" type="search" class="search-input" placeholder="Rechercher : client, techno, événement…" aria-label="Rechercher un projet">
+        </div>
+        <div class="flex items-center gap-3 text-sm">
+          <span id="result-count" class="text-gray-300 whitespace-nowrap"></span>
+          <button id="toggle-filters" type="button" class="md:hidden chip">Filtres</button>
+          <button id="clear-filters" type="button" class="chip hidden">Tout effacer ✕</button>
+        </div>
+      </div>
+    </section>
+    <section id="filters" class="panel p-4 mb-6 hidden md:block">
+      <div id="facets" class="space-y-3"></div>
+    </section>
+
+    <!-- Grille -->
+    <div id="project-grid" class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+    <p id="no-results" class="hidden panel p-6 text-center text-gray-300">
+      Aucun projet ne correspond à ces filtres.
+      <button type="button" class="text-sky-300 underline ml-1" onclick="clearFilters()">Tout effacer</button>
+    </p>
   </main>
 
-  <!-- Lightbox -->
-  <div id="lightbox" class="lightbox hidden">
-    <span id="lightbox-close" class="lightbox-close">&times;</span>
-    <img id="lightbox-img" src="" alt="Zoom image" loading="lazy" />
+  <!-- Détail d'un projet -->
+  <div id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <button type="button" class="modal-close" aria-label="Fermer" onclick="closeProject()">&times;</button>
+      <div id="modal-media"></div>
+      <div class="p-6">
+        <h2 id="modal-title" class="text-2xl md:text-3xl font-bold text-sky-300 mb-3"></h2>
+        <div id="modal-tags" class="flex flex-wrap gap-2 mb-4"></div>
+        <p id="modal-description" class="text-gray-200 leading-relaxed mb-4"></p>
+        <div id="modal-implications"></div>
+        <p id="modal-note" class="text-sm text-gray-500 mt-3 italic"></p>
+        <div class="flex justify-between gap-3 mt-6 pt-4 border-t border-gray-700 text-sm">
+          <button type="button" class="chip" onclick="stepProject(-1)">← Projet précédent</button>
+          <button type="button" class="chip" onclick="stepProject(1)">Projet suivant →</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <script>
-    // Variables globales pour gestion mémoire - EXACT SAME AS INDEX
-    let resources = {
-      intervals: [],
-      observers: [],
-      listeners: []
-    };
-
-    // Fonction de nettoyage - EXACT SAME AS INDEX
-    function cleanupResources() {
-      resources.intervals.forEach(clearInterval);
-      resources.observers.forEach(obs => obs.disconnect());
-      resources.listeners.forEach(({element, type, handler}) => {
-        element.removeEventListener(type, handler);
-      });
-    }
-
-    // Initialisation optimisée - EXACT SAME STRUCTURE AS INDEX
-    document.addEventListener('DOMContentLoaded', () => {
-      // Gestion du background vidéo
-      initBackground();
-      // Initialisation des composants
-      initComponents();
-      // Gestion des événements
-      setupEventListeners();
-      // Menu Burger
-      initBurgerMenu();
-    });
-
-    // Background vidéo optimisé - EXACT SAME AS INDEX
+    // ----- Fond vidéo en tuiles (même code que les autres pages) -----
     function initBackground() {
       const canvas = document.getElementById('bgCanvas');
       const ctx = canvas.getContext('2d', { willReadFrequently: false });
       const video = document.getElementById('sourceVideo');
-      
       let lastUpdate = 0;
-      let isDrawing = false;
-      
+
       function resizeCanvas() {
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
       }
-      
+
       function drawTiles(timestamp) {
-        if (!isDrawing && timestamp - lastUpdate > 32) {
-          isDrawing = true;
+        if (timestamp - lastUpdate > 32) { // ~30fps
           lastUpdate = timestamp;
-          
           if (video.readyState >= 2) {
             const tileSize = Math.min(window.innerWidth / 4, 256);
             const cols = Math.ceil(canvas.width / tileSize);
             const rows = Math.ceil(canvas.height / tileSize);
-            
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            
             for (let y = 0; y < rows; y++) {
               for (let x = 0; x < cols; x++) {
                 ctx.drawImage(video, x * tileSize, y * tileSize, tileSize, tileSize);
               }
             }
           }
-          isDrawing = false;
         }
         requestAnimationFrame(drawTiles);
       }
-      
+
       video.addEventListener('loadeddata', () => {
         resizeCanvas();
         video.play().catch(e => console.log("Autoplay blocked:", e));
         requestAnimationFrame(drawTiles);
       });
-      
-      window.addEventListener('resize', () => {
-        resizeCanvas();
-        requestAnimationFrame(drawTiles);
-      });
-      
+      window.addEventListener('resize', resizeCanvas);
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          video.pause();
-        } else {
-          video.play().catch(e => console.log("Playback error:", e));
-        }
+        if (document.hidden) video.pause();
+        else video.play().catch(e => console.log("Playback error:", e));
       });
     }
 
-    // Initialisation des composants - UPDATED FOR PAGINATION
-    function initComponents() {
-      // Lightbox
-      initLightbox();
-      // Animations d'apparition
-      initAnimations();
-      // Load projects with pagination
-      loadProjects();
-    }
-
-    // Menu Burger - EXACT SAME AS INDEX
     function initBurgerMenu() {
       const burgerBtn = document.getElementById('burger-button');
       const burgerMenu = document.getElementById('burger-menu');
       const closeBurger = document.getElementById('close-burger');
-      
-      burgerBtn.addEventListener('click', function() {
+      burgerBtn.addEventListener('click', () => {
         burgerMenu.classList.add('open');
         document.body.style.overflow = 'hidden';
       });
-      
-      closeBurger.addEventListener('click', function() {
+      const close = () => {
         burgerMenu.classList.remove('open');
         document.body.style.overflow = '';
-      });
-      
-      // Fermer le menu quand on clique sur un lien
-      burgerMenu.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', function() {
-          burgerMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-      });
+      };
+      closeBurger.addEventListener('click', close);
+      burgerMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
     }
 
-    // Lightbox optimisée - EXACT SAME AS INDEX
-    function initLightbox() {
-      const lightbox = document.getElementById('lightbox');
-      const lightboxImg = document.getElementById('lightbox-img');
-      const closeBtn = document.getElementById('lightbox-close');
-      
-      // Remove old listeners
-      if (resources.lightboxListeners) {
-        resources.lightboxListeners.forEach(({element, handler}) => {
-          element.removeEventListener('click', handler);
-        });
+    // ----- Projets -----
+
+    // Regroupement des tags pour les filtres. Un tag absent de ces listes
+    // tombe automatiquement dans « Type de projet ».
+    const FACETS = [
+      {
+        id: 'type',
+        label: 'Type de projet',
+        tags: ['Game', 'Interactif', 'Immersif', 'PixelMap', 'Mapping Vidéo', 'Écran LED',
+               'Séquence/Timecode', 'Design Électroniques', 'UI/UX', 'Collect de Data', 'Tracking',
+               'AI', 'Audio', 'Motion Design', 'Animation 3D', 'Graphisme', 'VidéoClip', 'Lab Session',
+               'Éclairagiste', 'VJ', 'Consultant technique', 'Support technique', 'Pyrotechnie',
+               'Gestion électrique']
+      },
+      {
+        id: 'tech',
+        label: 'Technologies',
+        tags: ['Touchdesigner', 'Arduino/ESP32', 'DMX', 'Resolume', 'Onyx', 'OSC']
+      },
+      {
+        id: 'context',
+        label: 'Contexte',
+        tags: ['Festival', 'Événement corporatif', 'Activation de marque', 'Salon / Convention', 'Sport',
+               'Desjardins', 'Groupe CH/Evenko', 'Cirque du soleil', 'BRP']
       }
-      resources.lightboxListeners = [];
-      
-      function openLightbox(e) {
-        e.preventDefault();
-        const imgSrc = e.target.src;
-        lightbox.classList.remove('hidden');
-        lightboxImg.src = imgSrc;
-      }
-      
-      function closeLightbox() {
-        lightbox.classList.add('hidden');
-        lightboxImg.src = '';
-      }
-      
-      // Add listeners to all images with data-lightbox attribute
-      document.querySelectorAll('img[data-lightbox]').forEach(img => {
-        const handler = (e) => openLightbox(e);
-        img.addEventListener('click', handler);
-        resources.lightboxListeners.push({element: img, handler});
-      });
-      
-      closeBtn.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
+    ];
+
+    // Noms affichés (le tag dans les données reste le même)
+    const TAG_LABELS = {
+      'Game': 'Jeu',
+      'Collect de Data': 'Collecte de données',
+      'Design Électroniques': 'Design électronique',
+      'VidéoClip': 'Vidéoclip',
+      'Touchdesigner': 'TouchDesigner',
+      'Cirque du soleil': 'Cirque du Soleil'
+    };
+    const label = tag => TAG_LABELS[tag] || tag;
+
+    let projects = [];
+    let selected = { type: new Set(), tech: new Set(), context: new Set() };
+    let query = '';
+    let visible = [];      // projets affichés, dans l'ordre
+    let openIndex = -1;    // index dans `visible` du projet ouvert
+    let mediaIndex = 0;
+    const CHIPS_SHOWN = 10;     // chips visibles par groupe avant « + N autres »
+    const expanded = new Set(); // groupes dépliés
+
+    const grid = document.getElementById('project-grid');
+    const facetsEl = document.getElementById('facets');
+
+    const escapeHtml = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const fold = s => String(s ?? '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const slugify = s => fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+    function facetOf(tag) {
+      const f = FACETS.find(f => f.tags.includes(tag));
+      return f ? f.id : 'type';
     }
 
-    // Animations - EXACT SAME AS INDEX
-    function initAnimations() {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      }, { threshold: 0.1 });
-      
-      document.querySelectorAll('.fade-in').forEach(el => {
-        observer.observe(el);
-        resources.observers.push(observer);
-      });
-    }
+    function ytId(m) { return m.startsWith('youtube:') ? m.slice(8) : null; }
 
-    // Gestion des événements globaux - EXACT SAME AS INDEX
-    function setupEventListeners() {
-      // Nettoyage avant déchargement
-      window.addEventListener('beforeunload', cleanupResources);
+    function thumbOf(p) {
+      const img = p.media.find(m => !ytId(m));
+      if (img) return img;
+      const yt = p.media.find(m => ytId(m));
+      return yt ? `https://img.youtube.com/vi/${ytId(yt)}/hqdefault.jpg` : null;
     }
-
-    // Projects specific JavaScript - UPDATED FOR SIMPLE PAGINATION
-    let allProjects = [];
-    let currentPage = 1;
-    const itemsPerPage = 10; // Fixed at 10 projects per page
-    const container = document.getElementById('project-container');
 
     function loadProjects() {
       fetch('projectData.json')
         .then(r => r.json())
         .then(data => {
-          allProjects = data;
-          renderProjects();
+          projects = data.map((p, i) => {
+            const tags = [...new Set((p.tags || []).map(t => t.trim()).filter(Boolean))];
+            const media = (p.images || []).map(m => m.trim()).filter(Boolean);
+            return {
+              ...p, index: i, tags, media,
+              slug: slugify(p.titre),
+              haystack: fold([p.titre, p.description, p.implications, p.note, tags.map(label).join(' ')].join(' '))
+            };
+          });
+          document.getElementById('total-count').textContent = projects.length;
+          readUrl();
+          render();
+          openFromHash();
         })
         .catch(error => {
           console.error('Error loading projects:', error);
-          container.innerHTML = '<p class="text-red-500">Erreur lors du chargement des projets.</p>';
+          grid.innerHTML = '<p class="text-red-400">Erreur lors du chargement des projets.</p>';
         });
     }
 
-    function renderProjects() {
-      if (!allProjects.length) return;
-      
-      // Clear container
-      container.innerHTML = '';
-      
-      // Calculate pagination
-      const startIndex = (currentPage - 1) * itemsPerPage;
-      const endIndex = Math.min(startIndex + itemsPerPage, allProjects.length);
-      const projectsToShow = allProjects.slice(startIndex, endIndex);
-
-      // Render projects
-      projectsToShow.forEach(proj => {
-        const formatDescription = (text) => {
-          if (!text) return '';
-          const urlRegex = /(https?:\/\/[^\s]+)/g;
-          return text.replace(urlRegex, url => {
-            try {
-              let domain = new URL(url).hostname;
-              let reseau = '';
-              let colorClass = 'text-purple-400 hover:text-purple-300';
-              
-              if (domain.includes('instagram.com')) {
-                reseau = 'Instagram';
-                colorClass = 'text-pink-400 hover:text-pink-300';
-              } else if (domain.includes('youtube.com') || domain.includes('youtu.be')) {
-                reseau = 'YouTube';
-                colorClass = 'text-red-400 hover:text-red-300';
-              } else if (domain.includes('linkedin.com')) {
-                reseau = 'LinkedIn';
-                colorClass = 'text-blue-400 hover:text-blue-300';
-              } else if (domain.includes('facebook.com')) {
-                reseau = 'Facebook';
-                colorClass = 'text-blue-600 hover:text-blue-500';
-              } else if (domain.includes('twitter.com') || domain.includes('x.com')) {
-                reseau = 'Twitter';
-                colorClass = 'text-sky-400 hover:text-sky-300';
-              } else if (domain.includes('tiktok.com')) {
-                reseau = 'TikTok';
-                colorClass = 'text-gray-300 hover:text-gray-100';
-              } else {
-                reseau = 'Voir le projet';
-                colorClass = 'text-purple-400 hover:text-purple-300';
-              }
-              
-              return `<a href="${url}" target="_blank" class="font-bold ${colorClass} inline-flex items-center hover:underline">${reseau} ↗</a>`;
-            } catch {
-              return `<a href="${url}" target="_blank" class="text-purple-400 hover:underline">${url}</a>`;
-            }
-          });
-        };
-
-        const div = document.createElement('div');
-        div.className = 'fade-in bg-gray-900/80 backdrop-blur-sm p-6 rounded-lg';
-        
-        // Generate media HTML first (will be at the top)
-        let mediaHtml = '';
-        if (proj.images && Array.isArray(proj.images) && proj.images.length > 0) {
-          const filteredImages = proj.images.filter(img => img && img.trim() !== '');
-          if (filteredImages.length > 0) {
-            mediaHtml = `
-              <div class="media-scroll-container">
-                <div class="media-flex">
-                  ${filteredImages.map(img => {
-                    if (img.startsWith('youtube:')) {
-                      const id = img.split(':')[1];
-                      return `<iframe src="https://www.youtube.com/embed/${id}" class="youtube-item" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                    } else {
-                      return `<img src="${img}" alt="${proj.titre}" class="media-item" data-lightbox />`;
-                    }
-                  }).join('')}
-                </div>
-              </div>
-            `;
-          }
-        }
-
-        // Generate implications list
-        let implicationsList = '';
-        if (proj.implications) {
-          implicationsList = proj.implications
-            .split(' - ')
-            .filter(point => point && point.trim() !== '')
-            .map(point => `<li>${point.trim()}</li>`)
-            .join('');
-        }
-
-        // Build the complete project card with media at the top
-        div.innerHTML = `
-          <div class="flex flex-col gap-4">
-            ${mediaHtml}
-            <div>
-              <h2 class="text-2xl font-bold mb-3 text-purple-300">${proj.titre}</h2>
-              <p class="mb-4 text-gray-200 leading-relaxed">${formatDescription(proj.description)}</p>
-              ${implicationsList ? `
-                <div class="text-sm text-gray-400 mt-3 border-t border-gray-700 pt-3">
-                  <strong class="text-purple-400">Implications :</strong>
-                  <ul class="bullet-list">${implicationsList}</ul>
-                </div>
-              ` : ''}
-              ${proj.note ? `<p class="text-sm text-gray-500 mt-3 italic"><strong>Note :</strong> ${proj.note}</p>` : ''}
-            </div>
-          </div>
-        `;
-        
-        container.appendChild(div);
-        
-        // Trigger animation after a tiny delay
-        setTimeout(() => div.classList.add('visible'), 10);
+    // Filtre : OU à l'intérieur d'un groupe, ET entre les groupes.
+    function matches(p, ignoreFacet) {
+      if (query && !query.split(/\s+/).every(w => p.haystack.includes(w))) return false;
+      return FACETS.every(f => {
+        if (f.id === ignoreFacet || selected[f.id].size === 0) return true;
+        return p.tags.some(t => selected[f.id].has(t));
       });
-
-      // Update pagination controls
-      updatePaginationControls();
-      
-      // Re-attach lightbox listeners to new images
-      setTimeout(() => initLightbox(), 100);
     }
 
-    function updatePaginationControls() {
-      const totalPages = Math.ceil(allProjects.length / itemsPerPage);
-      
-      if (totalPages <= 1) {
-        document.getElementById('pagination-controls-top').innerHTML = '';
-        document.getElementById('pagination-controls-bottom').innerHTML = '';
-        return;
+    function render() {
+      visible = projects.filter(p => matches(p));
+      renderFacets();
+      renderGrid();
+      const n = visible.length;
+      document.getElementById('result-count').textContent = `${n} projet${n > 1 ? 's' : ''}`;
+      const active = query || FACETS.some(f => selected[f.id].size);
+      document.getElementById('clear-filters').classList.toggle('hidden', !active);
+      document.getElementById('no-results').classList.toggle('hidden', n > 0);
+      writeUrl();
+    }
+
+    function renderFacets() {
+      // Compte des tags parmi les projets qui passent les autres filtres
+      facetsEl.innerHTML = '';
+      FACETS.forEach(f => {
+        const pool = projects.filter(p => matches(p, f.id));
+        const counts = {};
+        projects.forEach(p => p.tags.forEach(t => {
+          if (facetOf(t) === f.id) counts[t] = counts[t] || 0;
+        }));
+        pool.forEach(p => p.tags.forEach(t => {
+          if (facetOf(t) === f.id) counts[t]++;
+        }));
+        const tags = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || label(a).localeCompare(label(b)));
+        if (!tags.length) return;
+
+        const row = document.createElement('div');
+        row.className = 'flex flex-col md:flex-row gap-2';
+        row.innerHTML = `<div class="facet-label">${f.label}</div><div class="flex flex-wrap gap-2 flex-1"></div>`;
+        const wrap = row.lastElementChild;
+        const shown = expanded.has(f.id) ? tags : tags.filter((t, k) => k < CHIPS_SHOWN || selected[f.id].has(t));
+        shown.forEach(t => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          const on = selected[f.id].has(t);
+          b.className = 'chip' + (on ? ' active' : '') + (!on && counts[t] === 0 ? ' empty' : '');
+          b.setAttribute('aria-pressed', on);
+          b.innerHTML = `${escapeHtml(label(t))} <span class="count">${counts[t]}</span>`;
+          b.addEventListener('click', () => toggleTag(t));
+          wrap.appendChild(b);
+        });
+        if (tags.length > CHIPS_SHOWN) {
+          const more = document.createElement('button');
+          more.type = 'button';
+          more.className = 'chip more-chip';
+          more.textContent = expanded.has(f.id) ? 'Moins' : `+ ${tags.length - shown.length} autres`;
+          more.addEventListener('click', () => {
+            expanded.has(f.id) ? expanded.delete(f.id) : expanded.add(f.id);
+            renderFacets();
+          });
+          if (expanded.has(f.id) || tags.length > shown.length) wrap.appendChild(more);
+        }
+        facetsEl.appendChild(row);
+      });
+    }
+
+    function renderGrid() {
+      grid.innerHTML = '';
+      visible.forEach((p, i) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'project-card';
+        card.style.animationDelay = Math.min(i, 12) * 30 + 'ms';
+        const thumb = thumbOf(p);
+        const videos = p.media.filter(ytId).length;
+        const photos = p.media.length - videos;
+        const badge = [videos ? `▶ ${videos}` : '', photos ? `▣ ${photos}` : ''].filter(Boolean).join(' · ');
+        card.innerHTML = `
+          <div class="thumb">
+            ${thumb ? `<img src="${escapeHtml(thumb)}" alt="" loading="lazy">` : `<div class="thumb-fallback">${escapeHtml(p.titre)}</div>`}
+            ${badge ? `<span class="media-badge">${badge}</span>` : ''}
+          </div>
+          <div class="p-4 flex flex-col gap-2 flex-1">
+            <h3 class="font-bold text-lg leading-snug">${escapeHtml(p.titre)}</h3>
+            <div class="flex flex-wrap gap-1 mt-auto">
+              ${p.tags.slice(0, 3).map(t => `<span class="mini-tag">${escapeHtml(label(t))}</span>`).join('')}
+              ${p.tags.length > 3 ? `<span class="mini-tag">+${p.tags.length - 3}</span>` : ''}
+            </div>
+          </div>`;
+        card.addEventListener('click', () => openProject(i));
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleTag(tag) {
+      const set = selected[facetOf(tag)];
+      set.has(tag) ? set.delete(tag) : set.add(tag);
+      render();
+    }
+
+    function clearFilters() {
+      FACETS.forEach(f => selected[f.id].clear());
+      query = '';
+      document.getElementById('search').value = '';
+      render();
+    }
+    window.clearFilters = clearFilters;
+
+    // ----- URL : ?tag=…&q=… pour les filtres, #slug pour un projet ouvert -----
+    function readUrl() {
+      const params = new URLSearchParams(location.search);
+      params.getAll('tag').forEach(t => {
+        if (projects.some(p => p.tags.includes(t))) selected[facetOf(t)].add(t);
+      });
+      query = fold(params.get('q') || '').trim();
+      document.getElementById('search').value = params.get('q') || '';
+    }
+
+    function writeUrl() {
+      const params = new URLSearchParams();
+      FACETS.forEach(f => selected[f.id].forEach(t => params.append('tag', t)));
+      const q = document.getElementById('search').value.trim();
+      if (q) params.set('q', q);
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+
+    function openFromHash() {
+      const slug = decodeURIComponent(location.hash.slice(1));
+      if (!slug) return;
+      let i = visible.findIndex(p => p.slug === slug);
+      if (i === -1 && projects.some(p => p.slug === slug)) {
+        clearFilters();
+        i = visible.findIndex(p => p.slug === slug);
       }
-
-      let controls = '<div class="flex items-center justify-center flex-wrap gap-6">';
-      
-      // Previous button
-      controls += `<button class="pagination-button" 
-        onclick="changePage(${currentPage - 1})" ${currentPage === 1 ? 'disabled' : ''}>
-        &lt;
-      </button>`;
-
-      // Next button
-      controls += `<button class="pagination-button" 
-        onclick="changePage(${currentPage + 1})" ${currentPage === totalPages ? 'disabled' : ''}>
-        &gt;
-      </button>`;
-
-      // Project count info
-      const startItem = (currentPage - 1) * itemsPerPage + 1;
-      const endItem = Math.min(currentPage * itemsPerPage, allProjects.length);
-      
-      controls += `<span class="pagination-info">
-        ${startItem}-${endItem} sur ${allProjects.length} projets
-      </span>`;
-      
-      controls += '</div>';
-
-      // Update both pagination containers
-      document.getElementById('pagination-controls-top').innerHTML = controls;
-      document.getElementById('pagination-controls-bottom').innerHTML = controls;
+      if (i !== -1) openProject(i);
     }
 
-    // Make changePage function globally available
-    window.changePage = function(page) {
-      const totalPages = Math.ceil(allProjects.length / itemsPerPage);
-      if (page < 1 || page > totalPages || page === currentPage) return;
-      
-      currentPage = page;
-      renderProjects();
-      
-      // Scroll to top of projects smoothly
-      container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // ----- Détail -----
+    function formatDescription(text) {
+      const urlRegex = /(https?:\/\/[^\s]+)/g;
+      return escapeHtml(text).replace(urlRegex, url => {
+        let name = 'Voir le projet';
+        try {
+          const domain = new URL(url.replace(/&amp;/g, '&')).hostname;
+          if (domain.includes('instagram.com')) name = 'Instagram';
+          else if (domain.includes('youtube.com') || domain.includes('youtu.be')) name = 'YouTube';
+          else if (domain.includes('linkedin.com')) name = 'LinkedIn';
+          else if (domain.includes('facebook.com')) name = 'Facebook';
+          else if (domain.includes('twitter.com') || domain.includes('x.com')) name = 'X';
+          else if (domain.includes('tiktok.com')) name = 'TikTok';
+        } catch (e) { /* lien gardé tel quel */ }
+        return `<a href="${url}" target="_blank" rel="noopener" class="font-bold text-sky-300 hover:underline">${name} ↗</a>`;
+      });
+    }
+
+    function openProject(i) {
+      if (i < 0 || i >= visible.length) return;
+      openIndex = i;
+      mediaIndex = 0;
+      const p = visible[i];
+      document.getElementById('modal-title').textContent = p.titre;
+      document.getElementById('modal-description').innerHTML = formatDescription(p.description);
+      document.getElementById('modal-tags').innerHTML = p.tags
+        .map(t => `<button type="button" class="mini-tag modal-tag" data-tag="${escapeHtml(t)}">${escapeHtml(label(t))}</button>`).join('');
+      document.querySelectorAll('#modal-tags .modal-tag').forEach(b => b.addEventListener('click', () => {
+        const t = b.dataset.tag;
+        closeProject();
+        FACETS.forEach(f => selected[f.id].clear());
+        selected[facetOf(t)].add(t);
+        render();
+        document.getElementById('searchbar').scrollIntoView({ behavior: 'smooth' });
+      }));
+      const points = (p.implications || '').split(' - ').map(s => s.trim()).filter(Boolean);
+      document.getElementById('modal-implications').innerHTML = points.length ? `
+        <div class="text-sm text-gray-300 border-t border-gray-700 pt-3">
+          <strong class="text-violet-300">Mon implication :</strong>
+          <ul class="list-disc pl-5 mt-2 space-y-1">${points.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>
+        </div>` : '';
+      const note = document.getElementById('modal-note');
+      note.innerHTML = p.note ? `<strong>Note :</strong> ${escapeHtml(p.note)}` : '';
+      renderMedia();
+      const modal = document.getElementById('project-modal');
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
+      history.replaceState(null, '', location.pathname + location.search + '#' + p.slug);
+    }
+
+    function renderMedia() {
+      const p = visible[openIndex];
+      const box = document.getElementById('modal-media');
+      if (!p.media.length) { box.innerHTML = ''; return; }
+      const m = p.media[mediaIndex];
+      const id = ytId(m);
+      const stage = id
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?rel=0" title="${escapeHtml(p.titre)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+        : `<img src="${escapeHtml(m)}" alt="${escapeHtml(p.titre)}">`;
+      const nav = p.media.length > 1 ? `
+        <button type="button" class="stage-nav prev" aria-label="Média précédent" onclick="stepMedia(-1)">‹</button>
+        <button type="button" class="stage-nav next" aria-label="Média suivant" onclick="stepMedia(1)">›</button>` : '';
+      const thumbs = p.media.length > 1 ? `<div class="thumbs">${p.media.map((x, k) => {
+        const xid = ytId(x);
+        const src = xid ? `https://img.youtube.com/vi/${encodeURIComponent(xid)}/mqdefault.jpg` : x;
+        return `<button type="button" class="${k === mediaIndex ? 'current' : ''}" onclick="showMedia(${k})" aria-label="Média ${k + 1}">
+          <img src="${escapeHtml(src)}" alt="" loading="lazy">${xid ? '<span class="play">▶</span>' : ''}</button>`;
+      }).join('')}</div>` : '';
+      box.innerHTML = `<div class="stage">${stage}${nav}</div>${thumbs}`;
+    }
+
+    window.showMedia = k => { mediaIndex = k; renderMedia(); };
+    window.stepMedia = d => {
+      const n = visible[openIndex].media.length;
+      if (n < 2) return;
+      mediaIndex = (mediaIndex + d + n) % n;
+      renderMedia();
     };
+    window.stepProject = d => openProject((openIndex + d + visible.length) % visible.length);
+
+    function closeProject() {
+      document.getElementById('project-modal').classList.remove('open');
+      document.getElementById('modal-media').innerHTML = ''; // arrête la vidéo
+      document.body.style.overflow = '';
+      openIndex = -1;
+      history.replaceState(null, '', location.pathname + location.search);
+    }
+    window.closeProject = closeProject;
+
+    function initProjectEvents() {
+      const search = document.getElementById('search');
+      let t;
+      search.addEventListener('input', () => {
+        clearTimeout(t);
+        t = setTimeout(() => { query = fold(search.value).trim(); render(); }, 150);
+      });
+      document.getElementById('clear-filters').addEventListener('click', clearFilters);
+      document.getElementById('toggle-filters').addEventListener('click', () => document.getElementById('filters').classList.toggle('hidden'));
+
+      const modal = document.getElementById('project-modal');
+      modal.addEventListener('click', e => { if (e.target === modal) closeProject(); });
+      document.addEventListener('keydown', e => {
+        if (openIndex === -1) return;
+        if (e.key === 'Escape') closeProject();
+        else if (e.key === 'ArrowRight') stepMedia(1);
+        else if (e.key === 'ArrowLeft') stepMedia(-1);
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initBackground();
+      initBurgerMenu();
+      initProjectEvents();
+      loadProjects();
+    });
   </script>
 </body>
 </html>
