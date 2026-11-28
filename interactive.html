@@ -65,7 +65,7 @@
         margin: 0;
         padding: 0;
         overflow-x: hidden;
-        padding-top: 104px !important; /* 32px barre du haut + 72px menu */
+        padding-top: 112px !important; /* 40px barre du haut + 72px menu */
       }
       #bgCanvas {
         filter: none !important;
@@ -274,46 +274,71 @@
       top: 0;
       left: 0;
       right: 0;
-      height: 32px;
+      height: 40px;
       z-index: 49;
       display: flex;
       justify-content: center;
       align-items: stretch;
-      gap: 2rem;
-      background: #050508;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 0.5rem;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.3), transparent 35%, transparent 65%, rgba(236, 72, 153, 0.3)), #050508;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
     .brand-link {
       display: inline-flex;
       align-items: center;
-      font-size: 0.75rem;
-      letter-spacing: 0.15em;
+      gap: 0.5rem;
+      padding: 0 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: #9ca3af;
-      border-bottom: 2px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
+      color: #e5e7eb;
+      opacity: 0.75;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .brand-link:hover,
+    .brand-link.is-active {
+      opacity: 1;
+      color: #fff;
     }
     .brand-link.interactive:hover,
     .brand-link.interactive.is-active {
-      color: #c4b5fd;
-      border-bottom-color: #8b5cf6;
+      background: rgba(139, 92, 246, 0.35);
+      border-bottom-color: #a78bfa;
+      text-shadow: 0 0 8px #8b5cf6;
     }
     .brand-link.studio:hover,
     .brand-link.studio.is-active {
-      color: #f9a8d4;
-      border-bottom-color: #ec4899;
+      background: rgba(236, 72, 153, 0.35);
+      border-bottom-color: #f472b6;
+      text-shadow: 0 0 8px #ec4899;
+    }
+    @media (max-width: 480px) {
+      .brand-link {
+        padding: 0 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
     }
     #burger-menu .brand-link {
       justify-content: center;
       padding-top: 1rem;
       border-bottom: 0;
+      background: none;
     }
     .site-header {
-      top: 32px;
+      top: 40px;
     }
-    /* Les ancres (#contact, #groupes...) ne passent pas sous le menu fixe */
+    /* Les ancres (#contact, #soumission...) ne passent pas sous le menu fixe */
     [id] {
-      scroll-margin-top: 112px;
+      scroll-margin-top: 120px;
     }
   </style>
 
@@ -335,8 +360,8 @@
     <!-- Barre de navigation fixe -->
     <!-- Barre du haut : choisir entre CLD Interactive et Studio CLD -->
   <nav class="brand-bar" aria-label="Choisir une section">
-    <a href="interactive.html" class="brand-link interactive is-active">CLD Interactive</a>
-    <a href="studio.html" class="brand-link studio">Studio CLD</a>
+    <a href="interactive.html" class="brand-link interactive is-active"><img src="pictures/brand/cld-interactive.png" alt="" class="brand-icon">CLD Interactive</a>
+    <a href="studio.html" class="brand-link studio"><img src="pictures/brand/studio-cld.jpg" alt="" class="brand-icon">Studio CLD</a>
   </nav>
 
   <header class="site-header bg-black text-white p-4 fixed w-full z-50 flex justify-between items-center">
@@ -353,7 +378,7 @@
     <nav class="hidden md:flex items-center space-x-4">
       <a href="interactive.html" class="nav-button bg-purple-600 border-purple-600 hover:bg-purple-700">
         <span class="button-frame"></span>
-        Accueil
+        CLD Interactive
       </a>
       <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
         <span class="button-frame"></span>
@@ -374,7 +399,7 @@
     <button id="close-burger" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fermer">&times;</button>
     <a href="interactive.html" class="nav-button bg-purple-600 border-purple-600 hover:bg-purple-700 text-center">
       <span class="button-frame"></span>
-      Accueil
+      CLD Interactive
     </a>
     <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
       <span class="button-frame"></span>
