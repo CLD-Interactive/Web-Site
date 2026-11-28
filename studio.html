@@ -13,6 +13,8 @@
   
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- EmailJS (formulaire de soumission) -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
   
   <style>
     /* Styles identiques à votre index.html */
@@ -143,6 +145,9 @@
       border-radius: 2px;
       background: #ec4899;
     }
+    .service-tile.featured {
+      border-color: rgba(219, 39, 119, 0.8);
+    }
   </style>
 </head>
 <body class="font-sans relative min-h-screen">
@@ -214,41 +219,94 @@
 
   <!-- Contenu principal -->
   <main class="max-w-6xl mx-auto px-6 py-20">
-    <h1 class="text-5xl font-bold mb-12 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
+    <h1 class="text-5xl font-bold mb-6 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
       Studio
     </h1>
 
-    <p class="text-gray-200 text-lg leading-relaxed text-center max-w-3xl mx-auto mb-12">
-      Services d'enregistrement audio professionnel.
+    <p class="text-2xl font-semibold text-center mb-3">
+      Le son de votre band, tel qu'il sonne en live.
+    </p>
+    <p class="text-gray-300 text-lg leading-relaxed text-center max-w-3xl mx-auto mb-12">
+      J'enregistre directement dans votre local de pratique. Vous jouez comme vous jouez, sans clic obligatoire.
     </p>
 
 
-    <!-- Service Enregistrement -->
-    <div class="service-tile rounded-xl p-6">
-      <h3 class="text-2xl font-bold mb-3 text-center">[ Enregistrement ]</h3>
+    <!-- Formules -->
+    <div class="grid gap-6 md:grid-cols-3">
 
-      <!-- Description principale (gris clair) -->
-      <p class="text-gray-200 mb-4 leading-relaxed">
-        ----
-      </p>
+      <!-- Live off the floor -->
+      <div class="service-tile featured rounded-xl p-6 flex flex-col">
+        <span class="self-center text-xs uppercase tracking-widest bg-pink-600 text-white rounded-full px-3 py-1 mb-3">Recommandée</span>
+        <h3 class="text-2xl font-bold mb-4 text-center">[ Live off the floor ]</h3>
+        <ul class="list-none pl-0 space-y-3 text-gray-200 mb-4">
+          <li class="flex items-start">
+            <span class="text-pink-400 mr-2">•</span>
+            <span><strong>Session 1 :</strong> j'installe mon rig dans votre local et on enregistre le band au complet, en live.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-pink-400 mr-2">•</span>
+            <span><strong>Session 2 :</strong> les voix.</span>
+          </li>
+          <li class="flex items-start">
+            <span class="text-pink-400 mr-2">•</span>
+            <span><strong>Le mix :</strong> je fais 90 % du mix de mon bord. On se retrouve ensuite au studio, sur mes moniteurs KRK 10 pouces, pour le dernier 10 % : ajustements de mix et d'arrangements, ensemble.</span>
+          </li>
+        </ul>
+        <p class="text-gray-400 italic text-sm mt-auto">
+          La façon la plus efficace d'avoir un bon son : moins d'heures, donc moins cher.
+        </p>
+      </div>
 
-      <!-- Exemples en liste à puces (gris moyen + puces magenta) -->
-      <div class="mb-4">
-        <p class="text-gray-500 font-medium mb-2">Exemples :</p>
-        <ul class="list-none pl-0 space-y-5 text-gray-400">
+      <!-- Track par track -->
+      <div class="service-tile rounded-xl p-6 flex flex-col">
+        <h3 class="text-2xl font-bold mb-4 text-center">[ Track par track ]</h3>
+        <p class="text-gray-200 leading-relaxed">
+          Chaque instrument est enregistré séparément. Vous avez plus de contrôle, mais ça prend beaucoup plus d'heures : c'est la formule la plus chère.
+        </p>
+      </div>
 
+      <!-- Mix et master -->
+      <div class="service-tile rounded-xl p-6 flex flex-col">
+        <h3 class="text-2xl font-bold mb-4 text-center">[ Mix et master ]</h3>
+        <p class="text-gray-200 leading-relaxed">
+          Vous avez déjà vos tracks ? Je m'occupe du mix et du master.
+        </p>
+      </div>
+    </div>
+
+    <div class="text-center mt-8">
+      <a href="#soumission" class="inline-block nav-button bg-pink-600 border-pink-600 hover:bg-pink-700 px-6 py-3">
+        Demander une soumission
+      </a>
+    </div>
+
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+    <!-- Pourquoi le live off the floor -->
+    <div class="service-tile rounded-xl p-6 max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold mb-6 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
+        Pourquoi le live off the floor ?
+      </h2>
+      <ul class="list-none pl-0 space-y-3 text-gray-200 mb-6">
         <li class="flex items-start">
           <span class="text-pink-400 mr-2">•</span>
-        ----</li>
-
-        </ul>
-      </div>
-
-      <div class="text-center mt-4">
-        <a href="index.html#contact" class="inline-block nav-button border-pink-500 hover:bg-pink-500/10 px-4 py-2">
-          Réserver
-        </a>
-      </div>
+          Le band garde sa musicalité et son énergie.
+        </li>
+        <li class="flex items-start">
+          <span class="text-pink-400 mr-2">•</span>
+          C'est idéal si vous ne jouez pas au clic, ou si votre force, c'est le show.
+        </li>
+        <li class="flex items-start">
+          <span class="text-pink-400 mr-2">•</span>
+          Moins d'heures, donc moins cher.
+        </li>
+      </ul>
+      <p class="text-gray-300 leading-relaxed border-l-4 border-pink-600 pl-4">
+        <strong class="text-white">La limite, honnêtement :</strong> l'erreur d'un devient l'erreur de tous. Une take manquée, on la refait au complet. Pour un band bien rodé, c'est rarement un problème. Sinon, on en parle avant.
+      </p>
     </div>
 
 
@@ -310,6 +368,31 @@
         </div>
       </div>
     </div>
+
+<!-- spacer -->
+  <div class="max-w-6xl mx-auto px-6 py-5"></div>
+
+
+    <!-- Soumission -->
+    <section id="soumission" class="service-tile rounded-xl p-6 scroll-mt-24">
+      <h2 class="text-3xl font-semibold mb-2">Demander une soumission</h2>
+      <p class="mb-6 text-gray-400">Parle-moi de ton band et de ton projet. Dépôt de 50 % au début du projet.</p>
+
+      <form id="studio-form" class="grid gap-4 md:grid-cols-2">
+        <input type="text" name="from_name" placeholder="Ton nom" required class="bg-gray-800 p-3 rounded text-white">
+        <input type="email" name="reply_to" placeholder="Ton e-mail" required class="bg-gray-800 p-3 rounded text-white">
+        <input type="text" name="band" placeholder="Nom du band" required class="bg-gray-800 p-3 rounded text-white md:col-span-2">
+        <input type="text" name="project" placeholder="Nom du projet (album, EP, single...)" required class="bg-gray-800 p-3 rounded text-white md:col-span-2">
+
+        <textarea name="message" placeholder="Ton message : formule, nombre de chansons, échéancier..." required class="md:col-span-2 bg-gray-800 p-3 rounded text-white h-32"></textarea>
+
+        <button type="submit" class="md:col-span-2 bg-pink-700 hover:bg-pink-600 transition-colors p-3 rounded text-white">
+          Envoyer
+        </button>
+
+        <div id="form-message" class="md:col-span-2 hidden p-3 rounded text-center"></div>
+      </form>
+    </section>
   </main>
 
   <script>
@@ -337,6 +420,8 @@
       initBurgerMenu();
       // Lecteurs MP3
       initPlayers();
+      // Formulaire de soumission
+      initStudioForm();
     });
 
     // Background vidéo optimisé
@@ -506,6 +591,72 @@
         if (!current) return;
         current.querySelector('.track-fill').style.width = '0';
         current.querySelector('.track-time').textContent = '0:00';
+      });
+    }
+
+    // Formulaire de soumission (même service EmailJS que l'accueil)
+    function initStudioForm() {
+      emailjs.init('7_SvlQCn95E1KlTrv');
+
+      document.getElementById('studio-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const form = e.target;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        const messageDiv = document.getElementById('form-message');
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi...';
+        messageDiv.classList.add('hidden');
+        messageDiv.textContent = '';
+
+        // Timeout de sécurité (8 secondes max)
+        const timeoutId = setTimeout(() => {
+          showError("Délai d'attente dépassé");
+        }, 8000);
+
+        try {
+          // 🎵 dans le sujet pour filtrer les demandes studio dans Gmail
+          const response = await emailjs.send('service_qhgsx5h', 'template_4a2t8nh', {
+            subject: `[🎵 Studio] ${form.band.value} - ${form.project.value}`,
+            from_name: form.from_name.value,
+            reply_to: form.reply_to.value,
+            company: form.band.value,
+            type: 'Studio',
+            type_emoji: '🎵',
+            project: form.project.value,
+            message: form.message.value
+          });
+
+          clearTimeout(timeoutId);
+
+          if (response.status === 200) {
+            showSuccess();
+            form.reset();
+          } else {
+            showError("Erreur inattendue");
+          }
+
+        } catch (error) {
+          clearTimeout(timeoutId);
+          showError(error.text || "Erreur réseau");
+        }
+
+        function showSuccess() {
+          messageDiv.textContent = '✓ Message envoyé !';
+          messageDiv.className = 'md:col-span-2 p-3 bg-green-600 text-white rounded text-center';
+          submitBtn.textContent = 'Envoyé !';
+          setTimeout(() => {
+            submitBtn.textContent = 'Envoyer';
+            submitBtn.disabled = false;
+          }, 2000);
+        }
+
+        function showError(msg) {
+          messageDiv.textContent = '✗ ' + msg;
+          messageDiv.className = 'md:col-span-2 p-3 bg-red-600 text-white rounded text-center';
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Réessayer';
+        }
       });
     }
 
