@@ -10,7 +10,7 @@
 {
 "titre": "Projet ECHO – Desjardins (3 éditions)",
 "description": "Structure hexagonale représentant un magnétophone. Quand les gens parlent ou crient dedans, ça active la lumière de façon exponentielle selon leur voix. https://www.tiktok.com/@uglyandtraveling/video/7444034857115585814?q=calvacade%20of%20light&t=1752262807555",
-"tags": ["PixelMap", "AI", "Interactif", "Collect de Data", "Activation de marque", "Audio", "Desjardins", "Touchdesigner", ""],
+"tags": ["PixelMap", "AI", "Interactif", "Activation de marque", "Audio", "Desjardins", "Touchdesigner", ""],
 "images": ["youtube:MVsuHatjMTc", "pictures/Hexaphone/Echo 1.jpg", "pictures/Hexaphone/Echo 2.jpg", "", "", "", "", "", ""],
 "implications": "Intégration de microphones e609 dans la structure - Intégration d'IA qui segmente la voix humaine pour supprimer les bruits ambiants indésirables - Intégration d'effets sonores ludiques - Collecte de data sur le nombre d'activations - Programmation interactive du LED",
 "note": ""
@@ -34,7 +34,7 @@
 {
 "titre": "Le Cube Énergir",
 "description": "Questionnaire interactif dans un container. Questions sur Énergir posées sur un écran central, les joueurs répondent avec les écrans tactiles sur les côtés.",
-"tags": ["Arduino/ESP32", "DMX", "UI/UX", "Interactif", "Collect de Data", "Touchdesigner", "Activation de marque", "", ""],
+"tags": ["Arduino/ESP32", "DMX", "UI/UX", "Interactif", "Touchdesigner", "Activation de marque", "", ""],
 "images": ["youtube:LK5CJSxtywA", "", "", "", "", "", "", "", ""],
 "implications": "Intégration des graphismes fournis par un motion designer - Programmation de la mécanique de jeu - Intégration et programmation d'une télécommande infrarouge pour modifier le jeu par les agents d'activation sur place - Installation de la régie en équipe - Programmation des cues DMX - Collection de données sur le nombre de joueurs participants",
 "note": ""
@@ -130,7 +130,7 @@
 {
 "titre": "Stunt Desjardins - Tournée interactive universitaire",
 "description": "Un chapiteau qui faisait le tour des universités pour tester les choix financiers des étudiants sur 10 écrans. Différentes façons de répondre : boutons, sensor de lumière, widgets sur iPad, planche à équilibre, activité de scrap booking. Chaque réponse déclenchait un tremblement de terre sous leurs pieds.",
-"tags": ["Arduino/ESP32", "DMX", "UI/UX", "Interactif", "Collect de Data", "Touchdesigner", "Activation de marque", "Design Électroniques", "Desjardins"],
+"tags": ["Arduino/ESP32", "DMX", "UI/UX", "Interactif", "Touchdesigner", "Activation de marque", "Design Électroniques", "Desjardins"],
 "images": ["youtube:sVj4EZt_cL0", "", "", "", "", "", "", "", ""],
 "implications": "Proposition de concepts au client - Intégration des graphismes et vidéos - Animation d'assets graphiques pour widgets - Recherche et montage audio (musique et son ambiophonique) - Montage des séquences audio \"Butt kicker\" pour les tremblements - Conception et fabrication de sensor box UDP - Assemblage de câblage bundle type tournée - Montage de rack custom audio/éclairage - Programmation de fixtures DMX - Récolte de data sur les réponses - Installation et démontage quotidien",
 "note": ""
@@ -138,7 +138,7 @@
 {
 "titre": "Combat des Rythmes – Desjardins",
 "description": "Système d'écoute et de vote pour artistes musicaux de la relève incluant un défilement des paroles. Trois écrans tactiles et écran de compilation des résultats.",
-"tags": ["UI/UX", "Game", "Interactif", "Collect de Data", "Festival", "Activation de marque", "Desjardins", "Touchdesigner", ""],
+"tags": ["UI/UX", "Game", "Interactif", "Festival", "Activation de marque", "Desjardins", "Touchdesigner", ""],
 "images": ["youtube:jxbGZ-WUi7A", "", "", "", "", "", "", "", ""],
 "implications": "Mécanique de jeu - Assemblage graphique et motion - Récolte et interprétation des données - Installation - Logistique - Proposition de graphisme",
 "note": ""
@@ -194,7 +194,7 @@
 {
 "titre": "Jeu de moto Can-Am – BRP x Cirque du Soleil",
 "description": "Jeu d’arcade sur moto durant une tournée Cirque du Soleil avec Can-Am. Arrêtez une impulsion électrique au bon moment pour gagner !",
-"tags": ["Arduino/ESP32", "UI/UX", "Game", "Audio", "Cirque du soleil", "BRP", "", "", ""],
+"tags": ["Arduino/ESP32", "UI/UX", "Game", "Audio", "BRP", "", "", ""],
 "images": ["youtube:sZfNUQXO_O4", "", "", "", "", "", "", "", ""],
 "implications": "Programmation du jeu - Intégration et animation des visuels fournis - Menu secret pour réglage langue/difficulté - Intégration de quatre langues (FR, EN, IT, DE)",
 "note": ""
@@ -282,7 +282,7 @@
 {
 "titre": "Le Foyer chanceux Loto-Québec - Festival Montréal en Lumière",
 "description": "Gros \"feu de camp\" en lumière LED sur la place des festivals. 10 chaises munies de boutons d'arcade disposées autour du feu. Première phase : le feu s'éteint et les participants doivent le rallumer en appuyant sur leur bouton quand celui-ci s'allume. À chaque appui synchronisé, le feu flash devant eux et reprend de l'intensité jusqu'à être complètement allumé. Deuxième phase : les chaises s'allument de façon aléatoire et si une chaise reste allumée, elle gagne un prix. Si c'est le feu qui reste allumé, \"la maison a gagné\".",
-"tags": ["Arduino/ESP32", "PixelMap", "Groupe CH/Evenko", "Game", "Design Électroniques", "Collect de Data", "Touchdesigner", "Festival", "Activation de marque"],
+"tags": ["Arduino/ESP32", "PixelMap", "Groupe CH/Evenko", "Game", "Design Électroniques", "Touchdesigner", "Festival", "Activation de marque"],
 "images": ["youtube:ajmZPZ9-l4c", "", "", "", "", "", "", "", ""],
 "implications": "Participation à l'idéation du concept - Fabrication de boutons d'arcade LED étanches - Intégration dans le mobilier - Planification du matériel nécessaire - Montage de la régie - Programmation du jeu avec système de gagnant aléatoire et limité par un nombre spécifique par jour - Programmation de l'éclairage - Collecte de données sur le nombre de participants et le nombre de gagnants - Intégration d'un système de contrôle en ligne pour support technique à distance",
 "note": ""
@@ -322,7 +322,7 @@
 {
 "titre": "Questionnaire Chevrolet avec Richardson Zéphir – Festival Juste pour rire",
 "description": "Deux questionnaires sur le Chevrolet TrailBlazer et Trax. Vidéos animées par Richardson Zéphyr.",
-"tags": ["UI/UX", "Collect de Data", "Touchdesigner", "Festival", "Activation de marque", "", "", "", ""],
+"tags": ["UI/UX", "Touchdesigner", "Festival", "Activation de marque", "", "", "", ""],
 "images": ["youtube:zkhdiuuzVuE", "youtube:2cnIPFLxFRg", "", "", "", "", "", "", ""],
 "implications": "Programmation du jeu - Intégration de visuels dans le jeu",
 "note": ""
@@ -370,7 +370,7 @@
 {
 "titre": "Borne Nico-Rencontre - Société du Cancer Canada",
 "description": "La Société du Cancer du Canada cherchait à créer une borne pour faire une tournée dans les écoles pour adultes afin de sensibiliser les étudiants aux risques du tabac et des vapoteuses.",
-"tags": ["UI/UX", "Collect de Data", "Touchdesigner", "", "", "", "", "", ""],
+"tags": ["UI/UX", "Touchdesigner", "", "", "", "", "", ""],
 "images": ["youtube:VwkAdAxLLGA", "", "", "", "", "", "", "", ""],
 "implications": "Consultant à la table d'idées - Proposition et conception de widgets pour répondre aux questions - UI/UX- Programmation - Collecte de données sur le nombre d'utilisateurs et leurs réponses - Système de pointage et fins alternatives selon le pointage - Création de graphismes manquants",
 "note": ""
@@ -402,7 +402,7 @@
 {
 "titre": "Vert le But – Centre Bell (2 éditions)",
 "description": "Jeu éducatif sur le tri des matières résiduelles, utilisant des écrans et boutons d’arcade. Les réponses influençaient un système de pointage visible sur un troisième écran positionné plus haut, avec un affichage inspiré des panneaux de score de hockey.",
-"tags": ["Design Électroniques", "Motion Design", "Collect de Data", "Game", "Touchdesigner", "Activation de marque", "Groupe CH/Evenko", "", ""],
+"tags": ["Design Électroniques", "Motion Design", "Game", "Touchdesigner", "Activation de marque", "Groupe CH/Evenko", "", ""],
 "images": ["youtube:5DUBbQEB_So", "pictures/Vert le But/vert le but 01.jpg", "", "", "", "", "", "", ""],
 "implications": "Programmation de la logique de jeu - Intégration des assets graphiques fournis par une graphiste - Conception et fabrication d’une sensor box (OSC) - Installation sur site",
 "note": ""
@@ -506,7 +506,7 @@
 {
 "titre": "Borne Point Scène – IGA",
 "description": "Pour la promotion des points Scène, IGA cherche à créer une borne avec jeu interactif pour gagner des points scène servant à l'achat de produits d'épicerie.",
-"tags": ["UI/UX", "Game", "Collect de Data", "Touchdesigner", "Activation de marque", "", "", "", ""],
+"tags": ["UI/UX", "Game", "Touchdesigner", "Activation de marque", "", "", "", ""],
 "images": ["youtube:UolQlGr_05I", "", "", "", "", "", "", "", ""],
 "implications": "Aide à la conception du projet - Programmation d'un jeu avec système de probabilités de style \"urnes\" - Intégration et animation des graphismes fournis par un infographe - Collecte de données sur le nombre de joueurs participants et le nombre de points distribués",
 "note": "Graphisme: Sebastien Sigouin-Couturier"
@@ -514,7 +514,7 @@
 {
 "titre": "Questionnaire de parcours Bénéva – Festival Juste pour rire",
 "description": "Questionnaire servant à diriger les gens vers la meilleure scène selon leurs goûts humoristiques.",
-"tags": ["UI/UX", "Collect de Data", "Touchdesigner", "Festival", "Activation de marque", "Consultant technique", "Groupe CH/Evenko", "", ""],
+"tags": ["UI/UX", "Touchdesigner", "Festival", "Activation de marque", "Consultant technique", "Groupe CH/Evenko", "", ""],
 "images": ["youtube:JweIq5UGCsI", "", "", "", "", "", "", "", ""],
 "implications": "Programmation d'un questionnaire - Système d'envoi par courriel automatique - Rendu 3D d'une map du Quartier des Spectacles avec mouvements de caméra - Ajout de motion design",
 "note": ""
@@ -522,7 +522,7 @@
 {
 "titre": "Quiz du CN - Festival Montréal en Lumière",
 "description": "Questionnaire sur le Canadien National sur Écran tactile",
-"tags": ["UI/UX", "Collect de Data", "Touchdesigner", "Activation de marque", "Festival", "Groupe CH/Evenko", "", "", ""],
+"tags": ["UI/UX", "Touchdesigner", "Activation de marque", "Festival", "Groupe CH/Evenko", "", "", ""],
 "images": ["youtube:JPepnQViweI", "", "", "", "", "", "", "", ""],
 "implications": "Programmation du questionnaire - Intégration de graphismes fournis par le client - Récolte de courriel pour concours",
 "note": ""
