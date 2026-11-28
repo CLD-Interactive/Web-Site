@@ -148,6 +148,30 @@
     .service-tile.featured {
       border-color: rgba(219, 39, 119, 0.8);
     }
+    /* Vidéo d'intro du studio */
+    .studio-hero {
+      position: relative;
+      width: min(420px, 85vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 28px;
+      overflow: hidden;
+      /* Vignette : bords qui fondent vers la transparence */
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+        linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 14%, #000 86%, transparent),
+        linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+      mask-composite: intersect;
+    }
+    .studio-hero video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
   </style>
 </head>
 <body class="font-sans relative min-h-screen">
@@ -219,6 +243,15 @@
 
   <!-- Contenu principal -->
   <main class="max-w-6xl mx-auto px-6 py-20">
+    <!-- Vidéo d'intro : rognage aux coins arrondis + vignette en alpha.
+         Le conteneur porte le masque, pour qu'un futur calque (loop de glitch)
+         ajouté par-dessus soit masqué de la même façon. -->
+    <div class="studio-hero mx-auto mb-10">
+      <video id="studioHeroVideo" autoplay muted playsinline preload="auto">
+        <source src="video/Studio MD motion_1080p.mp4" type="video/mp4">
+      </video>
+    </div>
+
     <!-- Intro -->
     <div class="service-tile rounded-xl px-6 py-8 mb-12 max-w-3xl mx-auto">
     <h1 class="text-5xl font-bold mb-6 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
