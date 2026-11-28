@@ -1,924 +1,194 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="dark">
+  <title>CLD Interactive · Studio CLD</title>
+  <meta name="description" content="CLD Interactive : installations interactives, jeux, intégration technologique et direction technique. Studio CLD : enregistrement de bands en live off the floor, mix et master.">
 
-      <!-- Favicon standard -->
-      <link rel="icon" href="pictures/tab icon.png" type="image/x-icon">
+  <link rel="icon" href="pictures/tab icon.png" type="image/x-icon">
+  <link rel="icon" type="image/png" href="pictures/tab icon.png" sizes="32x32">
 
-      <!-- Pour les appareils Apple -->
-      <link rel="apple-touch-icon" href="pictures/tab icon.png">
+  <style>
+    :root {
+      --interactive: #8b5cf6;
+      --interactive-soft: rgba(139, 92, 246, 0.35);
+      --studio: #ec4899;
+      --studio-soft: rgba(236, 72, 153, 0.35);
+    }
 
-      <!-- Pour les navigateurs modernes (PNG recommandé) -->
-      <link rel="icon" type="image/png" href="pictures/tab icon.png" sizes="32x32">
-      <link rel="icon" type="image/png" href="pictures/tab icon.png" sizes="16x16">
+    * { box-sizing: border-box; }
 
-      <!-- Optionnel : Favicon pour Safari (macOS) -->
-      <link rel="mask-icon" href="pictures/tab icon.png" color="#5bbad5">
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
 
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(139, 92, 246, 0.18), transparent 55%),
+        radial-gradient(ellipse at 80% 50%, rgba(236, 72, 153, 0.18), transparent 55%),
+        #050508;
+      color: #f0f0f0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
 
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="darkreader-lock">
-    <meta name="color-scheme" content="light dark">
+    .intro {
+      margin: 0 0 2rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      text-align: center;
+    }
 
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
-    <script>emailjs.init('user_yourUserIdHere');</script>
+    /* Une « porte » par section. auto-fit : une 3e porte s'ajoute toute seule. */
+    .doors {
+      width: 100%;
+      max-width: 64rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+      gap: 1.5rem;
+    }
 
-    <title>CLD Interactive</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {},
-        },
-        plugins: [
-          function ({ addUtilities }) {
-            addUtilities({
-              '.scrollbar-thin': {
-                'scrollbar-width': 'thin',
-                '&::-webkit-scrollbar': {
-                  height: '6px',
-                },
-                '&::-webkit-scrollbar-thumb': {
-                  backgroundColor: '#7c3aed',
-                  borderRadius: '4px',
-                },
-                '&::-webkit-scrollbar-track': {
-                  backgroundColor: 'transparent',
-                }
-              },
-              '.will-change-transform': {
-                'will-change': 'transform',
-                'backface-visibility': 'hidden'
-              }
-            });
-          }
-        ]
-      }
-    </script>
-    <style>
+    .door {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(0, 0, 0, 0.55);
+      color: inherit;
+      text-decoration: none;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .door:hover,
+    .door:focus-visible {
+      transform: translateY(-6px);
+      outline: none;
+    }
+    .door.interactive:hover,
+    .door.interactive:focus-visible {
+      border-color: var(--interactive);
+      box-shadow: 0 0 40px var(--interactive-soft);
+    }
+    .door.studio:hover,
+    .door.studio:focus-visible {
+      border-color: var(--studio);
+      box-shadow: 0 0 40px var(--studio-soft);
+    }
 
+    /* Logo : coins arrondis et bords en fondu, comme la vidéo de Studio */
+    .door-logo {
+      width: min(16rem, 60vw);
+      aspect-ratio: 1 / 1;
+      border-radius: 48px;
+      overflow: hidden;
+      background: #111114;
+      -webkit-mask-image:
+        linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+        linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to right, transparent, #000 8%, #000 92%, transparent),
+        linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
+      mask-composite: intersect;
+      transition: transform 0.4s ease;
+    }
+    .door:hover .door-logo {
+      transform: scale(1.04);
+    }
+    .door-logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
 
-      body {
-        min-height: 100vh;
-        color: #f0f0f0;
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-        padding-top: 72px !important;
-      }
-      #bgCanvas {
-        filter: none !important;
-        -webkit-filter: none !important;
-      }
-      #bgCanvas {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        z-index: -1;
-        display: block;
-      }
-      #sourceVideo {
-        display: none;
-      }
-      .fade-in {
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.8s ease, transform 0.8s ease;
-      }
-      .fade-in.visible {
-        opacity: 1;
-        transform: translateY(0);
-      }
-      .lightbox {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100vw;
-        height: 100vh;
-        background: rgba(0, 0, 0, 0.85);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        z-index: 1000;
-      }
-      .lightbox img {
-        max-width: 90vw;
-        max-height: 90vh;
-        border-radius: 0.5rem;
-      }
-      .lightbox-close {
-        position: absolute;
-        top: 20px;
-        right: 30px;
-        font-size: 2rem;
-        color: #ffffff;
-        cursor: pointer;
-      }
-      
-      /* Carrousel optimisé */
-      .youtube-carousel {
-        position: relative;
-        max-width: 100%;
-        margin: 0 auto;
-        padding: 2rem 0;
-        contain: strict;
-      }
-      .carousel-container {
-        position: relative;
-        overflow: hidden;
-        border-radius: 0.5rem;
-      }
-      .carousel-track {
-        display: flex;
-        transition: transform 0.5s ease;
-        will-change: transform;
-      }
-      .carousel-item {
-        min-width: 100%;
-        padding: 0 1rem;
-        box-sizing: border-box;
-      }
-      .carousel-item iframe {
-        width: 100%;
-        height: 500px;
-        border-radius: 0.5rem;
-        border: none;
-        loading: lazy;
-      }
-      @media (max-width: 768px) {
-        .carousel-item iframe {
-          height: 300px;
-        }
-      }
-      .carousel-nav {
-        position: absolute;
-        top: 50%;
-        transform: translateY(-50%);
-        width: 100%;
-        display: flex;
-        justify-content: space-between;
-        z-index: 10;
-      }
-      .carousel-btn {
-        background: rgba(0, 0, 0, 0.7);
-        color: white;
-        border: none;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        font-size: 1.5rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.3s ease;
-        margin: 0 1rem;
-      }
-      .carousel-btn:hover {
-        background: rgba(124, 58, 237, 0.9);
-      }
-      .carousel-dots {
-        display: flex;
-        justify-content: center;
-        margin-top: 1rem;
-      }
-      .carousel-dot {
-        width: 12px;
-        height: 12px;
-        border-radius: 50%;
-        background: #4B5563;
-        margin: 0 5px;
-        cursor: pointer;
-        transition: background 0.3s ease;
-      }
-      .carousel-dot.active {
-        background: #7C3AED;
-      }
+    .door h2 {
+      margin: 1.25rem 0 0.25rem;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+    .door.interactive h2 { text-shadow: 0 2px 8px var(--interactive); }
+    .door.studio h2 { text-shadow: 0 2px 8px var(--studio); }
 
-      /* Styles de navigation */
-      header {
-        height: 72px;
-        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
-      }
-      .nav-button {
-        position: relative;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        padding: 0.5rem 1rem;
-        border: 2px solid;
-        border-radius: 0.5rem;
-        font-weight: 500;
-        text-decoration: none;
-        color: white;
-        transition: all 0.3s ease;
-        overflow: hidden;
-      }
-      .button-frame {
-        position: absolute;
-        top: -2px;
-        left: -2px;
-        right: -2px;
-        bottom: -2px;
-        border: 2px solid transparent;
-        border-radius: 0.5rem;
-        pointer-events: none;
-        transition: all 0.4s ease;
-      }
-      .nav-button:hover .button-frame {
-        border-color: rgba(124, 58, 237, 0.8);
-        animation: pulseFrame 1.5s infinite;
-      }
-      @keyframes pulseFrame {
-        0% { border-color: rgba(124, 58, 237, 0.4); }
-        50% { border-color: rgba(124, 58, 237, 0.9); }
-        100% { border-color: rgba(124, 58, 237, 0.4); }
-      }
-      #burger-menu {
-        transform: translateX(-100%);
-        transition: transform 0.3s ease;
-      }
-      #burger-menu.open {
-        transform: translateX(0);
-      }
-      @media (max-width: 767px) {
-        .nav-button {
-          width: 80%;
-          margin: 0.5rem auto;
-          padding: 0.75rem 1.5rem;
-        }
-      }
+    .tagline {
+      margin: 0 0 0.9rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      font-weight: 600;
+    }
+    .door.interactive .tagline { color: #a78bfa; }
+    .door.studio .tagline { color: #f9a8d4; }
 
-      video {
-        pointer-events: none; /* Prevents interaction */
-        user-select: none;    /* Prevents text selection */
-      }
+    .desc {
+      margin: 0 0 1.5rem;
+      max-width: 22rem;
+      line-height: 1.6;
+      color: #d1d5db;
+    }
 
+    .enter {
+      margin-top: auto;
+      display: inline-block;
+      padding: 0.6rem 1.4rem;
+      border-radius: 0.5rem;
+      border: 2px solid;
+      font-weight: 600;
+      transition: background 0.2s ease;
+    }
+    .door.interactive .enter { border-color: var(--interactive); }
+    .door.studio .enter { border-color: var(--studio); }
+    .door.interactive:hover .enter { background: var(--interactive); }
+    .door.studio:hover .enter { background: var(--studio); }
 
-      /* Bande YouTube responsive */
-      @media (max-width: 768px) {
-        .youtube-banner {
-          height: 250px !important; /* ajuste selon ton goût */
-        }
-      }
+    @media (max-width: 640px) {
+      body { justify-content: flex-start; }
+      .door { padding: 1.5rem 1rem; }
+      .door-logo { width: 9rem; border-radius: 32px; }
+      .door h2 { font-size: 1.6rem; margin-top: 0.9rem; }
+    }
 
+    @media (prefers-reduced-motion: reduce) {
+      .door, .door-logo { transition: none; }
+      .door:hover, .door:hover .door-logo { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <h1 class="intro">Choisissez votre univers</h1>
 
-
-
-    </style>
-
-
-
-  </head>
-
-
-
-
-  <body class="font-sans relative min-h-screen">
-    <!-- Fond vidéo optimisé -->
-    <video id="sourceVideo" preload="auto" playsinline muted loop class="hidden">
-      <source src="video/BackDrop.webm" type="video/webm">
-      <source src="video/BackDrop.mp4" type="video/mp4">
-    </video>
-    <canvas id="bgCanvas"></canvas>
-
-    <!-- Barre de navigation fixe -->
-    <header class="bg-black text-white p-4 fixed w-full top-0 z-50 flex justify-between items-center">
-      <!-- Logo + Titre à gauche -->
-      <div class="flex items-center space-x-3">
-        <img src="pictures/logo side 02.png" alt="Logo" class="w-40 h-11 rounded-md object-cover border-2 border-purple-500">
-        <div class="text-xl font-bold"></div>
+  <main class="doors">
+    <a href="interactive.html" class="door interactive">
+      <div class="door-logo">
+        <img src="pictures/brand/cld-interactive.png" alt="">
       </div>
+      <h2>CLD Interactive</h2>
+      <p class="tagline">SYNC. PLAY. GLOW</p>
+      <p class="desc">Installations interactives, jeux, intégration technologique et direction technique pour l'événementiel.</p>
+      <span class="enter">Entrer →</span>
+    </a>
 
-      <!-- Bouton Burger (mobile seulement) -->
-      <button id="burger-button" class="md:hidden focus:outline-none">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
-        </svg>
-      </button>
-
-      <!-- Navigation Desktop (à droite) -->
-      <nav class="hidden md:flex items-center space-x-4">
-        <a href="#  " class="nav-button border-purple-500 hover:bg-purple-500/10" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
-          <span class="button-frame"></span>
-          Accueil
-        </a>
-        <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
-          <span class="button-frame"></span>
-          Projets
-        </a>
-        <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
-          <span class="button-frame"></span>
-          Services
-        </a>
-        <a href="studio.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
-          <span class="button-frame"></span>
-          Studio
-        </a>
-        <a href="#contact" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700">
-          Contact
-        </a>
-      </nav>
-    </header>
-
-    <!-- Menu Burger (mobile) -->
-    <nav id="burger-menu" class="fixed inset-0 bg-black bg-opacity-95 backdrop-blur-md text-white p-10 space-y-4 z-50 md:hidden flex flex-col justify-center">
-      <button id="close-burger" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
-      <a href="#home" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-        <span class="button-frame"></span>
-        Accueil
-      </a>
-      <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-        <span class="button-frame"></span>
-        Projets
-      </a>
-      <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-        <span class="button-frame"></span>
-        Services
-      </a>
-      <a href="studio.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-        <span class="button-frame"></span>
-        Studio
-      </a>
-      <a href="#contact" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700 text-center">
-        Contact
-      </a>
-    </nav>
-
-    <!-- Le reste de votre contenu... -->
-
-
-  <!-- New logo (video) -->
-  <section class="max-w-6xl mx-auto px-6 py-8 text-center fade-in">
-    <video 
-      autoplay 
-      muted 
-      loop 
-      playsinline
-      class="mx-auto w-[650px] h-[200px] md:w-[1250px] md:h-[420px] rounded-[20px] object-cover border-4 border-purple-500/80 shadow-lg hover:scale-105 transition-transform duration-300"
-    >
-      <source src="video/WebSite Intro trimmed.mp4" type="video/mp4">
-      <source src="video/WebSite Intro trimmed.webm" type="video/webm">
-      <!-- Fallback image if video fails -->
-      <img src="pictures/logo.png" alt="Logo Principal">
-    </video>
-  </section>
-
-    <!-- Bande vidéo YouTube -->
-  <section class="youtube-banner relative my-6 mx-auto max-w-6xl rounded-3xl overflow-hidden bg-black aspect-video">
-    <div class="relative h-full w-full">
-      <iframe
-        class="absolute top-0 left-0 w-full h-full object-cover brightness-75 pointer-events-none"
-        src="https://www.youtube.com/embed/NkLohVZ_A-I?autoplay=1&mute=1&loop=1&controls=0&playlist=NkLohVZ_A-I&modestbranding=1&rel=0&disablekb=1&fs=0&iv_load_policy=3;vq=hq720"
-        frameborder="0"
-        allow="autoplay; encrypted-media"
-        allowfullscreen>
-      </iframe>
-      <div class="absolute inset-0 z-10"></div>
-    </div>
-  </section>
-
-
-
-    <!--À propos -->
-    <section id="home" class="max-w-6xl mx-auto px-6 py-16 text-center bg-black/60 backdrop-blur-sm rounded-xl fade-in">
-      <h1 class="text-5xl font-bold text-purple-400 mb-6">À propos</h1>
-      
-      <div class="text-left max-w-4xl mx-auto space-y-6 text-lg text-purple-200 mb-8">
-        <h2 class="text-2xl font-semibold text-amber-500">
-          Avec 17 ans d'expérience en production scénique et installations interactives, je crée des systèmes d'expériences immersives et interactives alliant impact visuel et fiabilité technique.
-          <br><br>
-          Mon expertise ? <br><br> 
-          Transformer vos idées les plus audacieuses en expériences tangibles et stables.
-        </h2>
-                
-        <h3 class="text-2xl font-semibold text-purple-300 mt-8 mb-4">Ce que je propose</h3>
-        
-        <ul class="list-disc pl-8 space-y-2 text-purple-200">
-          <li><strong>Jeux interactifs grandeur nature</strong> (jeux interactifs, parcours sensoriels, environnements réactifs)</li>
-          <li><strong>Activations de marques</strong> pour des expériences <em>"marquantes"</em> (littéralement)</li>
-          <li><strong>Synchronisations d'installations</strong> (éclairage, vidéo, audio, tremblement, odeur, etc...)</li>
-          <li><strong>Système de contrôle</strong> sur mesure, tablette, écran tactile, bouttons sur mesure.</li>
-          <li><strong>Prototypage rapide</strong> de <em>"solution box"</em> électroniques</li>
-          <li><strong>Conception</strong> de props et d'accesoires pour <strong>Escape Rooms</strong></li>
-          <li><strong>Intégration et modification</strong> d'installations existantes</li>
-          <li><strong>Recherche et dévelopement</strong> de nouvelles technologie</li>
-          <li><strong>Création</strong> de contenu en <em>Motion Design</em></li>
-        </ul>
-        
-        <h3 class="text-2xl font-semibold text-purple-300 mt-8 mb-4">Pourquoi me choisir ?</h3>
-        
-        <ul class="list-disc pl-8 space-y-2 text-purple-200">
-          <li><strong>Expérience de terrain</strong> - je sais ce qui se passe <em>vraiment</em> en coulisses et je connais les contraintes réelles des événements.</li>
-          <li><strong>Techniquement solide</strong> - Maîtrise approfondie des équipements. Capable de jumper d'un département à l'autre sans perdre le fil.</li>
-          <li><strong>Transparent sur les limites</strong> - si c'est risqué, je vous le dis avant.</li>
-          <li><strong>Solutions pragmatiques</strong> - adaptées aux budgets et délais réels</li>
-          <li><strong>Adaptabilité</strong> - des systèmes conçus pour évoluer avec vos besoins</li>
-          <li><strong>Mes solutions</strong> sont aussi stables que mon café</strong> est noir (assez fort pour coder toute la nuit)</li>
-        </ul>
-        
-        <div class="pt-4 text-purple-200">
-          <h3 class="text-2xl font-semibold text-purple-300 mb-2">Outils principaux :</h3>
-          <p class="italic">• TouchDesigner • Resolume • Arduino/ESP32 • ONYX • DaVinci Resolve</p>
-        </div>
+    <a href="studio.html" class="door studio">
+      <div class="door-logo">
+        <img src="pictures/brand/studio-cld.jpg" alt="">
       </div>
-
-      <!-- Nouveau bouton Services ajouté ici -->
-      <div class="mt-12 text-center">
-        <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10 inline-flex text-lg py-4 px-8">
-          <span class="button-frame"></span>
-          Voir les Services en détails !
-        </a>
-      </div>
-
-
-    </section>
-
-
-
-<!-- bypass -->
-<div style="display: none;">  
-    <!-- Carrousel YouTube optimisé -->
-    <div class="max-w-6xl mx-auto p-6 bg-black/60 backdrop-blur-sm rounded-xl fade-in mb-12 mt-12">
-      <h1 class="text-4xl font-bold mb-6">Vidéos YouTube</h1>
-      
-      <div class="youtube-carousel h-[600px]">
-        <div class="carousel-container">
-          <div class="carousel-track will-change-transform">
-            <!-- Vidéo 1 -->
-            <div class="carousel-item">
-              <iframe src="https://youtube.com/embed/SIpv01wgGt4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            
-            <!-- Vidéo 2 -->
-            <div class="carousel-item">
-              <iframe src="https://youtube.com/embed/PuOmFX3K8as" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-            
-            <!-- Vidéo 3 -->
-            <div class="carousel-item">
-              <iframe src="https://youtube.com/embed/9VtBd897OfU" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-            </div>
-          </div>
-          
-          <div class="carousel-nav">
-            <button class="carousel-btn prev-btn">❮</button>
-            <button class="carousel-btn next-btn">❯</button>
-          </div>
-        </div>
-        
-        <div class="carousel-dots">
-          <div class="carousel-dot active" data-index="0"></div>
-          <div class="carousel-dot" data-index="1"></div>
-          <div class="carousel-dot" data-index="2"></div>
-        </div>
-      </div>
-    </div>
-</div>  
-
-
-
-
-    <!-- Section Contact -->
-    <section id="contact" class="max-w-6xl mx-auto px-6 py-12 mt-20 md:mt-6 fade-in bg-black/60 backdrop-blur-sm rounded-xl">
-      <h2 class="text-3xl font-semibold mb-4">Me contacter</h2>
-      <p class="mb-6 text-gray-400"><a href="mailto:crazy.lion.digital.arts@gmail.com" class="text-blue-400 underline"></a> Écris moi pour parler de ton projet! :</p>
-      
-      <form id="contact-form" class="grid gap-4 md:grid-cols-2">
-        <input type="text" name="from_name" placeholder="Ton nom" required class="bg-gray-800 p-3 rounded text-white">
-        <input type="email" name="reply_to" placeholder="Ton e-mail" required class="bg-gray-800 p-3 rounded text-white">
-        <input type="text" name="company" placeholder="Nom de la compagnie (optionnel)" class="bg-gray-800 p-3 rounded text-white md:col-span-2">
-        <input type="text" name="project" placeholder="Nom du projet" required class="bg-gray-800 p-3 rounded text-white md:col-span-2">
-        
-        <select name="type" required class="bg-gray-800 p-3 rounded text-white md:col-span-2">
-          <option value="" disabled selected>Type de projet</option>
-          <option value="Installation interactive">🖥️Installation interactive</option>
-          <option value="Jeu">🎮Jeu</option>
-          <option value="Événement">🎪Événement</option>
-          <option value="Prototype / recherche">🔬Prototype / recherche</option>
-          <option value="Autre">💡Autre</option>
-        </select>
-        
-        <textarea name="message" placeholder="Ton message" required class="md:col-span-2 bg-gray-800 p-3 rounded text-white h-32"></textarea>
-        
-        <button type="submit" class="md:col-span-2 bg-blue-700 hover:bg-blue-600 transition-colors p-3 rounded text-white">
-          Envoyer
-        </button>
-        
-        <div id="form-message" class="md:col-span-2 hidden p-3 rounded text-center"></div>
-      </form>
-    </section>
-
-    <div id="lightbox" class="lightbox hidden">
-      <span id="lightbox-close" class="lightbox-close">&times;</span>
-      <img id="lightbox-img" src="" alt="Zoom image" loading="lazy" />
-    </div>
-
-    <!-- Ko-fi Widget -->
-    <script src='https://storage.ko-fi.com/cdn/scripts/overlay-widget.js'></script>
-    <script>
-      setTimeout(function() {
-        kofiWidgetOverlay.draw('cldinteractive', {
-          'type': 'floating-chat',
-          'floating-chat.donateButton.text': 'Buy Me a Tea!',
-          'floating-chat.donateButton.background-color': '#794bc4',
-          'floating-chat.donateButton.text-color': '#fff'
-      });
-      }, 5000);
-    </script>
-
-    <script>
-      // Variables globales pour gestion mémoire
-      let resources = {
-        intervals: [],
-        observers: [],
-        listeners: []
-      };
-
-      // Fonction de nettoyage
-      function cleanupResources() {
-        resources.intervals.forEach(clearInterval);
-        resources.observers.forEach(obs => obs.disconnect());
-        resources.listeners.forEach(({element, type, handler}) => {
-          element.removeEventListener(type, handler);
-        });
-      }
-
-      // Initialisation optimisée
-      document.addEventListener('DOMContentLoaded', () => {
-        // Gestion du background vidéo
-        initBackground();
-        // Initialisation des composants
-        initComponents();
-        // Gestion des événements
-        setupEventListeners();
-        // Menu Burger
-        initBurgerMenu();
-      });
-
-      // Background vidéo optimisé
-      function initBackground() {
-        const canvas = document.getElementById('bgCanvas');
-        const ctx = canvas.getContext('2d', { willReadFrequently: false });
-        const video = document.getElementById('sourceVideo');
-        
-        let lastUpdate = 0;
-        let isDrawing = false;
-        
-        function resizeCanvas() {
-          canvas.width = window.innerWidth;
-          canvas.height = window.innerHeight;
-        }
-        
-        function drawTiles(timestamp) {
-          if (!isDrawing && timestamp - lastUpdate > 32) { // Limite à ~30fps
-            isDrawing = true;
-            lastUpdate = timestamp;
-            
-            if (video.readyState >= 2) {
-              const tileSize = Math.min(window.innerWidth / 4, 256);
-              const cols = Math.ceil(canvas.width / tileSize);
-              const rows = Math.ceil(canvas.height / tileSize);
-              
-              ctx.clearRect(0, 0, canvas.width, canvas.height);
-              
-              for (let y = 0; y < rows; y++) {
-                for (let x = 0; x < cols; x++) {
-                  ctx.drawImage(video, x * tileSize, y * tileSize, tileSize, tileSize);
-                }
-              }
-            }
-            isDrawing = false;
-          }
-          requestAnimationFrame(drawTiles);
-        }
-        
-        video.addEventListener('loadeddata', () => {
-          resizeCanvas();
-          video.play().catch(e => console.log("Autoplay blocked:", e));
-          requestAnimationFrame(drawTiles);
-        });
-        
-        window.addEventListener('resize', () => {
-          resizeCanvas();
-          requestAnimationFrame(drawTiles);
-        });
-        
-        // Pause quand l'onglet est inactif
-        document.addEventListener('visibilitychange', () => {
-          if (document.hidden) {
-            video.pause();
-          } else {
-            video.play().catch(e => console.log("Playback error:", e));
-          }
-        });
-      }
-
-      // Initialisation des composants
-      function initComponents() {
-        // Carrousel YouTube optimisé
-        initCarousel();
-        
-        // Lightbox
-        initLightbox();
-        
-        // Animations d'apparition
-        initAnimations();
-      }
-
-      // Menu Burger
-      function initBurgerMenu() {
-        const burgerBtn = document.getElementById('burger-button');
-        const burgerMenu = document.getElementById('burger-menu');
-        const closeBurger = document.getElementById('close-burger');
-        
-        burgerBtn.addEventListener('click', function() {
-          burgerMenu.classList.add('open');
-          document.body.style.overflow = 'hidden';
-        });
-        
-        closeBurger.addEventListener('click', function() {
-          burgerMenu.classList.remove('open');
-          document.body.style.overflow = '';
-        });
-        
-        // Fermer le menu quand on clique sur un lien
-        burgerMenu.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', function() {
-            burgerMenu.classList.remove('open');
-            document.body.style.overflow = '';
-          });
-        });
-      }
-
-      // Carrousel YouTube
-      function initCarousel() {
-        const track = document.querySelector('.carousel-track');
-        const items = document.querySelectorAll('.carousel-item');
-        const dots = document.querySelectorAll('.carousel-dot');
-        const prevBtn = document.querySelector('.prev-btn');
-        const nextBtn = document.querySelector('.next-btn');
-        
-        let currentIndex = 0;
-        const itemCount = items.length;
-        let autoScroll;
-        let touchStartX = 0;
-        let touchEndX = 0;
-        
-        function updateCarousel() {
-          track.style.transform = `translateX(-${currentIndex * 100}%)`;
-          
-          dots.forEach((dot, index) => {
-            dot.classList.toggle('active', index === currentIndex);
-          });
-        }
-        
-        function startAutoScroll() {
-          autoScroll = setInterval(() => {
-            currentIndex = (currentIndex + 1) % itemCount;
-            updateCarousel();
-          }, 8000); // 8 secondes
-          resources.intervals.push(autoScroll);
-        }
-        
-        // Navigation
-        function goPrev() {
-          currentIndex = (currentIndex - 1 + itemCount) % itemCount;
-          updateCarousel();
-          resetAutoScroll();
-        }
-        
-        function goNext() {
-          currentIndex = (currentIndex + 1) % itemCount;
-          updateCarousel();
-          resetAutoScroll();
-        }
-        
-        function resetAutoScroll() {
-          clearInterval(autoScroll);
-          startAutoScroll();
-        }
-        
-        // Événements
-        function addCarouselListeners() {
-          prevBtn.addEventListener('click', goPrev);
-          nextBtn.addEventListener('click', goNext);
-          
-          dots.forEach(dot => {
-            const handler = () => {
-              currentIndex = parseInt(dot.dataset.index);
-              updateCarousel();
-              resetAutoScroll();
-            };
-            dot.addEventListener('click', handler);
-            resources.listeners.push({element: dot, type: 'click', handler});
-          });
-          
-          // Swipe pour mobile
-          track.addEventListener('touchstart', (e) => {
-            touchStartX = e.changedTouches[0].screenX;
-          }, {passive: true});
-          
-          const swipeHandler = (e) => {
-            touchEndX = e.changedTouches[0].screenX;
-            handleSwipe();
-          };
-          
-          track.addEventListener('touchend', swipeHandler, {passive: true});
-          resources.listeners.push({element: track, type: 'touchend', handler: swipeHandler});
-          
-          // Pause au survol
-          track.addEventListener('mouseenter', () => clearInterval(autoScroll));
-          track.addEventListener('mouseleave', startAutoScroll);
-        }
-        
-        function handleSwipe() {
-          const threshold = 50;
-          
-          if (touchEndX < touchStartX - threshold) {
-            goNext();
-          } else if (touchEndX > touchStartX + threshold) {
-            goPrev();
-          }
-        }
-        
-        // Initialisation
-        updateCarousel();
-        startAutoScroll();
-        addCarouselListeners();
-      }
-
-      // Lightbox optimisée
-      function initLightbox() {
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightbox-img');
-        const closeBtn = document.getElementById('lightbox-close');
-        
-        function openLightbox(e) {
-          e.preventDefault();
-          const imgSrc = e.target.closest('img').src.replace('/300/200', '/800/600');
-          lightbox.classList.remove('hidden');
-          lightboxImg.src = imgSrc;
-        }
-        
-        function closeLightbox() {
-          lightbox.classList.add('hidden');
-          lightboxImg.src = '';
-        }
-        
-        // Écouteurs d'événements
-        document.querySelectorAll('img[data-lightbox]').forEach(img => {
-          const handler = (e) => openLightbox(e);
-          img.addEventListener('click', handler);
-          resources.listeners.push({element: img, type: 'click', handler});
-        });
-        
-        closeBtn.addEventListener('click', closeLightbox);
-        lightbox.addEventListener('click', (e) => {
-          if (e.target === lightbox) closeLightbox();
-        });
-      }
-
-      // Animations
-      function initAnimations() {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-            }
-          });
-        }, { threshold: 0.1 });
-        
-        document.querySelectorAll('.fade-in').forEach(el => {
-          observer.observe(el);
-          resources.observers.push(observer);
-        });
-      }
-
-      // Gestion des événements globaux
-      function setupEventListeners() {
-        // Nettoyage avant déchargement
-        window.addEventListener('beforeunload', cleanupResources);
-        
-        // Gestion mémoire
-        if ('performance' in window) {
-          setInterval(() => {
-            console.debug(
-              'Memory usage:',
-              performance.memory ? 
-                `${Math.round(performance.memory.usedJSHeapSize / 1048576)}MB` : 
-                'Non disponible'
-            );
-          }, 60000);
-        }
-      }
-    </script>
-
-    <script>
-      emailjs.init('7_SvlQCn95E1KlTrv');
-
-      document.getElementById('contact-form').addEventListener('submit', async function(e) {
-        e.preventDefault();
-        const form = e.target;
-        const submitBtn = form.querySelector('button[type="submit"]');
-        const messageDiv = document.getElementById('form-message');
-        
-        // Reset et préparation UI
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Envoi...';
-        messageDiv.classList.add('hidden');
-        messageDiv.textContent = '';
-
-        // Timeout de sécurité (8 secondes max)
-        const timeoutId = setTimeout(() => {
-          showError("Délai d'attente dépassé");
-        }, 8000);
-
-        try {
-          const emojiMap = {
-            "Installation interactive": "🖥️",
-            "Jeu": "🎮",
-            "Événement": "🎪", 
-            "Prototype / recherche": "🔬",
-            "Autre": "💡"
-          };
-
-          const response = await emailjs.send('service_qhgsx5h', 'template_4a2t8nh', {
-            subject: `[${form.type.value}]${form.company.value ? ' '+form.company.value : ''} - ${form.project.value}`,
-            from_name: form.from_name.value,
-            reply_to: form.reply_to.value,
-            company: form.company.value || 'Non spécifié',
-            type: form.type.value,
-            type_emoji: emojiMap[form.type.value] || "✉️",
-            project: form.project.value,
-            message: form.message.value
-          });
-
-          clearTimeout(timeoutId);
-          
-          if (response.status === 200) {
-            showSuccess();
-            form.reset();
-          } else {
-            showError("Erreur inattendue");
-          }
-
-        } catch (error) {
-          clearTimeout(timeoutId);
-          showError(error.text || "Erreur réseau");
-        }
-
-        function showSuccess() {
-          messageDiv.textContent = '✓ Message envoyé !';
-          messageDiv.className = 'md:col-span-2 p-3 bg-green-600 text-white rounded text-center';
-          submitBtn.textContent = 'Envoyé !';
-          setTimeout(() => {
-            submitBtn.textContent = 'Envoyer';
-            submitBtn.disabled = false;
-          }, 2000);
-        }
-
-        function showError(msg) {
-          messageDiv.textContent = '✗ ' + msg;
-          messageDiv.className = 'md:col-span-2 p-3 bg-red-600 text-white rounded text-center';
-          submitBtn.disabled = false;
-          submitBtn.textContent = 'Réessayer';
-        }
-      });
-
-
-      document.addEventListener('DOMContentLoaded', () => {
-        const video = document.querySelector('section.fade-in video');
-        
-        if (video) {
-          // Remove 'loop' attribute (if present)
-          video.removeAttribute('loop');
-
-          // Pause video at the end
-          video.addEventListener('timeupdate', function() {
-            if (this.currentTime >= this.duration - 0.1) { // Near the end
-              this.pause();
-            }
-          });
-
-          // Optional: Show fallback image when paused
-          video.addEventListener('pause', function() {
-            if (this.currentTime >= this.duration - 0.1) {
-              // Replace video with an image (if needed)
-              const fallbackImg = document.createElement('img');
-              fallbackImg.src = 'pictures/logo.png'; // Your fallback image
-              fallbackImg.className = this.className; // Copy video's classes
-              this.parentNode.replaceChild(fallbackImg, this);
-            }
-          });
-        }
-      });
-
-
-
-    </script>
-  </body>
+      <h2>Studio CLD</h2>
+      <p class="tagline">LIVE OFF THE FLOOR</p>
+      <p class="desc">Enregistrement de bands directement dans votre local de pratique, mix et master.</p>
+      <span class="enter">Entrer →</span>
+    </a>
+  </main>
+</body>
 </html>

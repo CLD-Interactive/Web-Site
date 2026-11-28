@@ -24,7 +24,7 @@
       margin: 0;
       padding: 0;
       overflow-x: hidden;
-      padding-top: 72px !important;
+      padding-top: 104px !important; /* 32px barre du haut + 72px menu */
       background-color: #000;
     }
     
@@ -230,6 +230,53 @@
         animation: none;
       }
     }
+    /* Barre du haut (2 étages de navigation) */
+    .brand-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 32px;
+      z-index: 49;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 2rem;
+      background: #050508;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #9ca3af;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+    .brand-link.interactive:hover,
+    .brand-link.interactive.is-active {
+      color: #c4b5fd;
+      border-bottom-color: #8b5cf6;
+    }
+    .brand-link.studio:hover,
+    .brand-link.studio.is-active {
+      color: #f9a8d4;
+      border-bottom-color: #ec4899;
+    }
+    #burger-menu .brand-link {
+      justify-content: center;
+      padding-top: 1rem;
+      border-bottom: 0;
+    }
+    .site-header {
+      top: 32px;
+    }
+    /* Les ancres (#contact, #groupes...) ne passent pas sous le menu fixe */
+    [id] {
+      scroll-margin-top: 112px;
+    }
   </style>
 </head>
 <body class="font-sans relative min-h-screen">
@@ -239,37 +286,33 @@
   </video>
   <canvas id="bgCanvas"></canvas>
 
-  <!-- Barre de navigation identique -->
-  <header class="bg-black text-white p-4 fixed w-full top-0 z-50 flex justify-between items-center">
-     <div class="flex items-center space-x-3">
-        <img src="pictures/logo side 02.png" alt="Logo" class="w-40 h-11 rounded-md object-cover border-2 border-purple-500">
-        <div class="text-xl font-bold"></div>
-      </div>
+  <!-- Barre du haut : choisir entre CLD Interactive et Studio CLD -->
+  <nav class="brand-bar" aria-label="Choisir une section">
+    <a href="interactive.html" class="brand-link interactive">CLD Interactive</a>
+    <a href="studio.html" class="brand-link studio is-active">Studio CLD</a>
+  </nav>
 
-    <button id="burger-button" class="md:hidden focus:outline-none">
+  <header class="site-header bg-black text-white p-4 fixed w-full z-50 flex justify-between items-center">
+    <a href="index.html" class="flex items-center space-x-3" title="Retour au choix de section">
+      <img src="pictures/brand/studio-cld.jpg" alt="" class="w-11 h-11 rounded-md object-cover border-2 border-pink-500"><span class="text-xl font-bold">Studio CLD</span>
+    </a>
+
+    <button id="burger-button" class="md:hidden focus:outline-none" aria-label="Menu">
       <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
     </button>
 
     <nav class="hidden md:flex items-center space-x-4">
-      <a href="index.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
-        <span class="button-frame"></span>
-        Accueil
-      </a>
-      <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
-        <span class="button-frame"></span>
-        Projets
-      </a>
-      <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
-        <span class="button-frame"></span>
-        Services
-      </a>
       <a href="studio.html" class="nav-button bg-pink-600 border-pink-600 hover:bg-pink-700">
         <span class="button-frame"></span>
         Studio
       </a>
-      <a href="index.html#contact" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700">
+      <a href="studio.html#groupes" class="nav-button border-pink-500 hover:bg-pink-500/10">
+        <span class="button-frame"></span>
+        Groupes
+      </a>
+      <a href="studio.html#soumission" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700">
         Contact
       </a>
     </nav>
@@ -277,26 +320,19 @@
 
   <!-- Menu Burger mobile updated to match index page -->
   <nav id="burger-menu" class="fixed inset-0 bg-black bg-opacity-95 backdrop-blur-md text-white p-10 space-y-4 z-50 md:hidden flex flex-col justify-center">
-    <button id="close-burger" class="absolute top-4 right-4 text-white text-3xl">&times;</button>
-    <a href="index.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-      <span class="button-frame"></span>
-      Accueil
-    </a>
-    <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-      <span class="button-frame"></span>
-      Projets
-    </a>
-    <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
-      <span class="button-frame"></span>
-      Services
-    </a>
+    <button id="close-burger" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fermer">&times;</button>
     <a href="studio.html" class="nav-button bg-pink-600 border-pink-600 hover:bg-pink-700 text-center">
       <span class="button-frame"></span>
       Studio
     </a>
-    <a href="index.html#contact" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700 text-center">
+    <a href="studio.html#groupes" class="nav-button border-pink-500 hover:bg-pink-500/10 text-center">
+      <span class="button-frame"></span>
+      Groupes
+    </a>
+    <a href="studio.html#soumission" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700 text-center">
       Contact
     </a>
+    <a href="interactive.html" class="brand-link interactive text-center">Aller à CLD Interactive →</a>
   </nav>
 
   <!-- Contenu principal -->
@@ -440,7 +476,7 @@
 
 
     <!-- Groupes enregistrés -->
-    <h2 class="text-3xl font-bold mb-8 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
+    <h2 id="groupes" class="scroll-mt-32 text-3xl font-bold mb-8 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
       Ils ont enregistré avec nous
     </h2>
 
@@ -499,7 +535,7 @@
 
 
     <!-- Soumission -->
-    <section id="soumission" class="service-tile rounded-xl p-6 scroll-mt-24">
+    <section id="soumission" class="service-tile rounded-xl p-6 scroll-mt-32">
       <h2 class="text-3xl font-semibold mb-2">Demander une soumission</h2>
       <p class="mb-6 text-gray-400">Parle-moi de ton band et de ton projet. Dépôt de 50 % au début du projet.</p>
 
