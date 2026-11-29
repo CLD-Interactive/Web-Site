@@ -150,7 +150,7 @@
     }
     /* Vidéo d'intro du studio */
     .studio-hero {
-      animation: heroFadeIn 1.8s ease-out both;
+      background: #000; /* le lion apparaît sur du noir, pas sur le fond */
       position: relative;
       width: min(420px, 85vw);
       aspect-ratio: 1 / 1;
@@ -185,7 +185,7 @@
     }
     /* Courtes rafales de glitch sur le lion */
     #studioHeroVideo {
-      animation: heroGlitch 7s steps(1, end) infinite;
+      animation: heroFadeIn 1.8s ease-out both, heroGlitch 7s steps(1, end) infinite;
     }
     /* Le lion apparaît de 30 % à 100 % d'opacité */
     @keyframes heroFadeIn {
