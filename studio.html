@@ -150,6 +150,7 @@
     }
     /* Vidéo d'intro du studio */
     .studio-hero {
+      animation: heroFadeIn 1.8s ease-out both;
       position: relative;
       width: min(420px, 85vw);
       aspect-ratio: 1 / 1;
@@ -185,6 +186,11 @@
     /* Courtes rafales de glitch sur le lion */
     #studioHeroVideo {
       animation: heroGlitch 7s steps(1, end) infinite;
+    }
+    /* Le lion apparaît de 30 % à 100 % d'opacité */
+    @keyframes heroFadeIn {
+      from { opacity: 0.3; }
+      to { opacity: 1; }
     }
     @keyframes noiseBurst {
       0%, 84%, 100% { opacity: 0.35; }
@@ -225,6 +231,7 @@
       }
     }
     @media (prefers-reduced-motion: reduce) {
+      .studio-hero,
       .studio-hero .glitch-noise,
       #studioHeroVideo {
         animation: none;
@@ -493,9 +500,11 @@
 
 
     <!-- Groupes enregistrés -->
-    <h2 id="groupes" class="scroll-mt-32 text-3xl font-bold mb-8 text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
+    <div class="service-tile rounded-xl px-6 py-3 mb-8 w-fit mx-auto">
+    <h2 id="groupes" class="scroll-mt-32 text-3xl font-bold text-center drop-shadow-[0_2px_4px_rgba(219,39,119,1)]">
       Ils ont enregistré avec nous
     </h2>
+    </div>
 
     <div class="grid gap-6 md:grid-cols-3">
       <!-- Cräne -->
