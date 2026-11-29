@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="darkreader-lock">
+  <meta name="color-scheme" content="dark">
+  <title>Location | CLD Interactive</title>
+  <!-- Page non publique : pas de lien dans le menu, et pas d'indexation par Google -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Location de matériel d'éclairage et d'interactivité unique, sans technicien (dry rent).">
+
+  <link rel="icon" href="pictures/tab icon.png" type="image/x-icon">
+  <link rel="apple-touch-icon" href="pictures/tab icon.png">
+  <link rel="icon" type="image/png" href="pictures/tab icon.png" sizes="32x32">
+
+  <!-- Polices : Space Grotesk (titres) + Inter (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --orange: #ff8a1f;          /* orange du lion */
+      --orange-soft: rgba(255, 138, 31, 0.14);
+      --orange-line: rgba(255, 138, 31, 0.35);
+      --violet: #a78bfa;
+      --text: #ececf1;
+      --muted: #9a9aa8;
+      --panel: rgba(10, 10, 14, 0.78);
+      --line: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding-top: 112px !important; /* 40px barre du haut + 72px menu */
+      overflow-x: hidden;
+      background-color: #050507;
+      color: var(--text);
+      font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .display {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    /* Fond vidéo en tuiles, assombri pour le contraste */
+    #bgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -2;
+      opacity: 0.35;
+    }
+    .bg-shade {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(255, 138, 31, 0.10), transparent 60%),
+        radial-gradient(ellipse at center, transparent 40%, rgba(0, 0, 0, 0.85) 100%);
+    }
+    #sourceVideo { display: none; }
+
+    /* Menu (identique aux autres pages) */
+    header {
+      height: 72px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+      .nav-button {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.5rem 1rem;
+        border: 2px solid;
+        border-radius: 0.5rem;
+        font-weight: 500;
+        text-decoration: none;
+        color: white;
+        transition: all 0.3s ease;
+        overflow: hidden;
+      }
+      .button-frame {
+        position: absolute;
+        top: -2px;
+        left: -2px;
+        right: -2px;
+        bottom: -2px;
+        border: 2px solid transparent;
+        border-radius: 0.5rem;
+        pointer-events: none;
+        transition: all 0.4s ease;
+      }
+      .nav-button:hover .button-frame {
+        border-color: rgba(124, 58, 237, 0.8);
+        animation: pulseFrame 1.5s infinite;
+      }
+      @keyframes pulseFrame {
+        0% { border-color: rgba(124, 58, 237, 0.4); }
+        50% { border-color: rgba(124, 58, 237, 0.9); }
+        100% { border-color: rgba(124, 58, 237, 0.4); }
+      }
+    #burger-menu {
+      transform: translateX(-100%);
+      transition: transform 0.3s ease;
+    }
+    #burger-menu.open {
+      transform: translateX(0);
+    }
+
+    /* Barre du haut (2 étages de navigation) */
+    .brand-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 40px;
+      z-index: 49;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      gap: 0.5rem;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.3), transparent 35%, transparent 65%, rgba(236, 72, 153, 0.3)), #050508;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 1.1rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #e5e7eb;
+      opacity: 0.75;
+      border-bottom: 3px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .brand-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      object-fit: cover;
+    }
+    .brand-link:hover,
+    .brand-link.is-active {
+      opacity: 1;
+      color: #fff;
+    }
+    .brand-link.interactive:hover,
+    .brand-link.interactive.is-active {
+      background: rgba(139, 92, 246, 0.35);
+      border-bottom-color: #a78bfa;
+      text-shadow: 0 0 8px #8b5cf6;
+    }
+    .brand-link.studio:hover,
+    .brand-link.studio.is-active {
+      background: rgba(236, 72, 153, 0.35);
+      border-bottom-color: #f472b6;
+      text-shadow: 0 0 8px #ec4899;
+    }
+    @media (max-width: 480px) {
+      .brand-link {
+        padding: 0 0.6rem;
+        font-size: 0.7rem;
+        letter-spacing: 0.08em;
+      }
+    }
+    #burger-menu .brand-link {
+      justify-content: center;
+      padding-top: 1rem;
+      border-bottom: 0;
+      background: none;
+    }
+    .site-header {
+      top: 40px;
+    }
+    /* Les ancres (#contact, #soumission...) ne passent pas sous le menu fixe */
+    [id] {
+      scroll-margin-top: 120px;
+    }
+    /* ----- Page Location ----- */
+    .wrap {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+    .lead { color: var(--muted); max-width: 42rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.7rem 1.2rem;
+      border-radius: 0.6rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .btn.btn-primary { background: var(--orange); color: #140a00; }
+    .btn.btn-primary:hover { background: #ffa24d; box-shadow: 0 0 24px rgba(255, 138, 31, 0.45); }
+
+    .chip {
+      padding: 0.3rem 0.8rem;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.03);
+      font-size: 0.85rem;
+      color: #d1d5db;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--orange); border-color: var(--orange); color: #140a00; }
+
+    .items {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+      gap: 1.25rem;
+    }
+    .item {
+      display: flex;
+      flex-direction: column;
+      border-radius: 1rem;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--line);
+    }
+    .item .photo {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #0b0b10;
+    }
+    .item .photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .item .dots {
+      position: absolute;
+      bottom: 0.5rem;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      gap: 0.35rem;
+    }
+    .item .dots button {
+      width: 0.6rem;
+      height: 0.6rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.4);
+    }
+    .item .dots button.on { background: var(--orange); }
+    .item .body { padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; flex: 1; }
+    .item h2 { font-size: 1.3rem; font-weight: 700; margin: 0; }
+    .item .cat { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--orange); }
+    .item .desc { color: var(--muted); font-size: 0.95rem; margin: 0; }
+    .item ul { margin: 0; padding-left: 1.1rem; color: #d1d5db; font-size: 0.9rem; list-style: disc; }
+    .prices {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      border-radius: 0.6rem;
+      overflow: hidden;
+      text-align: center;
+    }
+    .prices div { padding: 0.5rem 0.25rem; }
+    .prices div + div { border-left: 1px solid var(--line); }
+    .prices .per { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+    .prices .amt { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--orange); }
+    .calc {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: auto;
+    }
+    .calc input {
+      width: 4.5rem;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0.4rem;
+      padding: 0.3rem 0.5rem;
+      color: #fff;
+    }
+    .calc .total { margin-left: auto; color: var(--text); font-weight: 600; }
+  </style>
+</head>
+
+<body>
+  <video id="sourceVideo" preload="auto" playsinline muted loop>
+    <source src="video/BackDrop.mp4" type="video/mp4">
+  </video>
+  <canvas id="bgCanvas"></canvas>
+  <div class="bg-shade"></div>
+
+  <!-- Barre du haut : choisir entre CLD Interactive et Studio CLD -->
+  <nav class="brand-bar" aria-label="Choisir une section">
+    <a href="interactive.html" class="brand-link interactive is-active"><img src="pictures/brand/cld-interactive.png" alt="" class="brand-icon">CLD Interactive</a>
+    <a href="studio.html" class="brand-link studio"><img src="pictures/brand/studio-cld.jpg" alt="" class="brand-icon">Studio CLD</a>
+  </nav>
+
+  <header class="site-header bg-black text-white p-4 fixed w-full z-50 flex justify-between items-center">
+    <a href="index.html" class="flex items-center space-x-3" title="Retour au choix de section">
+      <img src="pictures/logo side 02.png" alt="CLD Interactive" class="w-40 h-11 rounded-md object-cover border-2 border-purple-500">
+    </a>
+
+    <button id="burger-button" class="md:hidden focus:outline-none" aria-label="Menu">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
+
+    <nav class="hidden md:flex items-center space-x-4">
+      <a href="interactive.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
+        <span class="button-frame"></span>
+        CLD Interactive
+      </a>
+      <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
+        <span class="button-frame"></span>
+        Projets
+      </a>
+      <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10">
+        <span class="button-frame"></span>
+        Services
+      </a>
+      <a href="interactive.html#contact" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700">
+        Contact
+      </a>
+    </nav>
+  </header>
+  <!-- Menu Burger (mobile) -->
+  <nav id="burger-menu" class="fixed inset-0 bg-black bg-opacity-95 backdrop-blur-md text-white p-10 space-y-4 z-50 md:hidden flex flex-col justify-center">
+    <button id="close-burger" class="absolute top-4 right-4 text-white text-3xl" aria-label="Fermer">&times;</button>
+    <a href="interactive.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
+      <span class="button-frame"></span>
+      CLD Interactive
+    </a>
+    <a href="projets.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
+      <span class="button-frame"></span>
+      Projets
+    </a>
+    <a href="services.html" class="nav-button border-purple-500 hover:bg-purple-500/10 text-center">
+      <span class="button-frame"></span>
+      Services
+    </a>
+    <a href="interactive.html#contact" class="nav-button bg-amber-600 border-amber-600 hover:bg-amber-700 text-center">
+      Contact
+    </a>
+    <a href="studio.html" class="brand-link studio text-center">Aller à Studio CLD →</a>
+  </nav>
+
+  <main class="wrap py-12">
+    <span class="eyebrow">Location · Dry rent</span>
+    <h1 class="text-4xl md:text-5xl font-bold mt-3 mb-4">Du matériel qu'on ne trouve pas ailleurs.</h1>
+    <p class="lead mb-8">
+      Fixtures LED, tubes flexibles, pièces imprimées en 3D et contrôles simplifiés, prêts à brancher et conformes aux standards de scène. Vous louez, vous installez, vous rapportez.
+    </p>
+
+    <div id="filters" class="flex flex-wrap gap-2 mb-8"></div>
+    <div id="items" class="items"></div>
+
+    <p id="empty" class="hidden panel p-8 text-center" style="color: var(--muted);">
+      Le catalogue de location arrive bientôt.
+    </p>
+
+    <div class="panel p-6 md:p-8 mt-12 flex flex-col md:flex-row gap-4 md:items-center justify-between">
+      <div>
+        <h2 class="text-2xl font-bold">Une location en tête ?</h2>
+        <p class="lead">Dites-moi quoi, combien et pour quelles dates. Prix avant taxes, sous réserve de disponibilité.</p>
+      </div>
+      <a href="interactive.html#contact" class="btn btn-primary whitespace-nowrap">Demander une soumission →</a>
+    </div>
+    <p class="text-sm mt-4" style="color: var(--muted);" id="maj"></p>
+  </main>
+
+  <script>
+    // ----- Fond vidéo en tuiles (même code que les autres pages) -----
+    function initBackground() {
+      const canvas = document.getElementById('bgCanvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: false });
+      const video = document.getElementById('sourceVideo');
+      let lastUpdate = 0;
+      function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      function drawTiles(timestamp) {
+        if (timestamp - lastUpdate > 32) {
+          lastUpdate = timestamp;
+          if (video.readyState >= 2) {
+            const tileSize = Math.min(window.innerWidth / 4, 256);
+            const cols = Math.ceil(canvas.width / tileSize);
+            const rows = Math.ceil(canvas.height / tileSize);
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let y = 0; y < rows; y++) {
+              for (let x = 0; x < cols; x++) {
+                ctx.drawImage(video, x * tileSize, y * tileSize, tileSize, tileSize);
+              }
+            }
+          }
+        }
+        requestAnimationFrame(drawTiles);
+      }
+      video.addEventListener('loadeddata', () => {
+        resizeCanvas();
+        video.play().catch(e => console.log("Autoplay blocked:", e));
+        requestAnimationFrame(drawTiles);
+      });
+      window.addEventListener('resize', resizeCanvas);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) video.pause();
+        else video.play().catch(e => console.log("Playback error:", e));
+      });
+    }
+
+    function initBurgerMenu() {
+      const burgerBtn = document.getElementById('burger-button');
+      const burgerMenu = document.getElementById('burger-menu');
+      const closeBurger = document.getElementById('close-burger');
+      burgerBtn.addEventListener('click', () => {
+        burgerMenu.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      });
+      const close = () => {
+        burgerMenu.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+      closeBurger.addEventListener('click', close);
+      burgerMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
+    }
+
+    // ----- Catalogue de location (données : rentalData.json, généré par tools/rental-manager) -----
+
+    // Même règle que l'outil : paliers 3 j / 7 j / 30 j, pro rata entre les paliers,
+    // minimum = prix 3 jours, au-delà d'un mois = prix du mois au pro rata.
+    function prixPourDuree(jours, prix) {
+      const paliers = [[3, prix.j3], [7, prix.s], [30, prix.m]]
+        .filter(([, p]) => typeof p === 'number' && p > 0);
+      if (!paliers.length || !(jours > 0)) return null;
+      const [d0, p0] = paliers[0];
+      if (jours <= d0) return p0;
+      for (let i = 1; i < paliers.length; i++) {
+        const [da, pa] = paliers[i - 1], [db, pb] = paliers[i];
+        if (jours <= db) return pa + (pb - pa) * (jours - da) / (db - da);
+      }
+      const [dn, pn] = paliers[paliers.length - 1];
+      return pn * jours / dn;
+    }
+    const money = v => v == null ? '—' : Math.round(v).toLocaleString('fr-CA') + ' $';
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+    let all = [];
+    let cat = '';
+
+    function render() {
+      const list = all.filter(it => !cat || it.categorie === cat);
+      const box = document.getElementById('items');
+      box.innerHTML = list.map((it, k) => `
+        <article class="item" data-k="${k}">
+          <div class="photo">
+            ${it.images[0] ? `<img src="${esc(it.images[0])}" alt="${esc(it.nom)}" loading="lazy">` : ''}
+            ${it.images.length > 1 ? `<div class="dots">${it.images.map((_, i) =>
+              `<button type="button" class="${i ? '' : 'on'}" data-img="${i}" aria-label="Image ${i + 1}"></button>`).join('')}</div>` : ''}
+          </div>
+          <div class="body">
+            ${it.categorie ? `<span class="cat">${esc(it.categorie)}</span>` : ''}
+            <h2>${esc(it.nom)}</h2>
+            ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ''}
+            ${it.details.length ? `<ul>${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
+            <div class="prices">
+              <div><div class="per">3 jours</div><div class="amt">${money(it.prix.j3)}</div></div>
+              <div><div class="per">1 semaine</div><div class="amt">${money(it.prix.s)}</div></div>
+              <div><div class="per">1 mois</div><div class="amt">${money(it.prix.m)}</div></div>
+            </div>
+            <label class="calc">
+              Durée
+              <input type="number" min="1" max="365" value="3" data-days> jours
+              <span class="total" data-total>${money(prixPourDuree(3, it.prix))}</span>
+            </label>
+            ${it.qte > 1 ? `<span style="font-size:0.8rem;color:var(--muted)">${it.qte} disponibles</span>` : ''}
+          </div>
+        </article>`).join('');
+
+      box.querySelectorAll('.item').forEach(el => {
+        const it = list[Number(el.dataset.k)];
+        el.querySelector('[data-days]').addEventListener('input', e => {
+          el.querySelector('[data-total]').textContent = money(prixPourDuree(Number(e.target.value), it.prix));
+        });
+        el.querySelectorAll('[data-img]').forEach(b => b.addEventListener('click', () => {
+          el.querySelector('.photo img').src = it.images[Number(b.dataset.img)];
+          el.querySelectorAll('[data-img]').forEach(x => x.classList.toggle('on', x === b));
+        }));
+      });
+    }
+
+    function renderFilters() {
+      const cats = [...new Set(all.map(i => i.categorie).filter(Boolean))];
+      const el = document.getElementById('filters');
+      if (cats.length < 2) { el.innerHTML = ''; return; }
+      el.innerHTML = ['', ...cats].map(c =>
+        `<button type="button" class="chip ${c === cat ? 'active' : ''}" data-cat="${esc(c)}">${c ? esc(c) : 'Tout'}</button>`).join('');
+      el.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+        cat = b.dataset.cat;
+        renderFilters();
+        render();
+      }));
+    }
+
+    function loadRental() {
+      fetch('rentalData.json', { cache: 'no-store' })
+        .then(r => r.json())
+        .then(data => {
+          all = (data.items || []).map(it => ({ details: [], images: [], prix: {}, ...it }));
+          document.getElementById('empty').classList.toggle('hidden', all.length > 0);
+          if (data.maj && all.length) document.getElementById('maj').textContent = `Catalogue mis à jour le ${data.maj}.`;
+          renderFilters();
+          render();
+        })
+        .catch(() => document.getElementById('empty').classList.remove('hidden'));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initBackground();
+      initBurgerMenu();
+      loadRental();
+    });
+  </script>
+</body>
+</html>
