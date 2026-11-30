@@ -468,7 +468,7 @@
       burgerMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', close));
     }
 
-    // ----- Catalogue de location (données : rentalData.json, généré par tools/rental-manager) -----
+    // ----- Catalogue de location (données : rental/rentalData.json, généré par tools/rental-manager) -----
 
     // Même règle que l'outil : paliers 3 j / 7 j / 30 j, pro rata entre les paliers,
     // minimum = prix 3 jours, au-delà d'un mois = prix du mois au pro rata.
@@ -576,7 +576,9 @@
     }
 
     function loadRental() {
-      fetch('rentalData.json', { cache: 'no-store' })
+      // Un seul dossier à mettre à jour : rental/ (ancien emplacement à la racine gardé en secours)
+      fetch('rental/rentalData.json', { cache: 'no-store' })
+        .then(r => r.ok ? r : fetch('rentalData.json', { cache: 'no-store' }))
         .then(r => r.json())
         .then(data => {
           all = (data.items || []).map(it => ({ details: [], images: [], prix: {}, ...it }));

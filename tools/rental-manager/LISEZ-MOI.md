@@ -41,27 +41,30 @@ Le client voit le prix final directement sur le site, sans soumission. Pour ajus
 - Si deux saisons se chevauchent, la première de la liste gagne.
 - Le nom de la saison s'affiche à côté de la date sur le site (ex. « Haute saison »).
 - Le calculateur de chaque article montre le prix de chaque saison.
-- Après un changement de tarifs : **exporter** et remettre `rentalData.json` sur GitHub.
+- Après un changement de tarifs : **exporter** et remettre le dossier `rental` sur GitHub.
 
 ## Mettre le site à jour
 
-1. **⇪ EXPORTER POUR LE SITE** : crée le dossier `export/` (et l'ouvre) :
-   ```
-   export/
-     rentalData.json
-     pictures/rental/<images>.jpg
-   ```
-2. Sur GitHub, à la racine du repo : **Add file › Upload files**, puis glisser **le contenu** de `export/` (le fichier `rentalData.json` et le dossier `pictures`). GitHub garde les sous-dossiers.
-3. Commit. La page `location.html` se met à jour en une ou deux minutes.
+Un seul dossier à mettre à jour : **`rental`**.
 
-Les images retirées d'un article ne sont pas effacées du repo : les supprimer à la main dans `pictures/rental/` au besoin.
+1. **⇪ EXPORTER POUR LE SITE** : crée le dossier `rental/` à côté du `.pyw` (et ouvre le dossier où il se trouve) :
+   ```
+   rental/
+     rentalData.json
+     images/<images>.jpg
+   ```
+2. Sur GitHub, à la racine du repo Web-Site : **Add file › Upload files**, puis glisser **le dossier `rental`** au complet. GitHub garde les sous-dossiers.
+3. Avant de valider, la liste doit montrer `rental/rentalData.json` et `rental/images/...`.
+4. **Commit changes**. La page `location.html` se met à jour en une ou deux minutes.
+
+Les images retirées d'un article ne sont pas effacées du repo : les supprimer à la main dans `rental/images/` au besoin.
 
 ## Fichiers
 
 - `Lancer Location.pyw` : tout l'outil (fenêtre, serveur local et interface).
 - `data/rental.json` : tes articles (créé au premier lancement, garde les notes internes).
 - `images/` : tes images.
-- `export/` : ce qui va sur le site (recréé à chaque export).
+- `rental/` : ce qui va sur le site, à glisser sur GitHub (recréé à chaque export).
 
 ## Si ça ne s'ouvre pas
 
