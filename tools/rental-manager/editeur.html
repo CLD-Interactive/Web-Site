@@ -180,6 +180,25 @@
   footer .ok { color: var(--green); }
   footer .err { color: var(--danger); }
   .blink { animation: blink 1s steps(1) infinite; }
+
+  /* Panneau des tarifs saisonniers */
+  #tarifs-panel {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: none;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 4rem 1rem;
+    background: rgba(5, 8, 18, 0.85);
+    overflow-y: auto;
+  }
+  #tarifs-panel.open { display: flex; }
+  #tarifs-panel .box { width: 100%; max-width: 760px; margin: 0; }
+  .season { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 0.6rem; align-items: end; margin-bottom: 0.6rem; }
+  .now { color: var(--green); }
+  .season-prices { color: var(--muted); margin-top: 0.5rem; font-size: 18px; }
+  .season-prices b { color: var(--mag); font-weight: normal; }
   @keyframes blink { 50% { opacity: 0; } }
 </style>
 </head>
@@ -188,6 +207,7 @@
     <h1>CLD-CORE // RENTAL</h1>
     <span class="count" id="count"></span>
     <span class="spacer"></span>
+    <button id="btn-tarifs" title="Multiplicateurs selon la saison">⚙ TARIFS</button>
     <button id="btn-new">+ NOUVEL ARTICLE</button>
     <button class="mag" id="btn-export" title="Crée le dossier export/ à glisser dans le repo">⇪ EXPORTER POUR LE SITE</button>
   </header>
@@ -246,6 +266,7 @@
             <span class="result" id="calc-result"></span>
           </div>
           <div class="examples" id="examples"></div>
+          <div class="season-prices" id="season-prices"></div>
           <p style="color:var(--muted);font-size:17px;margin:0.6rem 0 0">
             Moins de 3 jours : prix 3 jours. Entre deux paliers : au pro rata. Plus d'un mois : prix du mois au pro rata.
           </p>
@@ -273,6 +294,37 @@
     </section>
   </main>
 
+  <div id="tarifs-panel">
+    <div class="box">
+      <h3>TARIFS SAISONNIERS</h3>
+      <p style="color:var(--muted);margin-top:0">
+        Prix affiché sur le site = prix de base × multiplicateur général × multiplicateur de la saison
+        où tombe la <b style="color:var(--text);font-weight:normal">date de début</b> choisie par le client.
+        Hors saison : seulement le multiplicateur général. Ex. : 1.25 = +25 %, 0.85 = −15 %.
+      </p>
+      <div class="grid" style="grid-template-columns: 1fr 2fr; align-items:end">
+        <div>
+          <label class="label" for="t-general">MULTIPLICATEUR GÉNÉRAL</label>
+          <input type="number" id="t-general" min="0.1" step="0.05">
+        </div>
+        <div class="now" id="t-now"></div>
+      </div>
+      <h3 style="margin-top:1.2rem">SAISONS</h3>
+      <div id="t-seasons"></div>
+      <div class="actions" style="margin-top:0.6rem">
+        <button type="button" id="t-add">+ SAISON</button>
+        <span class="spacer" style="flex:1"></span>
+        <button type="button" class="mag" id="t-save">▶ SAUVEGARDER</button>
+        <button type="button" id="t-close">FERMER</button>
+      </div>
+      <p style="color:var(--muted);font-size:17px;margin-bottom:0">
+        Dates au format MM-JJ. Une saison peut chevaucher le jour de l'an (ex. 11-15 → 02-28).
+        Si deux saisons se chevauchent, la première de la liste gagne.
+        N'oublie pas d'exporter pour mettre le site à jour.
+      </p>
+    </div>
+  </div>
+
   <footer><span id="status">Prêt.</span></footer>
 
 <script>
@@ -294,7 +346,19 @@
   }
   const money = v => v == null ? '—' : Math.round(v).toLocaleString('fr-CA') + ' $';
 
+  // Multiplicateur pour une date de début (même règle que la page du site).
+  // Les saisons sont en MM-JJ et peuvent chevaucher le jour de l'an.
+  function multiplicateur(date, tarifs) {
+    const t = tarifs || {};
+    const md = String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+    const saison = (t.saisons || []).find(s => s.debut <= s.fin
+      ? md >= s.debut && md <= s.fin
+      : md >= s.debut || md <= s.fin);
+    return { mult: (t.general || 1) * (saison ? saison.mult : 1), saison };
+  }
+
   let items = [];
+  let reglages = { general: 1, saisons: [] };
   let current = null;   // article en cours d'édition
   let dirty = false;
 
@@ -311,7 +375,9 @@
   }
 
   async function load() {
-    items = (await api('/api/items')).items;
+    const data = await api('/api/items');
+    items = data.items;
+    reglages = data.reglages || reglages;
     renderList();
   }
 
@@ -380,6 +446,12 @@
     $('calc-result').textContent = p == null ? '—' : `${money(p)}  (${money(p / d)}/jour)`;
     $('examples').innerHTML = [1, 3, 5, 7, 10, 14, 21, 30, 45, 60]
       .map(n => `<span>${n} j : <b>${money(prixPourDuree(n, prix))}</b></span>`).join('');
+    // Ce que le client verra, selon la saison
+    const g = reglages.general || 1;
+    const lignes = [`Aujourd'hui sur le site : <b>${money(p == null ? null : p * multiplicateur(new Date(), reglages).mult)}</b>`];
+    if (g !== 1) lignes.push(`hors saison ×${g} : <b>${money(p == null ? null : p * g)}</b>`);
+    reglages.saisons.forEach(s => lignes.push(`${esc(s.nom)} ×${+(g * s.mult).toFixed(3)} : <b>${money(p == null ? null : p * g * s.mult)}</b>`));
+    $('season-prices').innerHTML = `Pour ${d} jour${d > 1 ? 's' : ''} → ` + lignes.join(' · ');
   }
 
   function renderThumbs() {
@@ -509,6 +581,57 @@
     try {
       const r = await api('/api/exporter', { ouvrir: true });
       status(`Export prêt : ${r.articles} articles, ${r.images} images → ${esc(r.dossier)}. Glisse le contenu dans GitHub (Add file › Upload files).`, 'ok');
+    } catch (err) {
+      status(esc(err.message), 'err');
+    }
+  });
+
+  // ── Tarifs saisonniers ──
+  function seasonRow(s = { nom: '', debut: '', fin: '', mult: 1 }) {
+    const row = document.createElement('div');
+    row.className = 'season';
+    row.innerHTML = `
+      <div><label class="label">NOM</label><input type="text" data-k="nom" value="${esc(s.nom)}" placeholder="Haute saison (festivals)"></div>
+      <div><label class="label">DU (MM-JJ)</label><input type="text" data-k="debut" value="${esc(s.debut)}" placeholder="06-01"></div>
+      <div><label class="label">AU (MM-JJ)</label><input type="text" data-k="fin" value="${esc(s.fin)}" placeholder="09-15"></div>
+      <div><label class="label">MULTIPLICATEUR</label><input type="number" data-k="mult" value="${esc(s.mult)}" min="0.1" step="0.05"></div>
+      <button type="button" class="small danger" title="Retirer">✕</button>`;
+    row.querySelector('button').addEventListener('click', () => { row.remove(); updateNow(); });
+    row.addEventListener('input', updateNow);
+    $('t-seasons').appendChild(row);
+  }
+
+  function readTarifs() {
+    return {
+      general: Number($('t-general').value) || 1,
+      saisons: [...document.querySelectorAll('#t-seasons .season')].map(r => {
+        const v = k => r.querySelector(`[data-k="${k}"]`).value.trim();
+        return { nom: v('nom'), debut: v('debut'), fin: v('fin'), mult: Number(v('mult')) };
+      })
+    };
+  }
+
+  function updateNow() {
+    const { mult, saison } = multiplicateur(new Date(), readTarifs());
+    $('t-now').textContent = `Aujourd'hui : ×${+mult.toFixed(3)} (${saison ? saison.nom : 'hors saison'})`;
+  }
+
+  $('btn-tarifs').addEventListener('click', () => {
+    $('t-general').value = reglages.general;
+    $('t-seasons').innerHTML = '';
+    reglages.saisons.forEach(seasonRow);
+    updateNow();
+    $('tarifs-panel').classList.add('open');
+  });
+  $('t-general').addEventListener('input', updateNow);
+  $('t-add').addEventListener('click', () => seasonRow());
+  $('t-close').addEventListener('click', () => $('tarifs-panel').classList.remove('open'));
+  $('t-save').addEventListener('click', async () => {
+    try {
+      reglages = (await api('/api/reglages', readTarifs())).reglages;
+      $('tarifs-panel').classList.remove('open');
+      if (current) updatePrices();
+      status('Tarifs sauvegardés. Exporte pour mettre le site à jour.', 'ok');
     } catch (err) {
       status(esc(err.message), 'err');
     }

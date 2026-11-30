@@ -31,6 +31,18 @@ Port : **9000** (plage 9000–9019), à ajouter dans `Ports des programmes.md`.
 Exemple avec 300 $ / 500 $ / 1 200 $ : 5 jours = 400 $, 14 jours = 713 $, 60 jours = 2 400 $.
 Le calculateur de l'éditeur montre le résultat pour chaque durée. La page du site utilise la même règle.
 
+## Tarifs saisonniers (⚙ TARIFS)
+
+Le client voit le prix final directement sur le site, sans soumission. Pour ajuster selon la saison :
+
+- **Multiplicateur général** : s'applique toute l'année (1 = prix de base, 1.10 = +10 %).
+- **Saisons** : nom, du (MM-JJ), au (MM-JJ), multiplicateur. Ex. : « Haute saison » 06-01 → 09-15 × 1.30, « Hiver » 11-15 → 02-28 × 0.85. Une saison peut chevaucher le jour de l'an.
+- Sur le site, le client choisit sa **date de début** : prix affiché = prix de base × général × saison de cette date.
+- Si deux saisons se chevauchent, la première de la liste gagne.
+- Le nom de la saison s'affiche à côté de la date sur le site (ex. « Haute saison »).
+- Le calculateur de chaque article montre le prix de chaque saison.
+- Après un changement de tarifs : **exporter** et remettre `rentalData.json` sur GitHub.
+
 ## Mettre le site à jour
 
 1. **⇪ EXPORTER POUR LE SITE** : crée le dossier `export/` (et l'ouvre) :

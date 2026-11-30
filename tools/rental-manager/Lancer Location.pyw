@@ -46,10 +46,13 @@ CHAMPS_PRIVES = {"note_interne"}
 
 
 # ── Données ──────────────────────────────────────────────────
+REGLAGES_DEFAUT = {"general": 1.0, "saisons": []}
+
+
 def charger():
-    if not DATA.exists():
-        return {"items": []}
-    return json.loads(DATA.read_text(encoding="utf-8"))
+    data = json.loads(DATA.read_text(encoding="utf-8")) if DATA.exists() else {"items": []}
+    data.setdefault("reglages", json.loads(json.dumps(REGLAGES_DEFAUT)))
+    return data
 
 
 def sauver(data):
@@ -96,6 +99,36 @@ def nettoyer_item(it):
         "visible": bool(it.get("visible", True)),
         "note_interne": str(it.get("note_interne") or "").strip(),
     }
+
+
+def nettoyer_reglages(r):
+    """Multiplicateur général + saisons (dates MM-JJ, qui peuvent chevaucher le jour de l'an)."""
+    def mult(v):
+        m = nombre(v)
+        if m is None or m <= 0:
+            raise ValueError("Un multiplicateur doit être un nombre plus grand que 0 (ex. 1.25).")
+        return m
+
+    def date(v, champ, nom):
+        v = str(v or "").strip()
+        m = re.fullmatch(r"(\d{1,2})-(\d{1,2})", v)
+        if not m or not (1 <= int(m.group(1)) <= 12 and 1 <= int(m.group(2)) <= 31):
+            raise ValueError(f"Saison « {nom} » : la date {champ} doit être au format MM-JJ (ex. 06-15).")
+        return f"{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+
+    saisons = []
+    for x in r.get("saisons") or []:
+        nom = str(x.get("nom") or "").strip() or "Saison"
+        saisons.append({"nom": nom, "debut": date(x.get("debut"), "de début", nom),
+                        "fin": date(x.get("fin"), "de fin", nom), "mult": mult(x.get("mult"))})
+    return {"general": mult(r.get("general", 1)), "saisons": saisons}
+
+
+def sauver_reglages(r):
+    data = charger()
+    data["reglages"] = nettoyer_reglages(r)
+    sauver(data)
+    return data["reglages"]
 
 
 def sauver_item(it):
@@ -167,7 +200,11 @@ def exporter():
     site = {
         "maj": datetime.now().strftime("%Y-%m-%d %H:%M"),
         "prix_regle": "3 jours, 1 semaine (7 jours), 1 mois (30 jours) ; entre deux : au pro rata ; "
-                      "moins de 3 jours : prix 3 jours ; plus d'un mois : prix du mois au pro rata.",
+                      "moins de 3 jours : prix 3 jours ; plus d'un mois : prix du mois au pro rata. "
+                      "Prix final = prix de base x multiplicateur général x multiplicateur de la saison "
+                      "où tombe la date de début.",
+        # Multiplicateurs appliqués par la page du site selon la date de début de location
+        "tarifs": data["reglages"],
         "items": items,
     }
     (EXPORT / SITE_JSON).write_text(json.dumps(site, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -240,6 +277,8 @@ class Handler(BaseHTTPRequestHandler):
                     self._envoyer(200, charger())
                 elif u.path == "/api/image":
                     self._envoyer(200, {"fichier": recevoir_image(corps.get("nom"), corps.get("data"))})
+                elif u.path == "/api/reglages":
+                    self._envoyer(200, {"reglages": sauver_reglages(corps)})
                 elif u.path == "/api/exporter":
                     res = exporter()
                     if corps.get("ouvrir", True):

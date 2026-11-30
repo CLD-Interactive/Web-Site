@@ -299,6 +299,23 @@
       color: #fff;
     }
     .calc .total { margin-left: auto; color: var(--text); font-weight: 600; }
+    .start {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      margin-bottom: 1.25rem;
+    }
+    .start input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 0.4rem;
+      padding: 0.35rem 0.6rem;
+      color: #fff;
+      color-scheme: dark;
+    }
+    .start .season { color: var(--orange); font-size: 0.9rem; }
   </style>
 </head>
 
@@ -372,6 +389,12 @@
       Fixtures LED, tubes flexibles, pièces imprimées en 3D et contrôles simplifiés, prêts à brancher et conformes aux standards de scène. Vous louez, vous installez, vous rapportez.
     </p>
 
+    <div class="panel start">
+      <label for="start-date" class="font-semibold">Début de la location</label>
+      <input type="date" id="start-date">
+      <span class="season" id="season-label"></span>
+      <span class="text-sm" style="color: var(--muted); margin-left: auto;">Prix réels, avant taxes.</span>
+    </div>
     <div id="filters" class="flex flex-wrap gap-2 mb-8"></div>
     <div id="items" class="items"></div>
 
@@ -381,10 +404,10 @@
 
     <div class="panel p-6 md:p-8 mt-12 flex flex-col md:flex-row gap-4 md:items-center justify-between">
       <div>
-        <h2 class="text-2xl font-bold">Une location en tête ?</h2>
-        <p class="lead">Dites-moi quoi, combien et pour quelles dates. Prix avant taxes, sous réserve de disponibilité.</p>
+        <h2 class="text-2xl font-bold">Prêt à réserver ?</h2>
+        <p class="lead">Écrivez-moi l'article, la quantité et vos dates : je confirme la disponibilité. Les prix affichés sont ceux que vous payez, avant taxes.</p>
       </div>
-      <a href="interactive.html#contact" class="btn btn-primary whitespace-nowrap">Demander une soumission →</a>
+      <a href="interactive.html#contact" class="btn btn-primary whitespace-nowrap">Réserver →</a>
     </div>
     <p class="text-sm mt-4" style="color: var(--muted);" id="maj"></p>
   </main>
@@ -465,8 +488,38 @@
     const money = v => v == null ? '—' : Math.round(v).toLocaleString('fr-CA') + ' $';
     const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+    // Multiplicateur selon la date de début (même règle que l'outil) :
+    // général × saison où tombe la date. Saisons en MM-JJ, peuvent chevaucher le jour de l'an.
+    function multiplicateur(date, tarifs) {
+      const t = tarifs || {};
+      const md = String(date.getMonth() + 1).padStart(2, '0') + '-' + String(date.getDate()).padStart(2, '0');
+      const saison = (t.saisons || []).find(s => s.debut <= s.fin
+        ? md >= s.debut && md <= s.fin
+        : md >= s.debut || md <= s.fin);
+      return { mult: (t.general || 1) * (saison ? saison.mult : 1), saison };
+    }
+
     let all = [];
     let cat = '';
+    let tarifs = { general: 1, saisons: [] };
+    let mult = 1;
+
+    // Prix d'un article pour la durée choisie, multiplicateur inclus
+    const prixClient = (jours, prix) => {
+      const p = prixPourDuree(jours, prix);
+      return p == null ? null : p * mult;
+    };
+
+    function startDate() {
+      const v = document.getElementById('start-date').value;
+      return v ? new Date(v + 'T12:00:00') : new Date();
+    }
+
+    function updateSeason() {
+      const r = multiplicateur(startDate(), tarifs);
+      mult = r.mult;
+      document.getElementById('season-label').textContent = r.saison ? r.saison.nom : '';
+    }
 
     function render() {
       const list = all.filter(it => !cat || it.categorie === cat);
@@ -484,14 +537,14 @@
             ${it.description ? `<p class="desc">${esc(it.description)}</p>` : ''}
             ${it.details.length ? `<ul>${it.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul>` : ''}
             <div class="prices">
-              <div><div class="per">3 jours</div><div class="amt">${money(it.prix.j3)}</div></div>
-              <div><div class="per">1 semaine</div><div class="amt">${money(it.prix.s)}</div></div>
-              <div><div class="per">1 mois</div><div class="amt">${money(it.prix.m)}</div></div>
+              <div><div class="per">3 jours</div><div class="amt">${money(it.prix.j3 == null ? null : it.prix.j3 * mult)}</div></div>
+              <div><div class="per">1 semaine</div><div class="amt">${money(it.prix.s == null ? null : it.prix.s * mult)}</div></div>
+              <div><div class="per">1 mois</div><div class="amt">${money(it.prix.m == null ? null : it.prix.m * mult)}</div></div>
             </div>
             <label class="calc">
               Durée
               <input type="number" min="1" max="365" value="3" data-days> jours
-              <span class="total" data-total>${money(prixPourDuree(3, it.prix))}</span>
+              <span class="total" data-total>${money(prixClient(3, it.prix))}</span>
             </label>
             ${it.qte > 1 ? `<span style="font-size:0.8rem;color:var(--muted)">${it.qte} disponibles</span>` : ''}
           </div>
@@ -500,7 +553,7 @@
       box.querySelectorAll('.item').forEach(el => {
         const it = list[Number(el.dataset.k)];
         el.querySelector('[data-days]').addEventListener('input', e => {
-          el.querySelector('[data-total]').textContent = money(prixPourDuree(Number(e.target.value), it.prix));
+          el.querySelector('[data-total]').textContent = money(prixClient(Number(e.target.value), it.prix));
         });
         el.querySelectorAll('[data-img]').forEach(b => b.addEventListener('click', () => {
           el.querySelector('.photo img').src = it.images[Number(b.dataset.img)];
@@ -527,6 +580,8 @@
         .then(r => r.json())
         .then(data => {
           all = (data.items || []).map(it => ({ details: [], images: [], prix: {}, ...it }));
+          tarifs = data.tarifs || tarifs;
+          updateSeason();
           document.getElementById('empty').classList.toggle('hidden', all.length > 0);
           if (data.maj && all.length) document.getElementById('maj').textContent = `Catalogue mis à jour le ${data.maj}.`;
           renderFilters();
@@ -535,9 +590,19 @@
         .catch(() => document.getElementById('empty').classList.remove('hidden'));
     }
 
+    function initStartDate() {
+      const input = document.getElementById('start-date');
+      const d = new Date();
+      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      input.value = iso;
+      input.min = iso;
+      input.addEventListener('change', () => { updateSeason(); render(); });
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       initBackground();
       initBurgerMenu();
+      initStartDate();
       loadRental();
     });
   </script>
