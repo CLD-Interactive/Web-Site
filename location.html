@@ -20,6 +20,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
 
   <style>
     :root {
@@ -282,40 +283,129 @@
     .prices div + div { border-left: 1px solid var(--line); }
     .prices .per { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
     .prices .amt { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--orange); }
-    .calc {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: auto;
-    }
-    .calc input {
-      width: 4.5rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 0.4rem;
-      padding: 0.3rem 0.5rem;
-      color: #fff;
-    }
-    .calc .total { margin-left: auto; color: var(--text); font-weight: 600; }
-    .start {
+    /* Dates : début > nombre de jours > retour */
+    .dates {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.75rem;
-      padding: 0.9rem 1.1rem;
+      align-items: flex-end;
+      gap: 0.75rem 1rem;
+      padding: 1rem 1.2rem;
       margin-bottom: 1.25rem;
     }
-    .start input {
+    .dates label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .dates .arrow { color: var(--orange); padding-bottom: 0.45rem; }
+    @media (max-width: 640px) { .dates .arrow { display: none; } .dates .note { margin-left: 0; } }
+    .in {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      border-radius: 0.4rem;
-      padding: 0.35rem 0.6rem;
+      border-radius: 0.45rem;
+      padding: 0.45rem 0.65rem;
       color: #fff;
       color-scheme: dark;
+      font-size: 1rem;
     }
-    .start .season { color: var(--orange); font-size: 0.9rem; }
+    .in:focus { outline: none; border-color: var(--orange); }
+    .in.days { width: 5.5rem; }
+    .dates .season { color: var(--orange); font-size: 0.9rem; padding-bottom: 0.5rem; }
+    .dates .note { margin-left: auto; color: var(--muted); font-size: 0.85rem; padding-bottom: 0.5rem; }
+
+    /* Ajout au panier sur chaque carte */
+    .add {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--line);
+    }
+    .add .for { color: var(--muted); font-size: 0.9rem; }
+    .add .for b { color: var(--text); font-size: 1.1rem; }
+    .add .row { display: flex; gap: 0.5rem; align-items: center; }
+    .add .qty { width: 4.5rem; }
+    .add .btn { flex: 1; justify-content: center; padding: 0.55rem 0.9rem; }
+    .add .incart { color: #4ade80; font-size: 0.85rem; }
+    .add .dispo { color: var(--muted); font-size: 0.8rem; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* Bouton panier flottant + panneau */
+    .cart-fab {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.2rem;
+      border-radius: 9999px;
+      background: var(--orange);
+      color: #140a00;
+      font-weight: 700;
+      box-shadow: 0 6px 30px rgba(255, 138, 31, 0.4);
+    }
+    .cart-fab .count {
+      min-width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 9999px;
+      background: #140a00;
+      color: var(--orange);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+    }
+    #cart {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      width: min(30rem, 100vw);
+      background: #0b0b10;
+      border-left: 1px solid var(--orange-line);
+      box-shadow: -10px 0 40px rgba(0, 0, 0, 0.6);
+      transform: translateX(100%);
+      transition: transform 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    #cart.open { transform: none; }
+    #cart-shade {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background: rgba(0, 0, 0, 0.6);
+      display: none;
+    }
+    #cart-shade.open { display: block; }
+    .cart-body { overflow-y: auto; padding: 1.25rem; flex: 1; }
+    .line {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.25rem 0.75rem;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .line .name { font-weight: 600; }
+    .line .sub { color: var(--muted); font-size: 0.85rem; }
+    .line .amount { font-weight: 600; text-align: right; }
+    .stepper { display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 0.4rem; }
+    .stepper button { width: 1.9rem; height: 1.9rem; color: var(--text); }
+    .stepper button:hover { color: var(--orange); }
+    .stepper span { min-width: 1.6rem; text-align: center; }
+    .remove { color: var(--muted); font-size: 0.85rem; text-align: right; }
+    .remove:hover { color: #f87171; }
+    .totals div { display: flex; justify-content: space-between; padding: 0.2rem 0; color: var(--muted); }
+    .totals .grand { color: var(--text); font-weight: 700; font-size: 1.15rem; border-top: 1px solid var(--line); margin-top: 0.4rem; padding-top: 0.6rem; }
+    .booking .in { width: 100%; }
   </style>
 </head>
 
@@ -389,11 +479,21 @@
       Fixtures LED, tubes flexibles, pièces imprimées en 3D et contrôles simplifiés, prêts à brancher et conformes aux standards de scène. Vous louez, vous installez, vous rapportez.
     </p>
 
-    <div class="panel start">
-      <label for="start-date" class="font-semibold">Début de la location</label>
-      <input type="date" id="start-date">
+    <!-- Début > nombre de jours > retour : changer l'un met les autres à jour -->
+    <div class="panel dates">
+      <label>À partir du
+        <input type="date" id="start-date" class="in">
+      </label>
+      <span class="arrow">→</span>
+      <label>Nombre de jours
+        <input type="number" id="days" class="in days" min="1" max="365" step="1" value="3">
+      </label>
+      <span class="arrow">→</span>
+      <label>Jusqu'au
+        <input type="date" id="end-date" class="in">
+      </label>
       <span class="season" id="season-label"></span>
-      <span class="text-sm" style="color: var(--muted); margin-left: auto;">Prix réels, avant taxes.</span>
+      <span class="note">Prix réels, avant taxes.</span>
     </div>
     <div id="filters" class="flex flex-wrap gap-2 mb-8"></div>
     <div id="items" class="items"></div>
@@ -405,12 +505,42 @@
     <div class="panel p-6 md:p-8 mt-12 flex flex-col md:flex-row gap-4 md:items-center justify-between">
       <div>
         <h2 class="text-2xl font-bold">Prêt à réserver ?</h2>
-        <p class="lead">Écrivez-moi l'article, la quantité et vos dates : je confirme la disponibilité. Les prix affichés sont ceux que vous payez, avant taxes.</p>
+        <p class="lead">Ajoutez vos articles au panier, choisissez vos dates et envoyez la demande : je vous confirme la disponibilité par courriel. Les prix affichés sont ceux que vous payez, avant taxes.</p>
       </div>
-      <a href="interactive.html#contact" class="btn btn-primary whitespace-nowrap">Réserver →</a>
+      <button type="button" class="btn btn-primary whitespace-nowrap" data-open-cart>Voir le panier →</button>
     </div>
     <p class="text-sm mt-4" style="color: var(--muted);" id="maj"></p>
   </main>
+
+  <!-- Panier et demande de réservation -->
+  <button type="button" class="cart-fab" data-open-cart aria-label="Ouvrir le panier">
+    🛒 Panier <span class="count" id="cart-count">0</span>
+  </button>
+  <div id="cart-shade" data-close-cart></div>
+  <aside id="cart" aria-label="Panier de location" aria-hidden="true">
+    <div class="flex items-center justify-between p-5 border-b" style="border-color: var(--line);">
+      <h2 class="text-xl font-bold">Votre réservation</h2>
+      <button type="button" class="text-3xl leading-none" data-close-cart aria-label="Fermer">&times;</button>
+    </div>
+    <div class="cart-body">
+      <p id="cart-dates" class="text-sm mb-2" style="color: var(--muted);"></p>
+      <div id="cart-lines"></div>
+      <p id="cart-empty" class="py-6 text-center" style="color: var(--muted);">Votre panier est vide.</p>
+      <div id="cart-totals" class="totals mt-3"></div>
+
+      <form id="booking-form" class="booking grid gap-3 mt-6">
+        <h3 class="font-bold text-lg">Demande de réservation</h3>
+        <input type="text" name="from_name" class="in" placeholder="Votre nom" required>
+        <input type="email" name="reply_to" class="in" placeholder="Votre courriel" required>
+        <input type="tel" name="phone" class="in" placeholder="Téléphone (optionnel)">
+        <input type="text" name="company" class="in" placeholder="Compagnie (optionnel)">
+        <textarea name="message" class="in" rows="3" placeholder="Précisions : événement, cueillette, questions…"></textarea>
+        <button type="submit" class="btn btn-primary justify-center">Envoyer la demande</button>
+        <p class="text-xs" style="color: var(--muted);">Rien n'est facturé à cette étape : je vous confirme la disponibilité par courriel.</p>
+        <div id="form-message" class="hidden p-3 rounded text-center"></div>
+      </form>
+    </div>
+  </aside>
 
   <script>
     // ----- Fond vidéo en tuiles (même code que les autres pages) -----
@@ -503,28 +633,147 @@
     let cat = '';
     let tarifs = { general: 1, saisons: [] };
     let mult = 1;
+    const TPS = 0.05, TVQ = 0.09975;
+    const $ = id => document.getElementById(id);
 
-    // Prix d'un article pour la durée choisie, multiplicateur inclus
-    const prixClient = (jours, prix) => {
-      const p = prixPourDuree(jours, prix);
+    // ----- Dates : début > nombre de jours > retour -----
+    const pad = n => String(n).padStart(2, '0');
+    const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    const parse = v => v ? new Date(v + 'T12:00:00') : null;
+    const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x; };
+    const longDate = d => d.toLocaleDateString('fr-CA', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    function debut() { return parse($('start-date').value) || new Date(); }
+    function jours() { return Math.min(365, Math.max(1, parseInt($('days').value, 10) || 1)); }
+    function retour() { return addDays(debut(), jours()); }
+
+    // Le début ou le nombre de jours change : on déplace la date de retour.
+    function fromStartOrDays() {
+      $('end-date').min = iso(addDays(debut(), 1));
+      $('end-date').value = iso(retour());
+      refresh();
+    }
+    // La date de retour change : on recalcule le nombre de jours.
+    function fromEnd() {
+      const e = parse($('end-date').value);
+      if (!e) return;
+      let n = Math.round((e - debut()) / 86400000);
+      if (n < 1) { n = 1; $('end-date').value = iso(addDays(debut(), 1)); }
+      $('days').value = Math.min(365, n);
+      refresh();
+    }
+
+    function initDates() {
+      const today = iso(new Date());
+      $('start-date').value = today;
+      $('start-date').min = today;
+      $('start-date').addEventListener('change', fromStartOrDays);
+      $('days').addEventListener('input', fromStartOrDays);
+      // à la sortie du champ : on corrige seulement une valeur invalide (sinon on re-rendrait les cartes pour rien)
+      $('days').addEventListener('change', () => {
+        if ($('days').value !== String(jours())) { $('days').value = jours(); fromStartOrDays(); }
+      });
+      $('end-date').addEventListener('change', fromEnd);
+      $('end-date').min = iso(addDays(new Date(), 1));
+      $('end-date').value = iso(retour());
+    }
+
+    // ----- Prix -----
+    const prixClient = (n, prix) => {
+      const p = prixPourDuree(n, prix);
       return p == null ? null : p * mult;
     };
 
-    function startDate() {
-      const v = document.getElementById('start-date').value;
-      return v ? new Date(v + 'T12:00:00') : new Date();
-    }
-
     function updateSeason() {
-      const r = multiplicateur(startDate(), tarifs);
+      const r = multiplicateur(debut(), tarifs);
       mult = r.mult;
-      document.getElementById('season-label').textContent = r.saison ? r.saison.nom : '';
+      $('season-label').textContent = r.saison ? r.saison.nom : '';
     }
 
+    // ----- Panier (gardé dans ce navigateur) : { id: quantité } -----
+    let cart = {};
+    try { cart = JSON.parse(localStorage.getItem('cld-rental-cart') || '{}') || {}; } catch (e) { cart = {}; }
+    function saveCart() {
+      try { localStorage.setItem('cld-rental-cart', JSON.stringify(cart)); } catch (e) { /* navigation privée */ }
+    }
+    const byId = id => all.find(it => it.id === id);
+    const maxQty = it => Math.max(1, parseInt(it.qte, 10) || 1);
+
+    function setQty(id, q) {
+      const it = byId(id);
+      if (!it) return;
+      q = Math.min(maxQty(it), Math.max(0, parseInt(q, 10) || 0));
+      if (q) cart[id] = q; else delete cart[id];
+      saveCart();
+      render();
+      renderCart();
+    }
+
+    function cartLines() {
+      const n = jours();
+      return Object.entries(cart)
+        .map(([id, q]) => ({ it: byId(id), q }))
+        .filter(l => l.it)
+        .map(l => ({ ...l, unit: prixClient(n, l.it.prix) }))
+        .map(l => ({ ...l, total: l.unit == null ? null : l.unit * l.q }));
+    }
+
+    function renderCart() {
+      const lines = cartLines();
+      const count = lines.reduce((s, l) => s + l.q, 0);
+      $('cart-count').textContent = count;
+      const n = jours();
+      $('cart-dates').textContent = `Du ${longDate(debut())} au ${longDate(retour())} · ${n} jour${n > 1 ? 's' : ''}`;
+      $('cart-empty').classList.toggle('hidden', lines.length > 0);
+      $('cart-lines').innerHTML = lines.map(l => `
+        <div class="line" data-id="${esc(l.it.id)}">
+          <div class="name">${esc(l.it.nom)}</div>
+          <div class="amount">${money(l.total)}</div>
+          <div class="flex items-center gap-3">
+            <span class="stepper">
+              <button type="button" data-step="-1" aria-label="Moins">−</button>
+              <span>${l.q}</span>
+              <button type="button" data-step="1" aria-label="Plus" ${l.q >= maxQty(l.it) ? 'disabled' : ''}>+</button>
+            </span>
+            <span class="sub">× ${money(l.unit)}</span>
+          </div>
+          <button type="button" class="remove" data-remove>Retirer</button>
+        </div>`).join('');
+      $('cart-lines').querySelectorAll('.line').forEach(el => {
+        const id = el.dataset.id;
+        el.querySelectorAll('[data-step]').forEach(b =>
+          b.addEventListener('click', () => setQty(id, (cart[id] || 0) + Number(b.dataset.step))));
+        el.querySelector('[data-remove]').addEventListener('click', () => setQty(id, 0));
+      });
+      const sub = lines.reduce((s, l) => s + (l.total || 0), 0);
+      $('cart-totals').innerHTML = lines.length ? `
+        <div><span>Sous-total</span><span>${money(sub)}</span></div>
+        <div><span>TPS (5 %)</span><span>${money(sub * TPS)}</span></div>
+        <div><span>TVQ (9,975 %)</span><span>${money(sub * TVQ)}</span></div>
+        <div class="grand"><span>Total estimé</span><span>${money(sub * (1 + TPS + TVQ))}</span></div>` : '';
+    }
+
+    function openCart() {
+      renderCart();
+      $('cart').classList.add('open');
+      $('cart').setAttribute('aria-hidden', 'false');
+      $('cart-shade').classList.add('open');
+    }
+    function closeCart() {
+      $('cart').classList.remove('open');
+      $('cart').setAttribute('aria-hidden', 'true');
+      $('cart-shade').classList.remove('open');
+    }
+
+    // ----- Cartes -----
     function render() {
       const list = all.filter(it => !cat || it.categorie === cat);
-      const box = document.getElementById('items');
-      box.innerHTML = list.map((it, k) => `
+      const n = jours();
+      const box = $('items');
+      box.innerHTML = list.map((it, k) => {
+        const unit = prixClient(n, it.prix);
+        const inCart = cart[it.id] || 0;
+        return `
         <article class="item" data-k="${k}">
           <div class="photo">
             ${it.images[0] ? `<img src="${esc(it.images[0])}" alt="${esc(it.nom)}" loading="lazy">` : ''}
@@ -541,19 +790,23 @@
               <div><div class="per">1 semaine</div><div class="amt">${money(it.prix.s == null ? null : it.prix.s * mult)}</div></div>
               <div><div class="per">1 mois</div><div class="amt">${money(it.prix.m == null ? null : it.prix.m * mult)}</div></div>
             </div>
-            <label class="calc">
-              Durée
-              <input type="number" min="1" max="365" value="3" data-days> jours
-              <span class="total" data-total>${money(prixClient(3, it.prix))}</span>
-            </label>
-            ${it.qte > 1 ? `<span style="font-size:0.8rem;color:var(--muted)">${it.qte} disponibles</span>` : ''}
+            <div class="add">
+              <span class="for">Pour ${n} jour${n > 1 ? 's' : ''} : <b>${money(unit)}</b> / unité</span>
+              <div class="row">
+                <input type="number" class="in qty" min="1" max="${maxQty(it)}" value="${inCart || 1}" data-qty aria-label="Quantité">
+                <button type="button" class="btn btn-primary" data-add ${unit == null ? 'disabled' : ''}>${inCart ? 'Mettre à jour' : 'Ajouter au panier'}</button>
+              </div>
+              ${inCart ? `<span class="incart">✓ ${inCart} dans le panier</span>` : ''}
+              <span class="dispo">${maxQty(it)} disponible${maxQty(it) > 1 ? 's' : ''}</span>
+            </div>
           </div>
-        </article>`).join('');
+        </article>`;
+      }).join('');
 
       box.querySelectorAll('.item').forEach(el => {
         const it = list[Number(el.dataset.k)];
-        el.querySelector('[data-days]').addEventListener('input', e => {
-          el.querySelector('[data-total]').textContent = money(prixClient(Number(e.target.value), it.prix));
+        el.querySelector('[data-add]').addEventListener('click', () => {
+          setQty(it.id, el.querySelector('[data-qty]').value);
         });
         el.querySelectorAll('[data-img]').forEach(b => b.addEventListener('click', () => {
           el.querySelector('.photo img').src = it.images[Number(b.dataset.img)];
@@ -564,7 +817,7 @@
 
     function renderFilters() {
       const cats = [...new Set(all.map(i => i.categorie).filter(Boolean))];
-      const el = document.getElementById('filters');
+      const el = $('filters');
       if (cats.length < 2) { el.innerHTML = ''; return; }
       el.innerHTML = ['', ...cats].map(c =>
         `<button type="button" class="chip ${c === cat ? 'active' : ''}" data-cat="${esc(c)}">${c ? esc(c) : 'Tout'}</button>`).join('');
@@ -575,6 +828,12 @@
       }));
     }
 
+    function refresh() {
+      updateSeason();
+      render();
+      renderCart();
+    }
+
     function loadRental() {
       // Un seul dossier à mettre à jour : rental/ (ancien emplacement à la racine gardé en secours)
       fetch('rental/rentalData.json', { cache: 'no-store' })
@@ -583,28 +842,100 @@
         .then(data => {
           all = (data.items || []).map(it => ({ details: [], images: [], prix: {}, ...it }));
           tarifs = data.tarifs || tarifs;
-          updateSeason();
-          document.getElementById('empty').classList.toggle('hidden', all.length > 0);
-          if (data.maj && all.length) document.getElementById('maj').textContent = `Catalogue mis à jour le ${data.maj}.`;
+          // retire du panier ce qui n'existe plus au catalogue
+          Object.keys(cart).forEach(id => { if (!byId(id)) delete cart[id]; });
+          saveCart();
+          $('empty').classList.toggle('hidden', all.length > 0);
+          if (data.maj && all.length) $('maj').textContent = `Catalogue mis à jour le ${data.maj}.`;
           renderFilters();
-          render();
+          refresh();
         })
-        .catch(() => document.getElementById('empty').classList.remove('hidden'));
+        .catch(() => $('empty').classList.remove('hidden'));
     }
 
-    function initStartDate() {
-      const input = document.getElementById('start-date');
-      const d = new Date();
-      const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-      input.value = iso;
-      input.min = iso;
-      input.addEventListener('change', () => { updateSeason(); render(); });
+    // ----- Demande de réservation par courriel (même service EmailJS que les autres formulaires) -----
+    function initBooking() {
+      if (window.emailjs) emailjs.init('7_SvlQCn95E1KlTrv');
+      const form = $('booking-form');
+      const msg = $('form-message');
+      const show = (text, ok) => {
+        msg.textContent = text;
+        msg.className = 'p-3 rounded text-center ' + (ok ? 'bg-green-600' : 'bg-red-600');
+      };
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const lines = cartLines();
+        if (!lines.length) { show('✗ Ajoutez au moins un article au panier.', false); return; }
+        const btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true;
+        btn.textContent = 'Envoi...';
+
+        const n = jours();
+        const periode = `du ${longDate(debut())} au ${longDate(retour())} (${n} jour${n > 1 ? 's' : ''})`;
+        const sub = lines.reduce((s, l) => s + (l.total || 0), 0);
+        const saison = multiplicateur(debut(), tarifs).saison;
+        const resume = [
+          `Location ${periode}${saison ? ' · ' + saison.nom : ''}`,
+          '',
+          ...lines.map(l => `${l.q} × ${l.it.nom} : ${money(l.unit)} / unité = ${money(l.total)}`),
+          '',
+          `Sous-total : ${money(sub)}`,
+          `TPS : ${money(sub * TPS)} · TVQ : ${money(sub * TVQ)}`,
+          `Total estimé : ${money(sub * (1 + TPS + TVQ))}`,
+          '',
+          `Téléphone : ${form.phone.value || 'non fourni'}`,
+          '',
+          'Message :',
+          form.message.value || '(aucun)'
+        ].join('\n');
+
+        const timeout = setTimeout(() => fail("Délai d'attente dépassé"), 8000);
+        function fail(t) {
+          clearTimeout(timeout);
+          show('✗ ' + t, false);
+          btn.disabled = false;
+          btn.textContent = 'Réessayer';
+        }
+
+        try {
+          // 📦 dans le sujet pour filtrer les demandes de location dans Gmail
+          const response = await emailjs.send('service_qhgsx5h', 'template_4a2t8nh', {
+            subject: `[📦 Location] ${form.from_name.value}${form.company.value ? ' - ' + form.company.value : ''} - ${longDate(debut())}`,
+            from_name: form.from_name.value,
+            reply_to: form.reply_to.value,
+            company: form.company.value || 'Non spécifié',
+            type: 'Location',
+            type_emoji: '📦',
+            project: `Location ${periode}`,
+            message: resume
+          });
+          clearTimeout(timeout);
+          if (response.status !== 200) return fail('Erreur inattendue');
+          show('✓ Demande envoyée ! Je vous confirme la disponibilité par courriel.', true);
+          cart = {};
+          saveCart();
+          form.reset();
+          render();
+          renderCart();
+          btn.textContent = 'Envoyé !';
+          setTimeout(() => { btn.textContent = 'Envoyer la demande'; btn.disabled = false; }, 2000);
+        } catch (err) {
+          fail((err && err.text) || 'Erreur réseau');
+        }
+      });
+
+      document.querySelectorAll('[data-open-cart]').forEach(b => b.addEventListener('click', openCart));
+      document.querySelectorAll('[data-close-cart]').forEach(b => b.addEventListener('click', closeCart));
+      document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCart(); });
     }
 
     document.addEventListener('DOMContentLoaded', () => {
       initBackground();
       initBurgerMenu();
-      initStartDate();
+      initDates();
+      initBooking();
+      renderCart();
       loadRental();
     });
   </script>
