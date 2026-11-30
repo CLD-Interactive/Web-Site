@@ -9,7 +9,7 @@ Même principe que CLD-CORE // LOC-MTL : un double-clic ouvre une petite fenêtr
 2. Python seulement, aucune librairie à installer.
 3. Double-clic sur `Lancer Location.pyw`. Fermer la petite fenêtre arrête l'outil.
 
-Port : **9000** (plage 9000–9019), à ajouter dans `Ports des programmes.md`.
+Port : **8920** (plage 8920–8939), à ajouter dans `Ports des programmes.md`. Si un port est déjà pris par un autre programme, l'outil passe tout seul au suivant : l'adresse exacte est affichée dans la petite fenêtre.
 
 ## Ajouter un article
 
@@ -63,3 +63,9 @@ Les images retirées d'un article ne sont pas effacées du repo : les supprimer 
 - `data/rental.json` : tes articles (créé au premier lancement, garde les notes internes).
 - `images/` : tes images.
 - `export/` : ce qui va sur le site (recréé à chaque export).
+
+## Si ça ne s'ouvre pas
+
+- **La petite fenêtre ne s'affiche pas** : le programme n'a pas pu démarrer. Une fenêtre d'erreur s'affiche normalement, et le détail est dans `erreur.log` à côté du `.pyw`. Envoie ce fichier à Claude.
+- **La page du navigateur ne répond pas** : utilise l'adresse affichée dans la petite fenêtre (le port peut être 8921, 8922... si 8920 est pris), ou clique sur « ▶ OUVRIR L'ÉDITEUR ».
+- **Rien ne se passe au double-clic** : clic droit sur `Lancer Location.pyw` › Ouvrir avec › Python. Ou dans un terminal : `python "Lancer Location.pyw"` pour voir les erreurs.
