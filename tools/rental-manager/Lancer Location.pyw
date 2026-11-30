@@ -7,10 +7,10 @@ Fermer la fenêtre arrête le serveur local.
 
 - Les articles sont gardés dans data/rental.json (avec les notes internes).
 - Les images sont gardées dans images/ (redimensionnées par le navigateur avant l'envoi).
-- « EXPORTER POUR LE SITE » crée le dossier export/ avec exactement les chemins du repo :
-      export/rentalData.json
-      export/pictures/rental/<images>
-  Il suffit de glisser le contenu de export/ dans « Add files > Upload files » sur GitHub.
+- « EXPORTER POUR LE SITE » crée le dossier rental/ (à côté de ce fichier), identique au repo :
+      rental/rentalData.json
+      rental/images/<images>
+  Il suffit de glisser ce dossier rental dans « Add file > Upload files » à la racine du repo sur GitHub.
 
 Python seulement (aucune librairie à installer).
 """
@@ -37,9 +37,10 @@ from urllib.request import ProxyHandler, build_opener
 ICI = Path(__file__).resolve().parent
 DATA = ICI / "data" / "rental.json"
 IMAGES = ICI / "images"
-EXPORT = ICI / "export"
-SITE_JSON = "rentalData.json"          # à la racine du repo, comme projectData.json
-SITE_IMAGES = "pictures/rental"        # dossier des images dans le repo
+SITE_DOSSIER = "rental"                # un seul dossier à mettre à jour dans le repo
+EXPORT = ICI / SITE_DOSSIER            # créé à côté du .pyw, prêt à glisser sur GitHub
+SITE_JSON = "rentalData.json"          # rental/rentalData.json
+SITE_IMAGES = "images"                 # rental/images/
 
 APP = "CLD-CORE // RENTAL"
 PORT_DEPART = 8920  # plage 8920–8939 (SEAO 8765+, LOC-MTL 8900+)
@@ -184,7 +185,7 @@ def recevoir_image(nom, data_url):
 
 
 def exporter():
-    """Crée export/ avec les chemins exacts du repo."""
+    """Crée rental/ : le dossier exact à déposer à la racine du repo."""
     data = charger()
     if EXPORT.exists():
         shutil.rmtree(EXPORT)
@@ -200,7 +201,8 @@ def exporter():
             src = IMAGES / img
             if src.is_file():
                 shutil.copy2(src, dossier_img / img)
-                public["images"].append(f"{SITE_IMAGES}/{img}")
+                # chemin vu depuis location.html, à la racine du site
+                public["images"].append(f"{SITE_DOSSIER}/{SITE_IMAGES}/{img}")
         items.append(public)
     site = {
         "maj": datetime.now().strftime("%Y-%m-%d %H:%M"),
@@ -317,7 +319,7 @@ class Handler(BaseHTTPRequestHandler):
                 elif u.path == "/api/exporter":
                     res = exporter()
                     if corps.get("ouvrir", True):
-                        ouvrir_dossier(EXPORT)
+                        ouvrir_dossier(ICI)  # montre le dossier rental à glisser
                     self._envoyer(200, res)
                 else:
                     self._envoyer(404, {"erreur": "introuvable"})
@@ -632,7 +634,7 @@ EDITEUR_HTML = r'''<!DOCTYPE html>
     <span class="spacer"></span>
     <button id="btn-tarifs" title="Multiplicateurs selon la saison">⚙ TARIFS</button>
     <button id="btn-new">+ NOUVEL ARTICLE</button>
-    <button class="mag" id="btn-export" title="Crée le dossier export/ à glisser dans le repo">⇪ EXPORTER POUR LE SITE</button>
+    <button class="mag" id="btn-export" title="Crée le dossier rental/ à glisser dans le repo">⇪ EXPORTER POUR LE SITE</button>
   </header>
 
   <main>
@@ -1003,7 +1005,7 @@ EDITEUR_HTML = r'''<!DOCTYPE html>
     if (dirty && !confirm("L'article en cours a des changements non sauvegardés. Exporter quand même ?")) return;
     try {
       const r = await api('/api/exporter', { ouvrir: true });
-      status(`Export prêt : ${r.articles} articles, ${r.images} images → ${esc(r.dossier)}. Glisse le contenu dans GitHub (Add file › Upload files).`, 'ok');
+      status(`Export prêt : ${r.articles} articles, ${r.images} images → ${esc(r.dossier)}. Glisse le dossier « rental » à la racine du repo sur GitHub (Add file › Upload files).`, 'ok');
     } catch (err) {
       status(esc(err.message), 'err');
     }
