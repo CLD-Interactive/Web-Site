@@ -254,11 +254,42 @@ class Handler(BaseHTTPRequestHandler):
         self._envoyer(200, p.read_bytes(), t)
 
     def do_GET(self):
+        # Une erreur pendant une requête fermait la connexion sans réponse (ERR_EMPTY_RESPONSE) :
+        # on l'affiche plutôt dans la page et on la garde dans erreur.log.
+        try:
+            self._get()
+        except Exception:
+            self._erreur()
+
+    def _journal(self):
+        """Ajoute l'erreur en cours à erreur.log (un .pyw n'a pas de console)."""
+        detail = traceback.format_exc()
+        try:
+            with open(JOURNAL, "a", encoding="utf-8") as f:
+                f.write(f"{datetime.now():%Y-%m-%d %H:%M} {self.command} {self.path}\n{detail}\n")
+        except OSError:
+            pass
+        return detail
+
+    def _erreur(self):
+        detail = self._journal()
+        try:
+            page = (f"<pre style='font:16px Consolas,monospace;color:#ff4d6d;background:#0a0f1f;padding:1rem'>"
+                    f"{APP} : erreur sur {self.path}\n\n{detail}\nDétail aussi dans : {JOURNAL}</pre>")
+            self._envoyer(500, page.encode("utf-8"), "text/html; charset=utf-8")
+        except OSError:
+            pass
+
+    def _get(self):
         u = urlparse(self.path)
         if u.path == "/api/ping":  # sert à vérifier que c'est bien cet outil qui répond sur le port
             self._envoyer(200, {"app": APP})
         elif u.path in ("/", "/index.html"):
-            self._fichier(ICI / "editeur.html")
+            page = ICI / "editeur.html"
+            if not page.is_file():
+                raise FileNotFoundError(f"editeur.html introuvable à côté du .pyw ({page}). "
+                                        "Le fichier est-il bien synchronisé par Google Drive ?")
+            self._fichier(page)
         elif u.path == "/api/items":
             with verrou:
                 self._envoyer(200, charger())
@@ -293,7 +324,7 @@ class Handler(BaseHTTPRequestHandler):
                 else:
                     self._envoyer(404, {"erreur": "introuvable"})
         except Exception as e:
-            traceback.print_exc()
+            self._journal()
             self._envoyer(500, {"erreur": str(e)})
 
 
