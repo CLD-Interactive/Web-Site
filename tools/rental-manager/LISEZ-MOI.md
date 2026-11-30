@@ -5,7 +5,7 @@ Même principe que CLD-CORE // LOC-MTL : un double-clic ouvre une petite fenêtr
 
 ## Installation
 
-1. Copier le dossier `rental-manager` où tu veux (ex. dans la vault : `09_Tools/Made by Claude/Rental Manager/`).
+1. Copier `Lancer Location.pyw` où tu veux (ex. dans la vault : `09_Tools/Made by Claude/Rental Manager/App/`). C'est **un seul fichier** : l'interface est incluse dedans. Son nom peut changer (ex. « Lancer Location (1).pyw » après une synchro Google Drive), ça ne pose aucun problème.
 2. Python seulement, aucune librairie à installer.
 3. Double-clic sur `Lancer Location.pyw`. Fermer la petite fenêtre arrête l'outil.
 
@@ -58,14 +58,14 @@ Les images retirées d'un article ne sont pas effacées du repo : les supprimer 
 
 ## Fichiers
 
-- `Lancer Location.pyw` : fenêtre + serveur local.
-- `editeur.html` : l'interface.
+- `Lancer Location.pyw` : tout l'outil (fenêtre, serveur local et interface).
 - `data/rental.json` : tes articles (créé au premier lancement, garde les notes internes).
 - `images/` : tes images.
 - `export/` : ce qui va sur le site (recréé à chaque export).
 
 ## Si ça ne s'ouvre pas
 
+- **Garder une seule copie** : si Google Drive a créé « Lancer Location (1).pyw », supprime les anciennes copies et garde la plus récente. Les données (`data/`, `images/`) sont dans le même dossier, peu importe le nom du `.pyw`.
 - **La petite fenêtre ne s'affiche pas** : le programme n'a pas pu démarrer. Une fenêtre d'erreur s'affiche normalement, et le détail est dans `erreur.log` à côté du `.pyw`. Envoie ce fichier à Claude.
 - **La page du navigateur ne répond pas** : utilise l'adresse affichée dans la petite fenêtre (le port peut être 8921, 8922... si 8920 est pris), ou clique sur « ▶ OUVRIR L'ÉDITEUR ».
 - **Rien ne se passe au double-clic** : clic droit sur `Lancer Location.pyw` › Ouvrir avec › Python. Ou dans un terminal : `python "Lancer Location.pyw"` pour voir les erreurs.
