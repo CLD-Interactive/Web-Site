@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLD-CORE // RENTAL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1f;
+    --panel: #0f1730;
+    --line: #22305e;
+    --cyan: #19e3f0;
+    --mag: #e040fb;
+    --green: #39ff88;
+    --text: #d6e4ff;
+    --muted: #6f7fae;
+    --danger: #ff4d6d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'VT323', Consolas, monospace;
+    font-size: 20px;
+    line-height: 1.25;
+    min-height: 100vh;
+  }
+  /* scanlines légères */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(to bottom, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
+  }
+  h1, h2, h3, button, .label {
+    font-family: 'Silkscreen', Consolas, monospace;
+    font-weight: normal;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.8rem 1.2rem;
+    border-bottom: 2px solid var(--line);
+    background: linear-gradient(90deg, rgba(25,227,240,0.08), transparent 40%, rgba(224,64,251,0.08));
+  }
+  header h1 {
+    margin: 0;
+    font-size: 22px;
+    color: var(--cyan);
+    text-shadow: 0 0 8px rgba(25,227,240,0.6);
+  }
+  header .count { color: var(--muted); }
+  header .spacer { flex: 1; }
+
+  button {
+    cursor: pointer;
+    border: 2px solid var(--cyan);
+    background: transparent;
+    color: var(--cyan);
+    padding: 0.45rem 0.9rem;
+    font-size: 13px;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+    transition: background 0.15s, color 0.15s;
+  }
+  button:hover { background: var(--cyan); color: var(--bg); }
+  button.mag { border-color: var(--mag); color: var(--mag); }
+  button.mag:hover { background: var(--mag); color: var(--bg); }
+  button.danger { border-color: var(--danger); color: var(--danger); }
+  button.danger:hover { background: var(--danger); color: var(--bg); }
+  button.small { padding: 0.15rem 0.45rem; font-size: 11px; }
+  button:disabled { opacity: 0.4; cursor: default; }
+
+  main {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    height: calc(100vh - 62px - 34px);
+  }
+  aside {
+    border-right: 2px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  aside .search { padding: 0.8rem; border-bottom: 1px solid var(--line); }
+  #list { overflow-y: auto; flex: 1; }
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.8rem;
+    border-bottom: 1px solid rgba(34,48,94,0.6);
+    cursor: pointer;
+  }
+  .row:hover { background: rgba(25,227,240,0.06); }
+  .row.active { background: rgba(224,64,251,0.12); border-left: 3px solid var(--mag); }
+  .row img, .row .noimg {
+    width: 44px; height: 44px; object-fit: cover; flex: none;
+    border: 1px solid var(--line); background: #070b17;
+  }
+  .row .info { flex: 1; min-width: 0; }
+  .row .nom { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .row .meta { color: var(--muted); font-size: 16px; }
+  .row .hidden { color: var(--danger); font-size: 14px; }
+  .row .moves { display: flex; flex-direction: column; gap: 2px; }
+
+  section.form {
+    overflow-y: auto;
+    padding: 1.2rem 1.6rem 3rem;
+  }
+  .empty-state {
+    color: var(--muted);
+    text-align: center;
+    margin-top: 20vh;
+  }
+  .grid { display: grid; gap: 0.9rem; }
+  .g2 { grid-template-columns: 2fr 1fr 1fr; }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .label { display: block; font-size: 11px; color: var(--cyan); margin-bottom: 0.3rem; letter-spacing: 0.05em; }
+  input[type=text], input[type=number], input[type=search], textarea {
+    width: 100%;
+    background: #070b17;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 20px;
+    padding: 0.35rem 0.55rem;
+    outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--cyan); box-shadow: 0 0 6px rgba(25,227,240,0.4); }
+  textarea { resize: vertical; min-height: 3.5em; }
+  .box {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    padding: 1rem;
+    margin-top: 1.1rem;
+    clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+  }
+  .box h3 { margin: 0 0 0.8rem; font-size: 14px; color: var(--mag); }
+  .check { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.6rem; }
+  .check input { width: 18px; height: 18px; accent-color: var(--mag); }
+
+  /* Prix */
+  .calc { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.8rem; }
+  .calc input[type=range] { flex: 1; min-width: 180px; accent-color: var(--cyan); }
+  .calc .result { color: var(--green); font-size: 26px; text-shadow: 0 0 8px rgba(57,255,136,0.5); }
+  .examples { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; color: var(--muted); margin-top: 0.6rem; font-size: 18px; }
+  .examples b { color: var(--text); font-weight: normal; }
+
+  /* Images */
+  .drop {
+    border: 2px dashed var(--line);
+    padding: 1rem;
+    text-align: center;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .drop.over { border-color: var(--mag); color: var(--mag); }
+  .thumbs { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 0.8rem; }
+  .thumb { width: 140px; border: 1px solid var(--line); background: #070b17; }
+  .thumb img { width: 100%; height: 100px; object-fit: cover; display: block; }
+  .thumb .bar { display: flex; justify-content: space-between; align-items: center; padding: 0.2rem; }
+  .thumb .main { color: var(--green); font-size: 14px; padding-left: 0.2rem; }
+
+  .actions { display: flex; gap: 0.8rem; margin-top: 1.4rem; }
+  footer {
+    height: 34px;
+    display: flex;
+    align-items: center;
+    padding: 0 1.2rem;
+    border-top: 2px solid var(--line);
+    color: var(--muted);
+    font-size: 18px;
+  }
+  footer .ok { color: var(--green); }
+  footer .err { color: var(--danger); }
+  .blink { animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+</style>
+</head>
+<body>
+  <header>
+    <h1>CLD-CORE // RENTAL</h1>
+    <span class="count" id="count"></span>
+    <span class="spacer"></span>
+    <button id="btn-new">+ NOUVEL ARTICLE</button>
+    <button class="mag" id="btn-export" title="Crée le dossier export/ à glisser dans le repo">⇪ EXPORTER POUR LE SITE</button>
+  </header>
+
+  <main>
+    <aside>
+      <div class="search"><input type="search" id="search" placeholder="> rechercher..."></div>
+      <div id="list"></div>
+    </aside>
+
+    <section class="form" id="form-zone">
+      <div class="empty-state" id="empty">
+        <p>AUCUN ARTICLE SÉLECTIONNÉ<span class="blink">_</span></p>
+        <p>Choisis un article à gauche, ou crée-en un avec « + NOUVEL ARTICLE ».</p>
+      </div>
+
+      <form id="form" hidden>
+        <div class="grid g2">
+          <div>
+            <label class="label" for="f-nom">NOM *</label>
+            <input type="text" id="f-nom" required>
+          </div>
+          <div>
+            <label class="label" for="f-cat">CATÉGORIE</label>
+            <input type="text" id="f-cat" list="cats">
+            <datalist id="cats"></datalist>
+          </div>
+          <div>
+            <label class="label" for="f-qte">QUANTITÉ DISPONIBLE</label>
+            <input type="number" id="f-qte" min="1" step="1">
+          </div>
+        </div>
+
+        <div class="grid" style="margin-top:0.9rem">
+          <div>
+            <label class="label" for="f-desc">DESCRIPTION</label>
+            <textarea id="f-desc" rows="3"></textarea>
+          </div>
+          <div>
+            <label class="label" for="f-details">DÉTAILS TECHNIQUES (un par ligne)</label>
+            <textarea id="f-details" rows="4" placeholder="Ex. : 5 m, 60 LED/m&#10;Contrôle DMX / Art-Net&#10;Alimentation 24 V incluse"></textarea>
+          </div>
+        </div>
+
+        <div class="box">
+          <h3>PRIX DE LOCATION ($ AVANT TAXES)</h3>
+          <div class="grid g3">
+            <div><label class="label" for="p-j3">3 JOURS</label><input type="number" id="p-j3" min="0" step="0.01"></div>
+            <div><label class="label" for="p-s">1 SEMAINE (7 J)</label><input type="number" id="p-s" min="0" step="0.01"></div>
+            <div><label class="label" for="p-m">1 MOIS (30 J)</label><input type="number" id="p-m" min="0" step="0.01"></div>
+          </div>
+          <div class="calc">
+            <span class="label" style="margin:0">DURÉE</span>
+            <input type="range" id="calc-days" min="1" max="90" value="5">
+            <span id="calc-label"></span>
+            <span class="result" id="calc-result"></span>
+          </div>
+          <div class="examples" id="examples"></div>
+          <p style="color:var(--muted);font-size:17px;margin:0.6rem 0 0">
+            Moins de 3 jours : prix 3 jours. Entre deux paliers : au pro rata. Plus d'un mois : prix du mois au pro rata.
+          </p>
+        </div>
+
+        <div class="box">
+          <h3>IMAGES (la première est l'image principale)</h3>
+          <div class="drop" id="drop">Glisse des images ici, ou clique pour en choisir<br><small>(redimensionnées à 1600 px max)</small></div>
+          <input type="file" id="file" accept="image/*" multiple hidden>
+          <div class="thumbs" id="thumbs"></div>
+        </div>
+
+        <div class="box">
+          <h3>INTERNE</h3>
+          <label class="check"><input type="checkbox" id="f-visible"> Afficher sur le site</label>
+          <label class="label" for="f-note" style="margin-top:0.8rem">NOTE INTERNE (jamais exportée)</label>
+          <textarea id="f-note" rows="2" placeholder="Ex. : coût d'achat, fournisseur, numéro de série..."></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit">▶ SAUVEGARDER</button>
+          <button type="button" class="danger" id="btn-delete">✕ SUPPRIMER</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer><span id="status">Prêt.</span></footer>
+
+<script>
+  // ── Calcul du prix selon la durée (même règle que la page du site) ──
+  // Paliers : 3 jours, 7 jours, 30 jours. Entre deux paliers : interpolation linéaire.
+  // Moins de 3 jours : prix du premier palier. Au-delà du dernier : pro rata du dernier.
+  function prixPourDuree(jours, prix) {
+    const paliers = [[3, prix.j3], [7, prix.s], [30, prix.m]]
+      .filter(([, p]) => typeof p === 'number' && p > 0);
+    if (!paliers.length || !(jours > 0)) return null;
+    const [d0, p0] = paliers[0];
+    if (jours <= d0) return p0;
+    for (let i = 1; i < paliers.length; i++) {
+      const [da, pa] = paliers[i - 1], [db, pb] = paliers[i];
+      if (jours <= db) return pa + (pb - pa) * (jours - da) / (db - da);
+    }
+    const [dn, pn] = paliers[paliers.length - 1];
+    return pn * jours / dn;
+  }
+  const money = v => v == null ? '—' : Math.round(v).toLocaleString('fr-CA') + ' $';
+
+  let items = [];
+  let current = null;   // article en cours d'édition
+  let dirty = false;
+
+  const $ = id => document.getElementById(id);
+  const status = (msg, cls = '') => { $('status').innerHTML = cls ? `<span class="${cls}">${msg}</span>` : msg; };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const num = v => v === '' || v == null ? null : Number(v);
+
+  async function api(path, body) {
+    const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+    const j = await r.json();
+    if (!r.ok) throw new Error(j.erreur || r.statusText);
+    return j;
+  }
+
+  async function load() {
+    items = (await api('/api/items')).items;
+    renderList();
+  }
+
+  function renderList() {
+    const q = $('search').value.trim().toLowerCase();
+    const shown = items.filter(it => !q || (it.nom + ' ' + it.categorie).toLowerCase().includes(q));
+    $('count').textContent = `${items.length} article${items.length > 1 ? 's' : ''}`;
+    $('list').innerHTML = shown.map(it => `
+      <div class="row ${current && current.id === it.id ? 'active' : ''}" data-id="${esc(it.id)}">
+        ${it.images[0] ? `<img src="/images/${encodeURIComponent(it.images[0])}" alt="">` : '<div class="noimg"></div>'}
+        <div class="info">
+          <div class="nom">${esc(it.nom)}</div>
+          <div class="meta">${esc(it.categorie || '—')} · 3 j ${money(it.prix.j3)}</div>
+          ${it.visible ? '' : '<div class="hidden">● caché du site</div>'}
+        </div>
+        <div class="moves">
+          <button class="small" data-move="-1" title="Monter">▲</button>
+          <button class="small" data-move="1" title="Descendre">▼</button>
+        </div>
+      </div>`).join('') || '<p style="padding:1rem;color:var(--muted)">Aucun article.</p>';
+    $('cats').innerHTML = [...new Set(items.map(i => i.categorie).filter(Boolean))].map(c => `<option value="${esc(c)}">`).join('');
+  }
+
+  function confirmLeave() {
+    return !dirty || confirm('Des changements ne sont pas sauvegardés. Continuer quand même ?');
+  }
+
+  function edit(it) {
+    current = JSON.parse(JSON.stringify(it));
+    $('empty').hidden = true;
+    $('form').hidden = false;
+    $('f-nom').value = current.nom;
+    $('f-cat').value = current.categorie;
+    $('f-qte').value = current.qte;
+    $('f-desc').value = current.description;
+    $('f-details').value = current.details.join('\n');
+    $('p-j3').value = current.prix.j3 ?? '';
+    $('p-s').value = current.prix.s ?? '';
+    $('p-m').value = current.prix.m ?? '';
+    $('f-visible').checked = current.visible;
+    $('f-note').value = current.note_interne || '';
+    renderThumbs();
+    updatePrices();
+    dirty = false;
+    renderList();
+    $('f-nom').focus();
+  }
+
+  function readForm() {
+    current.nom = $('f-nom').value.trim();
+    current.categorie = $('f-cat').value.trim();
+    current.qte = Number($('f-qte').value) || 1;
+    current.description = $('f-desc').value.trim();
+    current.details = $('f-details').value.split('\n').map(s => s.trim()).filter(Boolean);
+    current.prix = { j3: num($('p-j3').value), s: num($('p-s').value), m: num($('p-m').value) };
+    current.visible = $('f-visible').checked;
+    current.note_interne = $('f-note').value.trim();
+    return current;
+  }
+
+  function updatePrices() {
+    const prix = { j3: num($('p-j3').value), s: num($('p-s').value), m: num($('p-m').value) };
+    const d = Number($('calc-days').value);
+    $('calc-label').textContent = `${d} jour${d > 1 ? 's' : ''}`;
+    const p = prixPourDuree(d, prix);
+    $('calc-result').textContent = p == null ? '—' : `${money(p)}  (${money(p / d)}/jour)`;
+    $('examples').innerHTML = [1, 3, 5, 7, 10, 14, 21, 30, 45, 60]
+      .map(n => `<span>${n} j : <b>${money(prixPourDuree(n, prix))}</b></span>`).join('');
+  }
+
+  function renderThumbs() {
+    $('thumbs').innerHTML = current.images.map((f, i) => `
+      <div class="thumb">
+        <img src="/images/${encodeURIComponent(f)}" alt="">
+        <div class="bar">
+          ${i === 0 ? '<span class="main">★ PRINCIPALE</span>' : `<button type="button" class="small" data-img-left="${i}" title="Avancer">◀</button>`}
+          <button type="button" class="small danger" data-img-del="${i}" title="Retirer">✕</button>
+        </div>
+      </div>`).join('');
+  }
+
+  // Redimensionne dans le navigateur (1600 px max, JPEG) puis envoie au serveur local.
+  function resize(file) {
+    return new Promise((resolve, reject) => {
+      const img = new Image();
+      img.onload = () => {
+        const max = 1600, k = Math.min(1, max / Math.max(img.width, img.height));
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width * k);
+        c.height = Math.round(img.height * k);
+        const ctx = c.getContext('2d');
+        ctx.fillStyle = '#000';
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(img.src);
+        resolve(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => reject(new Error('Image illisible : ' + file.name));
+      img.src = URL.createObjectURL(file);
+    });
+  }
+
+  async function addImages(files) {
+    if (!current) return;
+    for (const f of files) {
+      if (!f.type.startsWith('image/')) continue;
+      status(`Image : ${esc(f.name)}...`);
+      try {
+        const data = await resize(f);
+        const { fichier } = await api('/api/image', { nom: f.name, data });
+        current.images.push(fichier);
+        dirty = true;
+        renderThumbs();
+      } catch (e) {
+        status(esc(e.message), 'err');
+        return;
+      }
+    }
+    status('Images ajoutées. Pense à sauvegarder.', 'ok');
+  }
+
+  // ── Événements ──
+  $('search').addEventListener('input', renderList);
+
+  $('list').addEventListener('click', async e => {
+    const row = e.target.closest('.row');
+    if (!row) return;
+    const id = row.dataset.id;
+    const move = e.target.dataset.move;
+    if (move) {
+      e.stopPropagation();
+      items = (await api('/api/deplacer', { id, sens: Number(move) })).items;
+      renderList();
+      return;
+    }
+    if (current && current.id === id) return;
+    if (!confirmLeave()) return;
+    edit(items.find(i => i.id === id));
+  });
+
+  $('btn-new').addEventListener('click', () => {
+    if (!confirmLeave()) return;
+    edit({ id: '', nom: '', categorie: '', description: '', details: [], qte: 1,
+           prix: { j3: null, s: null, m: null }, images: [], visible: true, note_interne: '' });
+  });
+
+  $('form').addEventListener('input', () => { dirty = true; updatePrices(); });
+  $('calc-days').addEventListener('input', updatePrices);
+
+  $('form').addEventListener('submit', async e => {
+    e.preventDefault();
+    try {
+      const { item } = await api('/api/item', readForm());
+      await load();
+      edit(item);
+      status(`Sauvegardé : ${esc(item.nom)}`, 'ok');
+    } catch (err) {
+      status(esc(err.message), 'err');
+    }
+  });
+
+  $('btn-delete').addEventListener('click', async () => {
+    if (!current) return;
+    if (!current.id) { current = null; $('form').hidden = true; $('empty').hidden = false; dirty = false; return; }
+    if (!confirm(`Supprimer « ${current.nom} » ?`)) return;
+    await api('/api/supprimer', { id: current.id });
+    current = null;
+    dirty = false;
+    $('form').hidden = true;
+    $('empty').hidden = false;
+    await load();
+    status('Article supprimé.', 'ok');
+  });
+
+  $('thumbs').addEventListener('click', e => {
+    const del = e.target.dataset.imgDel, left = e.target.dataset.imgLeft;
+    if (del != null) current.images.splice(Number(del), 1);
+    else if (left != null) {
+      const i = Number(left);
+      [current.images[i - 1], current.images[i]] = [current.images[i], current.images[i - 1]];
+    } else return;
+    dirty = true;
+    renderThumbs();
+  });
+
+  const drop = $('drop');
+  drop.addEventListener('click', () => $('file').click());
+  $('file').addEventListener('change', e => { addImages([...e.target.files]); e.target.value = ''; });
+  drop.addEventListener('dragover', e => { e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', () => drop.classList.remove('over'));
+  drop.addEventListener('drop', e => { e.preventDefault(); drop.classList.remove('over'); addImages([...e.dataTransfer.files]); });
+
+  $('btn-export').addEventListener('click', async () => {
+    if (dirty && !confirm("L'article en cours a des changements non sauvegardés. Exporter quand même ?")) return;
+    try {
+      const r = await api('/api/exporter', { ouvrir: true });
+      status(`Export prêt : ${r.articles} articles, ${r.images} images → ${esc(r.dossier)}. Glisse le contenu dans GitHub (Add file › Upload files).`, 'ok');
+    } catch (err) {
+      status(esc(err.message), 'err');
+    }
+  });
+
+  window.addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+
+  load().catch(e => status(esc(e.message), 'err'));
+</script>
+</body>
+</html>

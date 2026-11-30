@@ -1,0 +1,53 @@
+# CLD-CORE // RENTAL
+
+Outil local pour gérer le catalogue de location (dry rent) affiché sur `location.html`.
+Même principe que CLD-CORE // LOC-MTL : un double-clic ouvre une petite fenêtre et l'éditeur dans le navigateur.
+
+## Installation
+
+1. Copier le dossier `rental-manager` où tu veux (ex. dans la vault : `09_Tools/Made by Claude/Rental Manager/`).
+2. Python seulement, aucune librairie à installer.
+3. Double-clic sur `Lancer Location.pyw`. Fermer la petite fenêtre arrête l'outil.
+
+Port : **9000** (plage 9000–9019), à ajouter dans `Ports des programmes.md`.
+
+## Ajouter un article
+
+- **+ NOUVEL ARTICLE**, puis remplir : nom, catégorie, quantité, description, détails techniques (un par ligne).
+- **Prix** : 3 jours, 1 semaine, 1 mois, avant taxes. Un seul prix suffit, mais les trois donnent un meilleur pro rata.
+- **Images** : glisser-déposer. Elles sont redimensionnées à 1600 px et converties en JPEG. La première est l'image principale (◀ pour en avancer une).
+- **Afficher sur le site** : décoché, l'article reste dans l'outil mais n'est pas exporté.
+- **Note interne** : jamais exportée (coût, fournisseur, numéro de série...).
+- **▶ SAUVEGARDER**. ▲ ▼ dans la liste changent l'ordre d'affichage sur le site.
+
+## Règle de prix
+
+| Durée | Prix |
+|---|---|
+| Moins de 3 jours | prix 3 jours (minimum) |
+| Entre deux paliers (3 j, 7 j, 30 j) | au pro rata entre les deux |
+| Plus d'un mois | prix du mois au pro rata |
+
+Exemple avec 300 $ / 500 $ / 1 200 $ : 5 jours = 400 $, 14 jours = 713 $, 60 jours = 2 400 $.
+Le calculateur de l'éditeur montre le résultat pour chaque durée. La page du site utilise la même règle.
+
+## Mettre le site à jour
+
+1. **⇪ EXPORTER POUR LE SITE** : crée le dossier `export/` (et l'ouvre) :
+   ```
+   export/
+     rentalData.json
+     pictures/rental/<images>.jpg
+   ```
+2. Sur GitHub, à la racine du repo : **Add file › Upload files**, puis glisser **le contenu** de `export/` (le fichier `rentalData.json` et le dossier `pictures`). GitHub garde les sous-dossiers.
+3. Commit. La page `location.html` se met à jour en une ou deux minutes.
+
+Les images retirées d'un article ne sont pas effacées du repo : les supprimer à la main dans `pictures/rental/` au besoin.
+
+## Fichiers
+
+- `Lancer Location.pyw` : fenêtre + serveur local.
+- `editeur.html` : l'interface.
+- `data/rental.json` : tes articles (créé au premier lancement, garde les notes internes).
+- `images/` : tes images.
+- `export/` : ce qui va sur le site (recréé à chaque export).
