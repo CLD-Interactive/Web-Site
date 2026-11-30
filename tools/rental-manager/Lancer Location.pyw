@@ -20,6 +20,7 @@ import mimetypes
 import os
 import re
 import shutil
+import socket
 import subprocess
 import sys
 import threading
@@ -30,6 +31,7 @@ from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
+from urllib.request import ProxyHandler, build_opener
 
 ICI = Path(__file__).resolve().parent
 DATA = ICI / "data" / "rental.json"
@@ -38,7 +40,9 @@ EXPORT = ICI / "export"
 SITE_JSON = "rentalData.json"          # à la racine du repo, comme projectData.json
 SITE_IMAGES = "pictures/rental"        # dossier des images dans le repo
 
-PORT_DEPART = 9000  # plage 9000–9019 (SEAO 8765+, LOC-MTL 8900+)
+APP = "CLD-CORE // RENTAL"
+PORT_DEPART = 8920  # plage 8920–8939 (SEAO 8765+, LOC-MTL 8900+)
+JOURNAL = ICI / "erreur.log"
 verrou = threading.Lock()
 
 # Champs gardés seulement dans l'outil, jamais exportés sur le site
@@ -251,7 +255,9 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         u = urlparse(self.path)
-        if u.path in ("/", "/index.html"):
+        if u.path == "/api/ping":  # sert à vérifier que c'est bien cet outil qui répond sur le port
+            self._envoyer(200, {"app": APP})
+        elif u.path in ("/", "/index.html"):
             self._fichier(ICI / "editeur.html")
         elif u.path == "/api/items":
             with verrou:
@@ -291,15 +297,48 @@ class Handler(BaseHTTPRequestHandler):
             self._envoyer(500, {"erreur": str(e)})
 
 
+class Serveur(ThreadingHTTPServer):
+    """Serveur local qui prend son port en exclusivité.
+
+    Sous Windows, le réglage par défaut (SO_REUSEADDR) permet de « partager » un port déjà
+    utilisé par un autre programme : le navigateur tombe alors sur l'autre programme.
+    Ici, si le port est pris, la création échoue et on passe au port suivant."""
+    allow_reuse_address = False
+    daemon_threads = True
+
+    def server_bind(self):
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):  # Windows
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        self.socket.bind(self.server_address)
+        self.server_address = self.socket.getsockname()
+        self.server_name, self.server_port = "127.0.0.1", self.server_address[1]
+
+
+def repond(port):
+    """Vrai si c'est bien cet outil qui répond sur ce port (sans passer par un proxy)."""
+    try:
+        with build_opener(ProxyHandler({})).open(f"http://127.0.0.1:{port}/api/ping", timeout=3) as r:
+            return json.loads(r.read()).get("app") == APP
+    except Exception:
+        return False
+
+
 def demarrer_serveur():
+    essais = []
     for port in range(PORT_DEPART, PORT_DEPART + 20):
         try:
-            srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
-        except OSError:
+            srv = Serveur(("127.0.0.1", port), Handler)
+        except OSError as e:
+            essais.append(f"{port} : {e}")
             continue
         threading.Thread(target=srv.serve_forever, daemon=True).start()
-        return srv, port
-    raise RuntimeError("Aucun port libre")
+        if repond(port):
+            return srv, port
+        essais.append(f"{port} : pas de réponse")
+        srv.shutdown()
+        srv.server_close()
+    raise RuntimeError("Aucun port libre entre {} et {}.\n{}".format(
+        PORT_DEPART, PORT_DEPART + 19, "\n".join(essais)))
 
 
 # ── Fenêtre launcher ─────────────────────────────────────────
@@ -350,7 +389,7 @@ def fenetre(url):
     root.mainloop()
 
 
-if __name__ == "__main__":
+def principal():
     os.chdir(ICI)
     serveur, port = demarrer_serveur()
     url = f"http://127.0.0.1:{port}/"
@@ -361,3 +400,20 @@ if __name__ == "__main__":
         fenetre(url)
     finally:
         serveur.shutdown()
+
+
+if __name__ == "__main__":
+    try:
+        principal()
+    except Exception:
+        # Un .pyw n'a pas de console : on garde l'erreur dans erreur.log et on l'affiche.
+        detail = traceback.format_exc()
+        JOURNAL.write_text(f"{datetime.now():%Y-%m-%d %H:%M}\n{detail}", encoding="utf-8")
+        try:
+            import tkinter as tk
+            from tkinter import messagebox
+            tk.Tk().withdraw()
+            messagebox.showerror(APP, f"Le programme n'a pas pu démarrer.\n\n{detail[-800:]}\n\nDétail : {JOURNAL}")
+        except Exception:
+            pass
+        raise
