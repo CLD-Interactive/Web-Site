@@ -397,7 +397,7 @@
 </head>
 
 <body>
-  <video id="sourceVideo" preload="auto" playsinline muted loop>
+  <video id="sourceVideo" autoplay preload="auto" playsinline muted loop>
     <source src="video/BackDrop.mp4" type="video/mp4">
   </video>
   <canvas id="bgCanvas"></canvas>
@@ -916,6 +916,23 @@
       initBooking();
       renderCart();
       loadRental();
+    });
+  </script>
+  <script>
+    // Réveil de la vidéo de fond sur mobile : iOS et certains Android ne chargent rien
+    // tant que play() n'est pas appelé (avant, il fallait changer d'onglet pour la lancer).
+    document.addEventListener('DOMContentLoaded', () => {
+      const v = document.getElementById('sourceVideo');
+      if (!v) return;
+      v.muted = true;
+      v.playsInline = true;
+      const wake = () => { if (v.paused && !document.hidden) v.play().catch(() => {}); };
+      wake();
+      v.addEventListener('canplay', wake);
+      window.addEventListener('pageshow', wake);
+      window.addEventListener('focus', wake);
+      // mode économie d'énergie : la lecture auto est bloquée, on relance au premier geste
+      ['touchstart', 'click', 'scroll'].forEach(e => window.addEventListener(e, wake, { passive: true }));
     });
   </script>
 </body>
